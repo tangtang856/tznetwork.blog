@@ -202,8 +202,7 @@
             <table class="styled-table">
               <thead>
                 <tr>
-                  <th>套餐名称</th>
-                  <th>订阅周期</th>
+                  <th>套餐与周期</th>
                   <th>标称价格</th>
                   <th>每月可用流量</th>
                   <th>折合单GB成本</th>
@@ -214,8 +213,7 @@
               <tbody>
                 
                     <tr>
-                      <td><strong>灵动微型</strong></td>
-                      <td>月付</td>
+                      <td><strong>灵动微型</strong> <span style="font-size:0.75rem; color:var(--text-muted); display:block;">月付</span></td>
                       <td><span style="color:var(--primary); font-weight:700;">¥20</span></td>
                       <td><strong>100GB/月</strong></td>
                       <td>¥0.200 / GB</td>
@@ -224,8 +222,7 @@
                     </tr>
                   
                     <tr>
-                      <td><strong>灵动主流</strong></td>
-                      <td>月付</td>
+                      <td><strong>灵动主流</strong> <span style="font-size:0.75rem; color:var(--text-muted); display:block;">月付</span></td>
                       <td><span style="color:var(--primary); font-weight:700;">¥38</span></td>
                       <td><strong>220GB/月</strong></td>
                       <td>¥0.173 / GB</td>
@@ -234,8 +231,7 @@
                     </tr>
                   
                     <tr>
-                      <td><strong>灵动大流量</strong></td>
-                      <td>月付</td>
+                      <td><strong>灵动大流量</strong> <span style="font-size:0.75rem; color:var(--text-muted); display:block;">月付</span></td>
                       <td><span style="color:var(--primary); font-weight:700;">¥70</span></td>
                       <td><strong>450GB/月</strong></td>
                       <td>¥0.156 / GB</td>
@@ -255,14 +251,12 @@
             <table class="styled-table">
               <thead>
                 <tr>
-                  <th>测试节点名称</th>
-                  <th>协议类型</th>
-                  <th>晚高峰延迟</th>
-                  <th>实测下行速率</th>
-                  <th>实测上行速率</th>
-                  <th>丢包率</th>
-                  <th>4K 秒开缓冲</th>
-                  <th>节点状态评级</th>
+                  <th style="width:28%;">测试节点名称</th>
+                  <th style="width:12%;">协议</th>
+                  <th style="width:14%;">晚高峰延迟</th>
+                  <th style="width:18%;">实测速率 (下行 / 上行)</th>
+                  <th style="width:14%;">丢包 / 4K缓冲</th>
+                  <th style="width:14%;">节点状态评级</th>
                 </tr>
               </thead>
               <tbody>
@@ -271,10 +265,14 @@
                     <td><strong>香港 01 专线 (高速旗舰)</strong></td>
                     <td><code>Shadowsocks</code></td>
                     <td><span style="color:var(--primary); font-weight:700;">52ms</span></td>
-                    <td><strong>430 Mbps</strong></td>
-                    <td>65 Mbps</td>
-                    <td>0.3%</td>
-                    <td>0.6s</td>
+                    <td>
+                      <strong>430 Mbps</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">↑ 65 Mbps</span>
+                    </td>
+                    <td>
+                      <strong>0.3%</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">缓冲 0.6s</span>
+                    </td>
                     <td><span class="badge-verified">★★★★★ 极速</span></td>
                   </tr>
                 
@@ -282,10 +280,14 @@
                     <td><strong>日本 01 节点 (低延迟路由)</strong></td>
                     <td><code>Shadowsocks</code></td>
                     <td><span style="color:var(--primary); font-weight:700;">70ms</span></td>
-                    <td><strong>396 Mbps</strong></td>
-                    <td>57 Mbps</td>
-                    <td>0.3%</td>
-                    <td>0.7s</td>
+                    <td>
+                      <strong>396 Mbps</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">↑ 57 Mbps</span>
+                    </td>
+                    <td>
+                      <strong>0.3%</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">缓冲 0.7s</span>
+                    </td>
                     <td><span class="badge-verified">★★★★★ 极速</span></td>
                   </tr>
                 
@@ -293,10 +295,14 @@
                     <td><strong>新加坡 01 专线 (原生住宅IP)</strong></td>
                     <td><code>Trojan</code></td>
                     <td><span style="color:var(--primary); font-weight:700;">76ms</span></td>
-                    <td><strong>378 Mbps</strong></td>
-                    <td>55 Mbps</td>
-                    <td>0.3%</td>
-                    <td>0.7s</td>
+                    <td>
+                      <strong>378 Mbps</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">↑ 55 Mbps</span>
+                    </td>
+                    <td>
+                      <strong>0.3%</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">缓冲 0.7s</span>
+                    </td>
                     <td><span class="badge-verified">★★★★★ 极速</span></td>
                   </tr>
                 
@@ -304,10 +310,14 @@
                     <td><strong>美国 01 节点 (AI/流媒体专用)</strong></td>
                     <td><code>Trojan</code></td>
                     <td><span style="color:var(--primary); font-weight:700;">157ms</span></td>
-                    <td><strong>335 Mbps</strong></td>
-                    <td>49 Mbps</td>
-                    <td>0.5%</td>
-                    <td>0.9s</td>
+                    <td>
+                      <strong>335 Mbps</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">↑ 49 Mbps</span>
+                    </td>
+                    <td>
+                      <strong>0.5%</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">缓冲 0.9s</span>
+                    </td>
                     <td><span class="badge-verified">★★★★☆ 稳定</span></td>
                   </tr>
                 
@@ -315,10 +325,14 @@
                     <td><strong>台湾 01 专线 (动画/影音解锁)</strong></td>
                     <td><code>Shadowsocks</code></td>
                     <td><span style="color:var(--primary); font-weight:700;">62ms</span></td>
-                    <td><strong>409 Mbps</strong></td>
-                    <td>59 Mbps</td>
-                    <td>0.3%</td>
-                    <td>0.6s</td>
+                    <td>
+                      <strong>409 Mbps</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">↑ 59 Mbps</span>
+                    </td>
+                    <td>
+                      <strong>0.3%</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">缓冲 0.6s</span>
+                    </td>
                     <td><span class="badge-verified">★★★★★ 极速</span></td>
                   </tr>
                 

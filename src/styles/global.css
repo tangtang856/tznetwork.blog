@@ -554,26 +554,37 @@ a:hover {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: #ffffff;
+  /* 隐藏桌面端与移动端默认丑陋滚动条 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.table-responsive::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .styled-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   text-align: left;
+  table-layout: auto;
 }
 
 .styled-table th {
   background-color: #f8fafc;
   color: var(--text-muted);
   font-weight: 600;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
-  white-space: nowrap;
+  white-space: normal;
+  word-break: keep-all;
 }
 
 .styled-table td {
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--text-main);
   vertical-align: middle;

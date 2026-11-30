@@ -1276,8 +1276,7 @@ function buildReviewPages() {
             <table class="styled-table">
               <thead>
                 <tr>
-                  <th>套餐名称</th>
-                  <th>订阅周期</th>
+                  <th>套餐与周期</th>
                   <th>标称价格</th>
                   <th>每月可用流量</th>
                   <th>折合单GB成本</th>
@@ -1291,8 +1290,7 @@ function buildReviewPages() {
                   const perGB = (p.price / getGB).toFixed(3);
                   return `
                     <tr>
-                      <td><strong>${p.name}</strong></td>
-                      <td>${p.cycle}</td>
+                      <td><strong>${p.name}</strong> <span style="font-size:0.75rem; color:var(--text-muted); display:block;">${p.cycle}</span></td>
                       <td><span style="color:var(--primary); font-weight:700;">¥${p.price}</span></td>
                       <td><strong>${p.traffic}</strong></td>
                       <td>¥${perGB} / GB</td>
@@ -1313,14 +1311,12 @@ function buildReviewPages() {
             <table class="styled-table">
               <thead>
                 <tr>
-                  <th>测试节点名称</th>
-                  <th>协议类型</th>
-                  <th>晚高峰延迟</th>
-                  <th>实测下行速率</th>
-                  <th>实测上行速率</th>
-                  <th>丢包率</th>
-                  <th>4K 秒开缓冲</th>
-                  <th>节点状态评级</th>
+                  <th style="width:28%;">测试节点名称</th>
+                  <th style="width:12%;">协议</th>
+                  <th style="width:14%;">晚高峰延迟</th>
+                  <th style="width:18%;">实测速率 (下行 / 上行)</th>
+                  <th style="width:14%;">丢包 / 4K缓冲</th>
+                  <th style="width:14%;">节点状态评级</th>
                 </tr>
               </thead>
               <tbody>
@@ -1329,10 +1325,14 @@ function buildReviewPages() {
                     <td><strong>${n.name}</strong></td>
                     <td><code>${n.protocol}</code></td>
                     <td><span style="color:var(--primary); font-weight:700;">${n.ping}</span></td>
-                    <td><strong>${n.down}</strong></td>
-                    <td>${n.up}</td>
-                    <td>${n.loss}</td>
-                    <td>${n.buffer}</td>
+                    <td>
+                      <strong>${n.down}</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">↑ ${n.up}</span>
+                    </td>
+                    <td>
+                      <strong>${n.loss}</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted); display:block;">缓冲 ${n.buffer}</span>
+                    </td>
                     <td><span class="badge-verified">${n.rating}</span></td>
                   </tr>
                 `).join('')}
