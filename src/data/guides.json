@@ -1,0 +1,482 @@
+[
+  {
+    "slug": "windows-clash-verge",
+    "system": "Windows 10 / 11",
+    "client": "Clash Verge Rev",
+    "category": "Windows",
+    "title": "Windows Clash Verge Rev 新手完整上手配置教程 - TZ网络实验室",
+    "h1": "Windows电脑科学上网教程：Clash Verge Rev安装与订阅配置",
+    "desc": "专为Windows 10/11用户编写的科学上网客户端图文配置指南。详解Clash Verge Rev下载、内核切换、节点延迟测速与系统代理分流规则设置。",
+    "date": "2026-03-01",
+    "keySteps": [
+      "从GitHub官方Release发布页下载最新便携版或安装版Clash Verge Rev",
+      "在机场用户控制台复制Clash订阅链接，粘贴到软件订阅窗口中点击下载",
+      "在订阅配置右键选择启用，并开启系统代理开关",
+      "在代理节点列表中选择延迟最低的亚太专线节点并测试连接"
+    ]
+  },
+  {
+    "slug": "windows-sing-box",
+    "system": "Windows 10 / 11",
+    "client": "Sing-box Windows",
+    "category": "Windows",
+    "title": "Windows Sing-box 客户端安装与图形界面订阅导入指南",
+    "h1": "Windows使用Sing-box教程：通用代理核心与规则配置实战",
+    "desc": "新一代通用网络代理工具Sing-box在Windows平台的图形客户端配置指南。包含订阅解析、TUN虚拟网卡及轻量内存优化。",
+    "date": "2026-02-28",
+    "keySteps": [
+      "下载Sing-box Windows最新GUI版本安装包并安装",
+      "添加支持Sing-box协议格式的订阅链接，解析节点列表",
+      "启用TUN全局虚拟网卡接管所有本地流量",
+      "测试Google与ChatGPT连通率与规则分流匹配"
+    ]
+  },
+  {
+    "slug": "windows-v2rayn",
+    "system": "Windows 10 / 11",
+    "client": "v2rayN",
+    "category": "Windows",
+    "title": "Windows v2rayN 客户端添加订阅与自建/机场节点使用教程",
+    "h1": "v2rayN Windows版配置指南：订阅更新与路由分流设置",
+    "desc": "老牌开源客户端v2rayN的完整图文教程。支持Shadowsocks、Vmess、VLESS与Trojan节点订阅更新及路由规则优化。",
+    "date": "2026-02-26",
+    "keySteps": [
+      "解压v2rayN全量依赖包（包含Xray/Sing-box双核心）",
+      "在菜单栏点击【订阅设置】-【添加】，输入机场提供的订阅链接并勾选启用",
+      "点击【订阅】-【更新订阅】，获取全部节点列表",
+      "右键底部托盘图标，将路由模式设置为【绕过大陆】并开启系统代理"
+    ]
+  },
+  {
+    "slug": "windows-proxy-port-troubleshooting",
+    "system": "Windows 10 / 11",
+    "client": "通用网络排错",
+    "category": "Windows",
+    "title": "Windows系统代理无法开启与端口占用排错全攻略",
+    "h1": "Windows代理开关自动关闭、7890端口冲突解决教程",
+    "desc": "解决Windows代理开关反复弹回关闭、7890/1080端口被其他程序占用以及卸载客户端后无法正常上网的系统级排错手册。",
+    "date": "2026-02-25",
+    "keySteps": [
+      "通过命令提示符执行 netstat -ano 查找占用7890端口的PID进程",
+      "在任务管理器中终结冲突后台进程或在客户端设置中更改本地监听端口",
+      "检查注册表Internet Settings中的ProxyEnable与ProxyServer键值",
+      "若断开客户端无法上网，在Windows网络设置中手动关闭【手动设置代理】开关"
+    ]
+  },
+  {
+    "slug": "windows-tun-game-mode",
+    "system": "Windows 10 / 11",
+    "client": "Clash Verge / Tun模式",
+    "category": "Windows",
+    "title": "Windows开机自启与Tun虚拟网卡外服游戏加速配置",
+    "h1": "Clash Verge Tun模式配置教程：免加速器低延迟畅玩外服联机",
+    "desc": "如何通过启用Clash Verge的Tun模式让Steam、Apex英雄、Valorant等外服游戏流量全面走专线加速，实现媲美专业加速器的超低延迟。",
+    "date": "2026-02-23",
+    "keySteps": [
+      "在Clash Verge设置中安装并启用Tun服务驱动",
+      "开启【Tun模式】开关，虚拟网卡将自动捕获所有UDP与TCP游戏流量",
+      "在节点列表中选择延迟最低的香港/日本电竞专线节点（如闪跃或隐形人）",
+      "验证游戏内Ping值与丢包率，享受晚高峰丝滑联机"
+    ]
+  },
+  {
+    "slug": "android-clash-meta",
+    "system": "Android",
+    "client": "Clash Meta for Android",
+    "category": "Android",
+    "title": "Android手机科学上网教程 - Clash Meta配置指南",
+    "h1": "安卓手机翻墙与机场节点配置：Clash Meta图文教程",
+    "desc": "Android设备快速配置科学上网节点图文教程。支持一键导入订阅URL、绕过局域网及大陆常用IP、应用分流与后台保活设置。",
+    "date": "2026-02-22",
+    "keySteps": [
+      "从GitHub官方仓库下载并安装 Clash Meta for Android (CMFA) APK 安装包",
+      "打开应用点击【配置】-【新配置】-【URL】，粘贴机场订阅链接并保存",
+      "返回主界面点击【启动】VPN服务，并在弹出窗口中允许创建VPN连接",
+      "进入【代理】选择心仪节点，并将分流模式切换为【规则模式】"
+    ]
+  },
+  {
+    "slug": "android-v2rayng",
+    "system": "Android",
+    "client": "v2rayNG",
+    "category": "Android",
+    "title": "Android v2rayNG 手机翻墙配置与分流白名单设置指南",
+    "h1": "v2rayNG 安卓客户端安装与订阅一键导入教程",
+    "desc": "轻量、省电的安卓翻墙客户端v2rayNG使用教程。涵盖订阅分组管理、国内应用分流绕过及真连接延迟批量测速技巧。",
+    "date": "2026-02-20",
+    "keySteps": [
+      "安装v2rayNG最新版，点击左侧菜单栏选择【订阅分组设置】",
+      "添加新分组，将机场订阅URL填入并保存",
+      "返回主列表，点击右上角三点菜单选择【更新订阅】",
+      "点击右下角V字图标启动连接，开启【分应用代理】仅加速外网软件"
+    ]
+  },
+  {
+    "slug": "android-sing-box",
+    "system": "Android",
+    "client": "Sing-box for Android",
+    "category": "Android",
+    "title": "Android Sing-box 客户端安装与图形界面订阅导入指南",
+    "h1": "安卓Sing-box配置指南：新一代高效内核与低耗电模式",
+    "desc": "详解Sing-box在Android手机端的安装配置与Profile管理。享受低CPU占用、长效续航与极速网页分流体验。",
+    "date": "2026-02-18",
+    "keySteps": [
+      "下载并安装Sing-box官方Android客户端",
+      "在Profiles标签中添加远程配置URL，拉取节点规则",
+      "在Dashboard中点击Start启动VPN连接",
+      "在Groups分组中按需挑选香港或新加坡优化节点"
+    ]
+  },
+  {
+    "slug": "android-split-tunneling-wechat",
+    "system": "Android",
+    "client": "分应用代理",
+    "category": "Android",
+    "title": "Android 手机微信不走代理与本地应用分流排除技巧",
+    "h1": "手机翻墙微信免风控：Android客户端分应用代理实操",
+    "desc": "开启科学上网后微信提示异地登录、网银无法打开？手把手教你配置分应用代理（Split Tunneling），仅让海外App走代理通道。",
+    "date": "2026-02-16",
+    "keySteps": [
+      "进入客户端【设置】-【网络】或【分应用代理】选项",
+      "开启【分应用代理】功能，并将工作模式选择为【白名单】或【黑名单】",
+      "在应用列表中勾选需要代理的应用（Chrome、YouTube、X、Telegram、ChatGPT）",
+      "保持微信、支付宝、网银应用直连本地宽带，彻底避免风控警告"
+    ]
+  },
+  {
+    "slug": "android-background-battery-optimization",
+    "system": "Android",
+    "client": "系统电源管理",
+    "category": "Android",
+    "title": "Android 后台经常被杀与电池保活优化完整指南",
+    "h1": "安卓手机锁屏翻墙断连？客户端后台保活与防杀后台设置",
+    "desc": "小米MIUI/HyperOS、华为HarmonyOS、OPPO ColorOS及vivo OriginOS深度优化教程，彻底解决手机熄屏断网痛点。",
+    "date": "2026-02-14",
+    "keySteps": [
+      "进入系统【应用管理】，找到代理软件，将【省电策略】改为【无限制】",
+      "在手机多任务后台界面长按应用卡片，点击【小锁】锁定常驻后台",
+      "开启【自启动】与【关联启动】权限，允许后台弹窗通知",
+      "在客户端设置中勾选【前台通知服务】以提高进程存活优先级"
+    ]
+  },
+  {
+    "slug": "ios-shadowrocket-complete",
+    "system": "iOS / iPadOS",
+    "client": "Shadowrocket (小火箭)",
+    "category": "iOS",
+    "title": "iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置",
+    "h1": "苹果iOS科学上网教程：小火箭Shadowrocket安装与节点导入",
+    "desc": "苹果手机与iPad使用Shadowrocket（小火箭）科学上网保姆级教程。包含外区Apple ID获取、节点一键添加、全局分流模式与自动更新订阅规则。",
+    "date": "2026-02-12",
+    "keySteps": [
+      "在App Store登录美区/港区海外Apple ID，搜索并购买下载Shadowrocket",
+      "登录机场控制台点击【一键导入小火箭】或复制订阅链接打开小火箭自动识别",
+      "在小火箭首页节点列表中选择节点，并开启最上方主开关",
+      "将全局路由设置为【配置 (Config)】模式，实现国内直连海外翻墙"
+    ]
+  },
+  {
+    "slug": "ios-apple-id-get-shadowrocket",
+    "system": "iOS / iPadOS",
+    "client": "App Store 海外账号",
+    "category": "iOS",
+    "title": "iOS 共享海外 Apple ID 获取与购买 Shadowrocket 防踩坑",
+    "h1": "美区Apple ID注册与小火箭下载防封号指南",
+    "desc": "国区App Store搜不到小火箭怎么办？教你安全使用外区Apple ID下载正版Shadowrocket，严格避免锁机与隐私泄露风险。",
+    "date": "2026-02-10",
+    "keySteps": [
+      "切勿在iPhone【系统设置】中登录外区账号！必须且只能在【App Store】中登录",
+      "使用外区账号搜索【Shadowrocket】（售价2.99美元）进行下载",
+      "下载完成后立即在App Store退出外区ID并换回常用国区账号",
+      "小火箭下载后将永久保存在本地，换回账号不影响后续正常使用与节点导入"
+    ]
+  },
+  {
+    "slug": "ios-quantumult-x",
+    "system": "iOS / iPadOS",
+    "client": "Quantumult X (圈X)",
+    "category": "iOS",
+    "title": "iOS Quantumult X (圈X) 策略组与分流重定向配置教程",
+    "h1": "Quantumult X 圈X入门指南：分流策略与节点资源订阅",
+    "desc": "iOS平台高颜值专业网络工具Quantumult X全景教程。包含节点资源引用、分流规则集（Rule）配置与媒体解锁策略组划分。",
+    "date": "2026-02-08",
+    "keySteps": [
+      "打开圈X点击右下角风车图标，进入节点管理",
+      "点击【引用 (资源)】，添加机场提供的Quantumult X专有订阅链接并解析",
+      "在分流配置中订阅常用去广告与流媒体规则集",
+      "长按底部中心圆钮启动VPN代理服务并选择延迟最低节点"
+    ]
+  },
+  {
+    "slug": "ios-loon",
+    "system": "iOS / iPadOS",
+    "client": "Loon",
+    "category": "iOS",
+    "title": "iOS Loon 客户端安装与节点订阅规则导入指南",
+    "h1": "苹果Loon使用教程：轻量级全能网络调试与节点订阅",
+    "desc": "界面清新、功能强大的iOS代理工具Loon配置指南。详解策略组自建、节点批量测速与插件中心扩展玩法。",
+    "date": "2026-02-06",
+    "keySteps": [
+      "在外区App Store获取Loon并打开，点击【配置】-【订阅节点】",
+      "粘贴机场订阅链接，拉取所有专线节点",
+      "在策略组中为流媒体和OpenAI指定特定地区解锁节点",
+      "点击右上角启动开关，并在弹窗中信任VPN配置文件"
+    ]
+  },
+  {
+    "slug": "ios-surge",
+    "system": "iOS / iPadOS",
+    "client": "Surge 5",
+    "category": "iOS",
+    "title": "iOS Surge 5 超级网关使用与高级分流规则配置",
+    "h1": "Surge 5 iOS全方位教程：高阶开发者网络工具与智能代理",
+    "desc": "苹果生态标杆级网络工具Surge 5使用教程。包含托管配置URL导入、策略组编排、网络诊断面板与WiFi自动切换策略。",
+    "date": "2026-02-04",
+    "keySteps": [
+      "获取Surge 5订阅凭证，在首页点击【安装配置文件】-【从URL下载】",
+      "输入机场专供托管配置文件URL完成一键初始化",
+      "在控制面板中查看实时网络延迟与请求日志",
+      "启动System Proxy与Outbound策略，享受极致稳定转发"
+    ]
+  },
+  {
+    "slug": "macos-clash-verge",
+    "system": "macOS",
+    "client": "Clash Verge Rev Mac",
+    "category": "macOS",
+    "title": "Mac电脑科学上网配置指南 - Clash Verge教程",
+    "h1": "苹果Mac系统科学上网教程：Clash Verge配置与日常优化",
+    "desc": "适用于macOS（Intel与Apple Silicon M1/M2/M3/M4芯片）的科学上网指南。详解Tun虚拟网卡模式、终端Terminal代理配置与开机自启。",
+    "date": "2026-02-02",
+    "keySteps": [
+      "下载Clash Verge Mac对应架构（Apple Silicon arm64 或 Intel x64）dmg安装包并拖入应用程序",
+      "首次打开若提示无法验证开发者，前往系统设置【安全性与隐私】点击【仍要打开】",
+      "在订阅栏导入机场提供的Clash链接并开启系统代理",
+      "可在菜单栏设置开机自动启动并在后台静默运行"
+    ]
+  },
+  {
+    "slug": "macos-sing-box",
+    "system": "macOS",
+    "client": "Sing-box macOS",
+    "category": "macOS",
+    "title": "macOS Sing-box 图形版安装与快速分流规则设定",
+    "h1": "Mac使用Sing-box教程：原生态轻量GUI与网络加速",
+    "desc": "探讨在Mac平台安装运行官方Sing-box原生界面，享受极低的内存占用与迅捷的DNS分流匹配。",
+    "date": "2026-01-30",
+    "keySteps": [
+      "通过官方dmg安装Sing-box图形版并赋予网络扩展权限",
+      "导入Sing-box格式配置规则，开启自动更新频率",
+      "选择香港或新加坡专线作为主要出口",
+      "验证Safari与Chrome浏览器多标签页秒开体验"
+    ]
+  },
+  {
+    "slug": "macos-terminal-proxy",
+    "system": "macOS",
+    "client": "Terminal / zsh",
+    "category": "macOS",
+    "title": "macOS 终端 Terminal / iTerm2 终端代理与环境变量配置",
+    "h1": "Mac命令行翻墙教程：export http_proxy与curl加速全攻略",
+    "desc": "为什么开了代理浏览器能上网但终端pip/npm依然超时？教你在zsh/bash配置文件中配置一键终端代理加速命令。",
+    "date": "2026-01-28",
+    "keySteps": [
+      "打开终端，确认当前代理客户端本地监听端口（默认通常为7890）",
+      "编辑 ~/.zshrc 文件，添加 setproxy 与 unsetproxy 快速别名函数",
+      "在终端执行 setproxy，配置 export http_proxy=http://127.0.0.1:7890",
+      "运行 curl -i https://ipinfo.io 测试终端是否已成功显示海外出口IP"
+    ]
+  },
+  {
+    "slug": "macos-git-clone-speedup",
+    "system": "macOS",
+    "client": "Git / GitHub",
+    "category": "macOS",
+    "title": "macOS Git Clone 与 GitHub 访问加速代理配置实操",
+    "h1": "Git命令行代理配置：解决GitHub克隆代码龟速与连接中断",
+    "desc": "专为程序员准备的Git代理配置手册。针对github.com单独配置socks5/http代理，既保证克隆飞速又不影响内网Gitlab交互。",
+    "date": "2026-01-26",
+    "keySteps": [
+      "执行 git config --global http.https://github.com.proxy socks5://127.0.0.1:7890",
+      "执行 git config --global https.https://github.com.proxy socks5://127.0.0.1:7890",
+      "该配置仅针对github.com域名生效，公司内网自建代码库完全直连",
+      "测试 git clone 大型开源仓库，下载速度瞬间跑满专线带宽"
+    ]
+  },
+  {
+    "slug": "macos-pac-auto-proxy",
+    "system": "macOS",
+    "client": "网络偏好设置",
+    "category": "macOS",
+    "title": "macOS 系统网络偏好设置与PAC自动代理配置教程",
+    "h1": "Mac免安装客户端翻墙？PAC自动代理脚本配置指南",
+    "desc": "利用macOS系统原生【网络偏好设置】配置PAC脚本，实现免常驻第三方重型软件的极简科学上网方案。",
+    "date": "2026-01-24",
+    "keySteps": [
+      "进入macOS【系统设置】-【网络】- 选择当前活跃的WiFi或有线网卡",
+      "点击【详细信息】-【代理】，勾选【自动代理配置】",
+      "填入局域网或内网软路由提供的PAC脚本URL",
+      "保存后系统将自动根据规则对受限域名进行按需转发"
+    ]
+  },
+  {
+    "slug": "linux-clash-command-line",
+    "system": "Linux",
+    "client": "Clash / Mihomo Core",
+    "category": "Linux",
+    "title": "Linux Ubuntu / Debian 命令行配置 Clash 核心服务",
+    "h1": "Linux服务器与VPS科学上网教程：systemd后台服务托管",
+    "desc": "在无图形桌面的Ubuntu/Debian/CentOS服务器配置Clash内核教程。包含配置文件自动拉取、RESTful控制面板与systemd开机自启。",
+    "date": "2026-01-22",
+    "keySteps": [
+      "下载并解压 clash-linux 二进制文件至 /usr/local/bin/clash 并赋予执行权限",
+      "在 ~/.config/clash/ 目录下下载并配置 config.yaml 订阅文件",
+      "编写 /etc/systemd/system/clash.service 守护进程配置文件",
+      "执行 systemctl enable --now clash，配置系统环境变量代理出口"
+    ]
+  },
+  {
+    "slug": "linux-terminal-proxy-environment",
+    "system": "Linux",
+    "client": "bash / environment",
+    "category": "Linux",
+    "title": "Linux 终端无头服务器系统配置全局与局部代理指南",
+    "h1": "Linux终端科学上网配置：apt/docker/wget全面加速指南",
+    "desc": "解决Linux服务器部署Docker镜像、apt更新软件包及git拉取依赖频繁网络超时的问题，详解全局与单个应用代理注入策略。",
+    "date": "2026-01-20",
+    "keySteps": [
+      "在 /etc/environment 中添加全局 http_proxy 与 https_proxy",
+      "为 Docker 守护进程配置 /etc/systemd/system/docker.service.d/http-proxy.conf",
+      "为 apt 包管理器创建 /etc/apt/apt.conf.d/80proxy 专用配置",
+      "重启相关系统服务，验证国内服务器出海访问速度"
+    ]
+  },
+  {
+    "slug": "router-openwrt-openclash",
+    "system": "Router / OpenWrt",
+    "client": "OpenClash 旁路由",
+    "category": "路由器",
+    "title": "路由器 OpenWrt / iStoreOS 固件安装 OpenClash 旁路由教程",
+    "h1": "家庭全屋无感翻墙：软路由OpenClash安装与Fake-IP模式配置",
+    "desc": "让电视盒子、游戏主机（PS5/Switch）、手机平板无需安装任何客户端自动科学上网！手把手带你配置OpenWrt软路由与OpenClash插件。",
+    "date": "2026-01-18",
+    "keySteps": [
+      "在OpenWrt软件包管理器中安装luci-app-openclash及对应核心内核",
+      "进入【服务】-【OpenClash】，在【配置订阅】中填入机场订阅URL并下载配置",
+      "运行模式选择【Fake-IP (增强模式)】或【Redir-Host】，开启DNS防污染",
+      "点击【应用配置】，局域网所有设备连接WiFi即可直接访问外网与流媒体"
+    ]
+  },
+  {
+    "slug": "tv-appletv-shadowrocket",
+    "system": "Apple TV",
+    "client": "Shadowrocket tvOS",
+    "category": "电视盒子",
+    "title": "电视盒子 Apple TV 安装 Shadowrocket tvOS 版科学上网教程",
+    "h1": "Apple TV大屏幕4K追剧指南：小火箭tvOS版节点配置实操",
+    "desc": "tvOS 17全新支持VPN扩展！详解在Apple TV大屏幕上直接运行Shadowrocket，解锁Netflix 4K HDR、Disney+与YouTube 4K原画质。",
+    "date": "2026-01-16",
+    "keySteps": [
+      "在Apple TV的App Store登录已购小火箭的海外Apple ID并安装应用",
+      "打开iPhone上的小火箭，在【设置】中开启【局域网共享】同步配置到Apple TV",
+      "在Apple TV界面启动Shadowrocket并允许创建VPN通道",
+      "打开Netflix或YouTube体验秒开杜比视界与4K超清画质"
+    ]
+  },
+  {
+    "slug": "tv-android-clash",
+    "system": "Android TV",
+    "client": "Clash for Android TV",
+    "category": "电视盒子",
+    "title": "安卓电视 TV 盒子安装 Clash for Android 遥控操作配置教程",
+    "h1": "安卓电视盒子科学上网教程：小米电视/索尼/外贸盒子实操",
+    "desc": "如何通过U盘将Clash for Android安装到电视盒子，并用遥控器配合鼠标模式导入订阅与开启自启。",
+    "date": "2026-01-14",
+    "keySteps": [
+      "使用U盘将Clash for Android APK复制并安装至安卓电视系统",
+      "在手机或电脑浏览器中访问电视端Clash生成的局域网配置网页导入订阅",
+      "使用电视遥控器选中目标亚太高速专线节点",
+      "开启自动开机自启并连接，享受大屏无缓冲追剧"
+    ]
+  },
+  {
+    "slug": "browser-chrome-switchyomega",
+    "system": "Chrome / Edge",
+    "client": "SwitchyOmega",
+    "category": "浏览器",
+    "title": "Chrome 浏览器 SwitchyOmega / ZeroOmega 插件独立代理配置指南",
+    "h1": "浏览器单独翻墙教程：SwitchyOmega扩展自动切换分流规则",
+    "desc": "不想让系统全局开启代理？教你使用Chrome扩展插件SwitchyOmega仅让浏览器特定标签页走代理，微信与办公软件完全不受干扰。",
+    "date": "2026-01-12",
+    "keySteps": [
+      "在Chrome应用商店安装ZeroOmega或Proxy SwitchyOmega扩展插件",
+      "新建情景模式【proxy】，协议选SOCKS5或HTTP，服务器填127.0.0.1，端口填7890",
+      "新建【auto switch】自动切换规则，导入GFWList在线更新规则列表",
+      "在扩展图标处点击选择【auto switch】，浏览器将智能根据网址自动走代理"
+    ]
+  },
+  {
+    "slug": "browser-firefox-webrtc-leak-prevention",
+    "system": "Firefox",
+    "client": "Firefox 安全设置",
+    "category": "浏览器",
+    "title": "Firefox 浏览器独立代理与防WebRTC真实IP泄漏配置",
+    "h1": "火狐浏览器高级隐私防护：关闭WebRTC防真实地址暴露",
+    "desc": "使用代理翻墙依然被海外网站检测到真实国内IP？全面科普WebRTC穿透漏洞并演示在Firefox中彻底禁用WebRTC保护个人隐私。",
+    "date": "2026-01-10",
+    "keySteps": [
+      "在Firefox地址栏输入 about:config 并接受风险提示",
+      "搜索 media.peerconnection.enabled，双击将其键值改为 false",
+      "在设置【常规】-【网络设置】中指定专用SOCKS5本地代理",
+      "访问 browserleaks.com/webrtc 验证WebRTC已完全禁用且无真实IP暴露"
+    ]
+  },
+  {
+    "slug": "chatgpt-access-denied-fix",
+    "system": "通用平台",
+    "client": "AI专属规则",
+    "category": "故障排查",
+    "title": "ChatGPT 客户端提示 Access Denied 与代理规则修复教程",
+    "h1": "解决ChatGPT无法访问、1020报错与Cloudflare拦截教程",
+    "desc": "汇总2026年最新OpenAI与Claude风控对抗策略。如何挑选原生干净家庭住宅IP节点、配置分流路由规则彻底告别封号拦截。",
+    "date": "2026-01-08",
+    "keySteps": [
+      "检查当前节点是否为数据中心被标记黑名单的IP段，更换为原生住宅专线节点",
+      "在客户端分流规则中将 openai.com 与 auth0.openrouter.ai 设置为强制走AI专线",
+      "清空浏览器关于openai域名的全部Cookie与Local Storage缓存并重启浏览器",
+      "开启浏览器隐私无痕模式再次登录，避免历史脏缓存干扰风控判定"
+    ]
+  },
+  {
+    "slug": "telegram-proxy-mtproto-socks5",
+    "system": "全平台",
+    "client": "Telegram",
+    "category": "应用教程",
+    "title": "Telegram 电报 MTProto 与 Socks5 独立代理配置图文指南",
+    "h1": "Telegram连接不上？电报内置Socks5代理设置与一键连入",
+    "desc": "不需要系统开启全局代理！教你利用Telegram官方内置的Socks5与MTProto专属网络通道实现电报独立极速收发消息。",
+    "date": "2026-01-06",
+    "keySteps": [
+      "打开Telegram进入【Settings (设置)】-【Data and Storage (数据与存储)】",
+      "滑到底部点击【Proxy Settings (代理设置)】，点击【Add Proxy】",
+      "选择SOCKS5，服务器填127.0.0.1，端口填客户端SOCKS端口（通常为7890）",
+      "开启【Use Proxy】，主界面显示已连接盾牌图标即配置成功"
+    ]
+  },
+  {
+    "slug": "subscription-update-failure-troubleshooting",
+    "system": "全平台",
+    "client": "排错诊断",
+    "category": "故障排查",
+    "title": "订阅链接无法更新、超时或报错 500/404 故障排查手册",
+    "h1": "机场订阅更新失败排查指南：网络超时与证书错误解决办法",
+    "desc": "遇到订阅更新报错连接超时、服务器返回404或配置解析失败？梳理6种最常见故障场景与3分钟自救解决方案。",
+    "date": "2026-01-04",
+    "keySteps": [
+      "第一步：检查订阅链接本身是否失效，可在浏览器无痕窗口尝试打开该URL",
+      "第二步：检查订阅下发服务器是否被墙，可开启手机流量热点或借助临时节点更新",
+      "第三步：检查客户端是否勾选了【跳过证书验证 (Skip Cert Verify)】",
+      "第四步：前往机场后台查看套餐流量是否已经耗尽或账号已过期"
+    ]
+  }
+]

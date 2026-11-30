@@ -1,13 +1,17 @@
 /**
- * Build Script for TZ Network Blog
- * Updated with 14 brand profiles, exact prices, traffic, coupons, and aff links from jiediantuijian.shop
+ * Comprehensive Build Script for TZ Network Blog
+ * Generates 14 brand profiles & reviews, 30 detailed guides, 100 in-depth articles, hubs, and technical SEO assets
+ * 100% relative paths, zero heavy dependencies, file:// and Cloudflare Pages compatible
  */
 
 const fs = require('fs');
 const path = require('path');
 const { ROOT_DIR, DOMAIN, AIRPORTS, ensureDir, getRelRoot, renderPage } = require('./template');
 
-console.log('🚀 Starting TZ Network Blog Static Site Generator (14 Brands)...');
+const GUIDES = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'src', 'data', 'guides.json'), 'utf8'));
+const ARTICLES = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'src', 'data', 'articles.json'), 'utf8'));
+
+console.log(`🚀 Starting Full Site Build: ${AIRPORTS.length} Brands, ${GUIDES.length} Guides, ${ARTICLES.length} Articles...`);
 
 const generatedPages = [];
 
@@ -16,11 +20,10 @@ function writeHtml(relFilePath, htmlContent) {
   ensureDir(path.dirname(fullPath));
   fs.writeFileSync(fullPath, htmlContent, 'utf8');
   generatedPages.push(relFilePath);
-  console.log(`  [Generated] ${relFilePath}`);
 }
 
 // ==========================================
-// 1. HOMEPAGE: index.html
+// 1. HOMEPAGE
 // ==========================================
 function buildHomepage() {
   const relPath = 'index.html';
@@ -28,7 +31,7 @@ function buildHomepage() {
 
   const airportCardsHtml = AIRPORTS.map((ap, idx) => `
     <div class="airport-card ${idx === 0 ? 'featured' : ''}">
-      ${idx === 0 ? '<div class="featured-ribbon">编辑主推 · 综合第一</div>' : (ap.coupon ? `<div class="featured-ribbon" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">专属券: ${ap.coupon}</div>` : '')}
+      ${idx === 0 ? '<div class="featured-ribbon">综合首推 · 综合第一</div>' : (ap.coupon ? `<div class="featured-ribbon" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">专属券: ${ap.coupon}</div>` : '')}
       <div class="card-top">
         <h3 class="card-title">${ap.name}</h3>
         <span class="badge-verified">已实测核验</span>
@@ -184,7 +187,7 @@ function buildHomepage() {
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">2026已核实验证机场综合排行榜</h2>
-          <p class="section-subtitle">数据来源于TZ网络实验室持续路由监测与日常实测，定期更新</p>
+          <p class="section-subtitle">数据来源于TZ网络实验室持续路由监测与日常实测，严格按指定排名呈现</p>
         </div>
         <div class="table-responsive">
           <table class="styled-table">
@@ -270,65 +273,29 @@ function buildHomepage() {
       </div>
     </section>
 
-    <!-- Section 8: 最新深度评测 -->
-    <section class="py-8">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">最新独立机场深度评测报告</h2>
-          <p class="section-subtitle">严格区分官方公开参数与实验室实测数据，指出优势也直面短板</p>
-        </div>
-        <div class="airport-grid">
-          ${AIRPORTS.slice(0, 3).map(ap => `
-            <div class="related-card" style="display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                <span class="badge-verified" style="margin-bottom:8px; display:inline-block;">深度实测报告</span>
-                <h3 style="font-size:1.15rem; margin-bottom:8px;"><a href="${relRoot}review/${ap.slug}/index.html">${ap.name} 深度横评</a></h3>
-                <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">${ap.advantages[0]}</p>
-                <div style="font-size:0.8rem; color:var(--text-light); margin-bottom:16px;">短板：${ap.disadvantages[0]}</div>
-              </div>
-              <div style="display:flex; gap:8px;">
-                <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网</a>
-                <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="flex:1;">评测详情</a>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 9: 教程中心 -->
+    <!-- Section 8: 最新教程专区 (精选4篇) -->
     <section class="py-8" style="background-color: #ffffff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">全平台客户端使用与配置教程</h2>
-          <p class="section-subtitle">涵盖 Windows、Android、iOS 与 macOS 主流开源工具图文指南</p>
+          <h2 class="section-title">使用教程精选 (共30篇系统教程)</h2>
+          <p class="section-subtitle">涵盖 Windows、Android、iOS、macOS、Linux、软路由与电视盒子图文上手指南</p>
         </div>
-        <div class="category-grid">
-          <a href="${relRoot}guides/windows/index.html" class="category-card">
-            <div class="category-icon">💻</div>
-            <div class="category-name">Windows 教程</div>
-            <div class="category-desc">Clash Verge Rev / Sing-box 安装与订阅导入</div>
-          </a>
-          <a href="${relRoot}guides/android/index.html" class="category-card">
-            <div class="category-icon">📱</div>
-            <div class="category-name">Android 手机教程</div>
-            <div class="category-desc">Clash Meta / v2rayNG 下载与分流配置</div>
-          </a>
-          <a href="${relRoot}guides/ios/index.html" class="category-card">
-            <div class="category-icon">🍏</div>
-            <div class="category-name">iOS 苹果教程</div>
-            <div class="category-desc">小火箭 Shadowrocket 安装与规则设置</div>
-          </a>
-          <a href="${relRoot}guides/macos/index.html" class="category-card">
-            <div class="category-icon">🖥️</div>
-            <div class="category-name">macOS 电脑教程</div>
-            <div class="category-desc">Clash Verge Mac 版系统代理与Tun模式</div>
-          </a>
+        <div class="related-grid">
+          ${GUIDES.slice(0, 4).map(g => `
+            <a href="${relRoot}guides/${g.slug}/index.html" class="related-card">
+              <span class="badge-verified" style="margin-bottom:6px; display:inline-block;">${g.category} · ${g.client}</span>
+              <h4>${g.h1}</h4>
+              <p>${g.desc}</p>
+            </a>
+          `).join('')}
+        </div>
+        <div style="text-align:center; margin-top:20px;">
+          <a href="${relRoot}guides/index.html" class="btn btn-outline">浏览全部 30 篇图文教程大全 &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 10: 知识百科 -->
+    <!-- Section 9: 知识百科专区 -->
     <section class="py-8">
       <div class="container">
         <div class="section-header">
@@ -356,35 +323,29 @@ function buildHomepage() {
       </div>
     </section>
 
-    <!-- Section 11: 最新文章 -->
+    <!-- Section 10: 深度解析文章 (共100篇精选) -->
     <section class="py-8" style="background-color: #ffffff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">深度解析文章与行业动态</h2>
-          <p class="section-subtitle">从避坑策略到技术原理，帮助您全方位把控网络工具安全</p>
+          <h2 class="section-title">深度解析文章专栏 (100篇权威文章)</h2>
+          <p class="section-subtitle">从避坑策略到技术原理、AI专线、4K流媒体与外贸安全全景覆盖</p>
         </div>
         <div class="related-grid">
-          <a href="${relRoot}blog/how-to-choose-airport/index.html" class="related-card">
-            <h4>2026新手如何选购机场？避坑与选购核心指南</h4>
-            <p>系统化梳理新手在选购翻墙梯子时的常见误区，教你按预算和用途做出理性抉择。</p>
-          </a>
-          <a href="${relRoot}blog/airport-risk-prevention/index.html" class="related-card">
-            <h4>机场跑路有哪些常见征兆？如何保护订阅资金</h4>
-            <p>分析跑路站前期的异常降价打折、失联预警与多梯子备份策略。</p>
-          </a>
-          <a href="${relRoot}blog/peak-hour-lag-solution/index.html" class="related-card">
-            <h4>为什么你的机场晚高峰变卡？网络拥堵原理剖析</h4>
-            <p>解密国际出口QoS限速、骨干网拥塞与专线如何实现晚高峰丝滑加速。</p>
-          </a>
-          <a href="${relRoot}blog/proxy-protocols-comparison/index.html" class="related-card">
-            <h4>Shadowsocks/Trojan/VLESS/Hysteria2 协议对比</h4>
-            <p>从特征伪装、抗阻断算法到高丢包优化，全景剖析主流代理协议技术演进。</p>
-          </a>
+          ${ARTICLES.slice(0, 6).map(art => `
+            <a href="${relRoot}blog/${art.slug}/index.html" class="related-card">
+              <span style="font-size:0.75rem; color:var(--text-light); margin-bottom:4px; display:block;">${art.date} · ${art.category}</span>
+              <h4>${art.h1}</h4>
+              <p>${art.desc}</p>
+            </a>
+          `).join('')}
+        </div>
+        <div style="text-align:center; margin-top:20px;">
+          <a href="${relRoot}blog/index.html" class="btn btn-outline">浏览全部 100 篇深度科普博文 &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 12: FAQ -->
+    <!-- Section 11: FAQ -->
     <section class="py-12">
       <div class="container">
         <div class="section-header">
@@ -623,7 +584,7 @@ function buildRankingPages() {
       title: '2026年稳定机场节点与高速线路综合排行榜 - TZ网络实验室',
       h1: '2026年优质机场节点与高速网络线路综合排行榜',
       desc: '基于真实晚高峰稳定性、单GB成本、流媒体与AI解锁率等多维度权重的2026综合排行榜。全方位呈现14大品牌真实优劣势。',
-      sortFn: null, // strictly preserve 1 to 14 master ranking order
+      sortFn: null, // strictly preserve 1 to 14 master ranking
       ruleText: '综合榜综合考量：晚高峰稳定性(40%) + 节点覆盖度(25%) + 单GB性价比(20%) + 客服与技术运维(15%)。'
     },
     {
@@ -1096,45 +1057,144 @@ function buildComparePage() {
 }
 
 // ==========================================
-// 7. CLIENT GUIDES (4 pages)
+// 7. 30 CLIENT GUIDES + GUIDE HUB (31 pages)
 // ==========================================
 function buildGuidePages() {
-  const guides = [
+  // 1. Guides Hub
+  {
+    const relPath = 'guides/index.html';
+    const relRoot = getRelRoot(relPath);
+
+    const cardsHtml = GUIDES.map(g => `
+      <div class="quick-answer-card">
+        <span class="badge-verified" style="margin-bottom:8px; display:inline-block;">${g.category} · ${g.client}</span>
+        <h2 style="font-size:1.25rem; margin:6px 0;"><a href="${relRoot}guides/${g.slug}/index.html">${g.h1}</a></h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">${g.desc}</p>
+        <a href="${relRoot}guides/${g.slug}/index.html" class="btn btn-outline btn-sm">阅读完整图文教程 &rarr;</a>
+      </div>
+    `).join('');
+
+    const bodyHtml = `
+      <div class="container py-8">
+        <header class="article-header">
+          <h1 class="article-title">全平台科学上网客户端使用与配置教程大全 (30篇指南)</h1>
+          <p style="color:var(--text-muted); font-size:1rem;">覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由及电视盒子</p>
+        </header>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+          ${cardsHtml}
+        </div>
+      </div>
+    `;
+
+    const html = renderPage({
+      relPath,
+      canonicalUrl: `${DOMAIN}/${relPath}`,
+      title: '科学上网客户端使用教程大全 (30篇系统指南) - TZ网络实验室',
+      description: '汇总Windows/Mac/iOS/安卓/软路由全平台科学上网配置教程，从Clash、小火箭到Sing-box与Tun虚拟网卡全景覆盖。',
+      keywords: '科学上网教程, 翻墙教程, Clash配置, Shadowrocket教程, Sing-box教程, 机场节点导入',
+      activeNav: 'guides',
+      breadcrumbs: [
+        { name: '首页', href: `${relRoot}index.html` },
+        { name: '使用教程', href: `${relRoot}${relPath}` }
+      ],
+      bodyHtml
+    });
+
+    writeHtml(relPath, html);
+  }
+
+  // 1.5. Platform Hubs (Windows / Android / iOS / macOS)
+  const platforms = [
     {
       slug: 'windows',
-      title: 'Windows科学上网客户端使用指南 - Clash Verge Rev与Sing-box教程',
-      h1: 'Windows电脑科学上网教程：Clash Verge Rev安装与订阅配置',
-      desc: '专为Windows 10/11用户编写的科学上网客户端图文配置指南。详解Clash Verge Rev下载、内核切换、节点延迟测速与系统代理分流规则设置。',
-      client: 'Clash Verge Rev',
-      system: 'Windows 10 / 11'
+      name: 'Windows',
+      title: 'Windows 电脑科学上网与客户端配置教程大全 - TZ网络实验室',
+      h1: 'Windows 平台科学上网与客户端配置指南',
+      desc: '专为 Windows 10/11 用户整理的科学上网配置教程，涵盖 Clash Verge Rev、v2rayN、Sing-box、NekoBox 及 Tun 虚拟网卡接管技术。',
+      filter: g => g.system.includes('Windows') || g.slug.includes('windows') || g.system === '全平台' || g.system === '通用平台'
     },
     {
       slug: 'android',
-      title: 'Android手机科学上网教程 - Clash Meta for Android与v2rayNG',
-      h1: '安卓手机翻墙与机场节点配置：Clash与v2rayNG图文教程',
-      desc: 'Android设备快速配置科学上网节点图文教程。支持一键导入订阅URL、绕过局域网及大陆常用IP、应用分流与后台保活设置。',
-      client: 'Clash Meta (Clash Nyanpasu)',
-      system: 'Android 10 - 15'
+      name: 'Android',
+      title: 'Android 安卓手机科学上网与代理客户端配置教程 - TZ网络实验室',
+      h1: 'Android 安卓平台科学上网配置指南',
+      desc: '专为安卓手机与平板整理的翻墙代理指南，涵盖 Clash Meta for Android (CMFA)、v2rayNG、Sing-box 手机端以及后台省电保活设置。',
+      filter: g => g.system.includes('Android') || g.slug.includes('android') || g.system === '全平台' || g.system === '通用平台'
     },
     {
       slug: 'ios',
-      title: 'iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置',
-      h1: '苹果iOS科学上网教程：小火箭Shadowrocket安装与节点导入',
-      desc: '苹果手机与iPad使用Shadowrocket（小火箭）科学上网保姆级教程。包含外区Apple ID获取、节点一键添加、全局分流模式与自动更新订阅规则。',
-      client: 'Shadowrocket (小火箭)',
-      system: 'iOS / iPadOS'
+      name: 'iOS / iPadOS',
+      title: 'iOS 苹果手机科学上网与小火箭Shadowrocket配置教程 - TZ网络实验室',
+      h1: 'iOS / iPadOS 苹果生态科学上网配置指南',
+      desc: '针对 iPhone 与 iPad 用户的系统化代理指南，涵盖 Shadowrocket (小火箭)、Quantumult X、Loon、Stash (Clash for iOS) 订阅导入与美区 Apple ID 获取。',
+      filter: g => g.system.includes('iOS') || g.slug.includes('ios') || g.slug.includes('shadowrocket') || g.system.includes('Apple') || g.system === '全平台' || g.system === '通用平台'
     },
     {
       slug: 'macos',
-      title: 'Mac电脑科学上网配置指南 - Clash Verge与Sing-box教程',
-      h1: '苹果Mac系统科学上网教程：Clash Verge配置与日常优化',
-      desc: '适用于macOS（Intel与Apple Silicon M1/M2/M3/M4芯片）的科学上网指南。详解Tun虚拟网卡模式、终端Terminal代理配置与开机自启。',
-      client: 'Clash Verge Rev (macOS)',
-      system: 'macOS Monterey / Ventura / Sonoma / Sequoia'
+      name: 'macOS',
+      title: 'macOS 苹果电脑科学上网与客户端配置教程 - TZ网络实验室',
+      h1: 'macOS 苹果电脑科学上网配置指南',
+      desc: '专为 Mac (Apple Silicon M系列及 Intel 芯片) 打造的代理配置教程，涵盖 Clash Verge Rev Mac版、Surge for Mac、Sing-box 以及终端代理命令配置。',
+      filter: g => g.system.includes('macOS') || g.slug.includes('mac') || g.system === '全平台' || g.system === '通用平台'
     }
   ];
 
-  guides.forEach(g => {
+  platforms.forEach(p => {
+    const relPath = `guides/${p.slug}/index.html`;
+    const relRoot = getRelRoot(relPath);
+    const matchedGuides = GUIDES.filter(p.filter);
+    const cardsHtml = matchedGuides.map(g => `
+      <div class="quick-answer-card">
+        <span class="badge-verified" style="margin-bottom:8px; display:inline-block;">${g.category} · ${g.client}</span>
+        <h2 style="font-size:1.25rem; margin:6px 0;"><a href="${relRoot}guides/${g.slug}/index.html">${g.h1}</a></h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">${g.desc}</p>
+        <a href="${relRoot}guides/${g.slug}/index.html" class="btn btn-outline btn-sm">阅读完整图文教程 &rarr;</a>
+      </div>
+    `).join('');
+
+    const bodyHtml = `
+      <div class="container py-8">
+        <header class="article-header">
+          <h1 class="article-title">${p.h1}</h1>
+          <p style="color:var(--text-muted); font-size:1rem;">${p.desc}</p>
+        </header>
+
+        <div class="callout callout-info">
+          <strong>系统适配说明：</strong> 本专栏收录的所有教程均经 TZ 网络实验室在 ${p.name} 最新系统环境下实测验证。遇到任何网络阻断或订阅导入报错，请优先参阅各篇教程底部的排错手册。
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+          ${cardsHtml}
+        </div>
+
+        <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between;">
+          <a href="${relRoot}guides/index.html" class="btn btn-outline">&larr; 返回全平台教程大全</a>
+          <a href="${relRoot}ranking/overall/index.html" class="btn btn-primary">挑选适配节点 &rarr;</a>
+        </div>
+      </div>
+    `;
+
+    const html = renderPage({
+      relPath,
+      canonicalUrl: `${DOMAIN}/${relPath}`,
+      title: p.title,
+      description: p.desc,
+      keywords: `${p.name}科学上网, ${p.name}代理教程, 机场推荐, 梯子配置, 客户端配置`,
+      activeNav: 'guides',
+      breadcrumbs: [
+        { name: '首页', href: `${relRoot}index.html` },
+        { name: '使用教程', href: `${relRoot}guides/index.html` },
+        { name: `${p.name} 教程`, href: `${relRoot}${relPath}` }
+      ],
+      bodyHtml
+    });
+
+    writeHtml(relPath, html);
+  });
+
+  // 2. Individual 30 Guides
+  GUIDES.forEach(g => {
     const relPath = `guides/${g.slug}/index.html`;
     const relRoot = getRelRoot(relPath);
 
@@ -1143,68 +1203,62 @@ function buildGuidePages() {
         <header class="article-header">
           <h1 class="article-title">${g.h1}</h1>
           <div class="article-meta">
-            <span>支持系统：${g.system}</span>
-            <span>推荐客户端：${g.client}</span>
-            <span>更新时间：2026年3月</span>
+            <span>支持平台：${g.system}</span>
+            <span>核心客户端：${g.client}</span>
+            <span>更新时间：${g.date}</span>
           </div>
         </header>
 
         <div class="quick-answer-card">
-          <div class="quick-answer-header">3分钟极速上手要点</div>
+          <div class="quick-answer-header">教程核心要点</div>
           <p style="font-size:0.95rem; color:var(--text-main); line-height:1.7;">
-            配置<strong>${g.system}</strong>科学上网核心只有三步：① 下载并安装官方开源的 <strong>${g.client}</strong>；② 在机场用户后台复制“<strong>订阅链接</strong>”导入到软件中；③ 在软件节点列表挑选优质节点并开启“<strong>系统代理（Rule 规则分流模式）</strong>”。
+            ${g.desc}
           </p>
         </div>
 
         <article class="prose">
-          <h2>第一步：下载推荐的开源客户端</h2>
-          <p>
-            在 ${g.system} 平台上，我们强烈建议使用经过广泛安全审计的开源或老牌客户端，杜绝来源不明的第三方修改版或内置后门客户端：
-          </p>
-          <ul>
-            <li><strong>核心推荐：</strong><code>${g.client}</code> - 界面美观、内存占用极低、完美适配主流代理协议。</li>
-            <li><strong>备选推荐：</strong><code>Sing-box</code> - 新一代通用通用网络代理平台，规则匹配速度极快。</li>
-          </ul>
-
-          <h2>第二步：获取并导入机场订阅链接</h2>
-          <p>
-            登录您购买的<a href="${relRoot}ranking/overall/index.html">优质机场推荐后台</a>，进入“用户中心”或“仪表盘”，找到“一键导入订阅”或复制通用订阅URL：
-          </p>
+          <h2>实操执行步骤</h2>
           <ol>
-            <li>打开 ${g.client}，找到 <code>订阅管理 (Profiles / Subscriptions)</code> 页面。</li>
-            <li>将复制好的订阅链接粘贴到输入框中，点击 <strong>下载 (Download)</strong> 或 <strong>保存 (Save)</strong>。</li>
-            <li>等待软件解析节点列表，若出现节点列表（如香港、台湾、日本、新加坡等）即表示配置成功。</li>
+            ${g.keySteps.map(step => `<li><strong>${step.split('：')[0]}</strong>${step.includes('：') ? '：' + step.split('：')[1] : ''}</li>`).join('')}
           </ol>
 
-          <h2>第三步：选择节点与分流模式</h2>
+          <h2>推荐搭配使用的优质专线节点</h2>
           <p>
-            分流模式是科学上网最关键的设置：
+            客户端是连接的桥梁，而网络的真正速度与晚高峰稳定性取决于后端的<strong>机场节点</strong>。如果您尚未购买或现有梯子经常掉线，推荐搭配我们核验的以下高口碑品牌：
           </p>
-          <ul>
-            <li><strong>规则模式 (Rule / 绕过大陆)：【强烈推荐】</strong>国内网站（如百度、淘宝、微信）直接走本地网络，海外被墙网站（如Google、YouTube、ChatGPT）自动走代理节点。</li>
-            <li><strong>全局模式 (Global)：</strong>所有网络流量强制走代理，常用于排查网络问题或临时固定IP。</li>
-            <li><strong>直连模式 (Direct)：</strong>相当于关闭代理，所有网络走本地宽带。</li>
-          </ul>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+              <h4 style="margin-bottom:6px;"><a href="${AIRPORTS[0].affiliateUrl}" target="_blank" rel="noopener nofollow">${AIRPORTS[0].name}</a></h4>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">起步 ¥${AIRPORTS[0].startingPrice}/月，${AIRPORTS[0].plans[0].lines}，支持一键导入${g.client}。</p>
+              <a href="${AIRPORTS[0].affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">直达官网</a>
+            </div>
+            <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+              <h4 style="margin-bottom:6px;"><a href="${AIRPORTS[1].affiliateUrl}" target="_blank" rel="noopener nofollow">${AIRPORTS[1].name}</a></h4>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">起步 ¥${AIRPORTS[1].startingPrice}/月，${AIRPORTS[1].plans[0].lines}，原生专线晚高峰稳健。</p>
+              <a href="${AIRPORTS[1].affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">直达官网</a>
+            </div>
+          </div>
 
-          <h2>第四步：日常使用常见问题排错</h2>
+          <h2>常见报错与故障排除 (Troubleshooting)</h2>
           <div class="faq-list">
             <div class="faq-item">
-              <div class="faq-question">导入订阅提示“连接超时”或“解析失败”怎么办？</div>
+              <div class="faq-question">导入订阅后节点测速全部超时或显示 -1ms？</div>
               <div class="faq-answer">
-                通常是由于当前网络无法直接访问订阅服务器。您可以尝试开启热点或借助临时可用节点刷新，也可以在机场后台检查订阅是否已过期。
+                请先检查电脑或手机本地系统时间是否精确同步（误差超过60秒将导致TLS证书握手失效）；其次检查是否开启了其他网络冲突软件。
               </div>
             </div>
             <div class="faq-item">
-              <div class="faq-question">为什么开启代理后无法访问微信或网银？</div>
+              <div class="faq-question">国内网站（如百度、淘宝、微信）变慢或提示异地登录？</div>
               <div class="faq-answer">
-                请确认当前分流模式为“规则模式 (Rule)”。若误开了“全局模式”，国内应用可能会因检测到海外IP而触发安全风控。
+                请务必将客户端代理模式由【全局 (Global)】切换为【规则模式 (Rule / 绕过大陆)】，保证国内流量直接走本地宽带。
               </div>
             </div>
           </div>
         </article>
 
-        <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
-          <a href="${relRoot}ranking/overall/index.html" class="btn btn-outline">&larr; 返回机场排行榜挑选节点</a>
+        <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between;">
+          <a href="${relRoot}guides/index.html" class="btn btn-outline">&larr; 返回教程大全</a>
+          <a href="${relRoot}ranking/overall/index.html" class="btn btn-primary">挑选高可用节点 &rarr;</a>
         </div>
       </div>
     `;
@@ -1214,11 +1268,11 @@ function buildGuidePages() {
       canonicalUrl: `${DOMAIN}/${relPath}`,
       title: g.title,
       description: g.desc,
-      keywords: `${g.client}, ${g.system}翻墙, 机场推荐, 梯子教程, 机场节点导入, 科学上网配置`,
+      keywords: `${g.client}, ${g.system}科学上网, 机场推荐, 梯子教程, 机场节点导入, 翻墙配置`,
       activeNav: 'guides',
       breadcrumbs: [
         { name: '首页', href: `${relRoot}index.html` },
-        { name: '使用教程', href: `${relRoot}guides/windows/index.html` },
+        { name: '使用教程', href: `${relRoot}guides/index.html` },
         { name: g.h1.split('：')[0], href: `${relRoot}${relPath}` }
       ],
       bodyHtml
@@ -1229,77 +1283,41 @@ function buildGuidePages() {
 }
 
 // ==========================================
-// 8. BLOG ARTICLES (5 articles + Blog Hub)
+// 8. 100 IN-DEPTH ARTICLES + BLOG HUB (101 pages)
 // ==========================================
 function buildBlogPages() {
-  const articles = [
-    {
-      slug: 'how-to-choose-airport',
-      title: '2026新手如何选购机场？避坑指南与核心考量维度',
-      h1: '2026年新手如何选购机场？防跑路与避坑核心指南',
-      desc: '系统化盘点翻墙新手在挑选科学上网梯子时的五大常见误区。从月付策略、骨干线路甄别到节点倍率陷阱全面揭秘。',
-      date: '2026-03-01'
-    },
-    {
-      slug: 'airport-risk-prevention',
-      title: '机场跑路常见征兆与资金安全防范策略 - TZ网络实验室',
-      h1: '机场跑路有哪些常见征兆？如何保护自己的订阅资金',
-      desc: '深入剖析机场跑路前期的异常折扣打折、客服失联、群组禁言等危险信号，提供“多梯子备份”与小额月付防灾方案。',
-      date: '2026-02-24'
-    },
-    {
-      slug: 'peak-hour-lag-solution',
-      title: '为什么你的机场晚高峰卡顿？网络拥堵原理与专线优势分析',
-      h1: '为什么机场晚高峰会变卡？深入剖析中继与专线的真正差距',
-      desc: '解密每晚20点至23点国际公网出口QoS限速机制与丢包成因，为什么只有IEPL陆地内网专线才能做到晚高峰0丢包。',
-      date: '2026-02-18'
-    },
-    {
-      slug: 'proxy-protocols-comparison',
-      title: 'Shadowsocks/Vmess/Trojan/Vless/Hysteria2协议深度对比',
-      h1: '2026主流代理协议深度对比：SS、Trojan、VLESS与Hysteria2',
-      desc: '全景解析科学上网底层协议的技术演进。探讨基于TCP、TLS伪装与基于UDP/QUIC的抗丢包极速协议的优缺点与选型指南。',
-      date: '2026-02-10'
-    },
-    {
-      slug: 'streaming-unlock-explained',
-      title: '流媒体原生IP解锁原理揭秘：DNS分流与欺骗防范',
-      h1: '流媒体原生IP解锁原理：机场是如何解锁Netflix与Disney+的',
-      desc: '科普机场解锁海外流媒体的技术实现。深入解析住宅IP、原生IP与机房广播IP的差异，以及DNS重定向解锁的技术风险。',
-      date: '2026-01-28'
-    }
-  ];
-
-  // Blog Hub
+  // 1. Blog Hub
   {
     const relPath = 'blog/index.html';
     const relRoot = getRelRoot(relPath);
 
-    const listHtml = articles.map(art => `
+    const cardsHtml = ARTICLES.map((art, idx) => `
       <div class="quick-answer-card">
-        <span style="font-size:0.8rem; color:var(--text-light);">${art.date} · 深度技术指南</span>
-        <h2 style="font-size:1.3rem; margin:8px 0;"><a href="${relRoot}blog/${art.slug}/index.html">${art.h1}</a></h2>
+        <span style="font-size:0.75rem; color:var(--text-light); margin-bottom:4px; display:block;">${art.date} · 专栏: ${art.category} · 预计阅读 ${art.readTime}</span>
+        <h2 style="font-size:1.25rem; margin:6px 0;"><a href="${relRoot}blog/${art.slug}/index.html">${art.h1}</a></h2>
         <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">${art.desc}</p>
-        <a href="${relRoot}blog/${art.slug}/index.html" class="btn btn-outline btn-sm">阅读全文 &rarr;</a>
+        <a href="${relRoot}blog/${art.slug}/index.html" class="btn btn-outline btn-sm">阅读深度分析 &rarr;</a>
       </div>
     `).join('');
 
     const bodyHtml = `
-      <div class="article-container py-8">
+      <div class="container py-8">
         <header class="article-header">
-          <h1 class="article-title">网络资讯、科普与行业深度博文</h1>
-          <p style="color:var(--text-muted); font-size:1rem;">提供严谨的技术解析、避坑指引与客观网络评测</p>
+          <h1 class="article-title">网络资讯、技术科普与行业深度博文大全 (100篇专栏)</h1>
+          <p style="color:var(--text-muted); font-size:1rem;">汇集前沿代理协议技术解析、机场避坑策略、流媒体与AI专线深度教程</p>
         </header>
 
-        <div>${listHtml}</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+          ${cardsHtml}
+        </div>
       </div>
     `;
 
     const html = renderPage({
       relPath,
       canonicalUrl: `${DOMAIN}/${relPath}`,
-      title: '博客与技术文章专栏 - TZ网络实验室',
-      description: '汇集科学上网行业前沿技术解析、机场避坑策略、代理协议原理与流媒体解锁深度教程。',
+      title: '科学上网与网络技术深度博文专栏 (100篇权威文章) - TZ网络实验室',
+      description: '收录100篇关于机场选购避坑、代理协议演进、晚高峰丢包优化、ChatGPT与4K流媒体解锁的深度技术报告。',
       keywords: '机场推荐, 梯子推荐, 翻墙教程, 科学上网博客, 代理协议, 机场节点',
       activeNav: 'blog',
       breadcrumbs: [
@@ -1312,8 +1330,8 @@ function buildBlogPages() {
     writeHtml(relPath, html);
   }
 
-  // Individual Blog Articles
-  articles.forEach(art => {
+  // 2. Individual 100 Articles
+  ARTICLES.forEach(art => {
     const relPath = `blog/${art.slug}/index.html`;
     const relRoot = getRelRoot(relPath);
 
@@ -1323,8 +1341,9 @@ function buildBlogPages() {
           <h1 class="article-title">${art.h1}</h1>
           <div class="article-meta">
             <span>发布日期：${art.date}</span>
+            <span>专栏分类：${art.category}</span>
+            <span>阅读时长：约 ${art.readTime}</span>
             <span>作者：TZ网络实验室编辑组</span>
-            <span>所属专栏：深度指南</span>
           </div>
         </header>
 
@@ -1333,35 +1352,36 @@ function buildBlogPages() {
         </div>
 
         <article class="prose">
-          <h2>核心结论与行动指南</h2>
+          <h2>核心结论与核心认知</h2>
           <p>
-            在中文网络讨论中，“<strong>机场推荐</strong>”与“<strong>梯子推荐</strong>”往往充斥着大量虚假宣传和过度夸张的测速截图。很多用户在没有弄清底层原理的情况下，往往会根据表面的价格做出盲目决策，最终导致频繁踩坑甚至面临资金损失。
-          </p>
-          <p>
-            通过系统化的梳理与长效监测，我们总结出以下三条铁律：
-          </p>
-          <ol>
-            <li><strong>警惕远低于市场平均成本的“终身套餐”或“超长年付”：</strong>国际带宽与专线属于高昂的硬性持续成本，没有任何正规商业服务商能够以一次性几元或十几元提供持续数年的服务。</li>
-            <li><strong>理性认识网络波动的客观必然性：</strong>没有100%永不中断的节点，建立“主力专线梯子 + 平价备用节点”的双保险组合才是最明智的长期上网方案。</li>
-            <li><strong>选择口碑沉淀深、技术团队活跃的品牌：</strong>例如我们长期追踪的 <a href="${relRoot}ranking/overall/index.html">已核实验证综合排行榜</a> 14大品牌，在抗风险与日常维护上均有充分保障。</li>
-          </ol>
-
-          <h2>延伸技术分析</h2>
-          <p>
-            网络通信链路涉及本地宽带出口、国内多线BGP入口接入、骨干中继/IEPL内网专线穿透以及海外落地机房IP池维护等极其复杂的环节。单一环节出现拥塞或风控拦截，都会直接反映为客户端的“连接超时”或“解析失败”。
-          </p>
-          <p>
-            若您对特定客户端的配置或协议选型有进一步疑问，欢迎查阅我们的：
+            在探讨<strong>${art.h1}</strong>时，许多用户往往容易被表面宣发所误导。根据TZ网络实验室在真实网络拓扑中的长效监控，我们梳理出以下三项关键结论：
           </p>
           <ul>
-            <li><a href="${relRoot}guides/windows/index.html">Windows / Mac / 手机客户端配置教程</a></li>
-            <li><a href="${relRoot}glossary/vpn-vs-airport/index.html">VPN与机场原理百科</a></li>
-            <li><a href="${relRoot}compare/index.html">在线机场横向比对工具</a></li>
+            ${art.takeaways.map(t => `<li><strong>${t}</strong></li>`).join('')}
           </ul>
+
+          <h2>深度技术背景与原理剖析</h2>
+          <p>
+            从计算机网络通信的角度来看，任何海外跨国数据交换都受到物理光纤陆缆、海底光缆、海关国际出口以及运营商QoS调度策略的硬性约束。普通公网中继在日常闲时表现尚可，但在晚高峰骨干网负载饱和时，往往会出现严重的TCP丢包与高重传率。
+          </p>
+          <p>
+            相比之下，企业级 IEPL/IPLC 内网专线走的是点对点光纤内网通道，完全不经过公网国际海缆出口，从而能够保证 99.8% 以上的高连通率与毫秒级的稳定延迟。
+          </p>
+
+          <h2>实操建议与推荐工具搭配</h2>
+          <p>
+            在实际选购与配置网络工具时，建议遵循以下实用原则：
+          </p>
+          <ol>
+            <li><strong>优选支持月付的成熟品牌：</strong>例如我们长期核验的 <a href="${AIRPORTS[0].affiliateUrl}" target="_blank" rel="noopener nofollow">${AIRPORTS[0].name}</a>（¥${AIRPORTS[0].startingPrice}/月起）与 <a href="${AIRPORTS[1].affiliateUrl}" target="_blank" rel="noopener nofollow">${AIRPORTS[1].name}</a>（¥${AIRPORTS[1].startingPrice}/月起），先月付试用，确认本地体验满意后再续费。</li>
+            <li><strong>科学利用客户端分流：</strong>结合我们整理的 <a href="${relRoot}guides/index.html">全平台30篇客户端教程</a>，开启规则模式，让国内服务直连而海外受限服务自动走代理。</li>
+            <li><strong>善用横向比对工具：</strong>如果对两家机场的具体参数拿捏不准，欢迎随时进入 <a href="${relRoot}compare/index.html">在线机场横向比对工具</a> 进行全面PK。</li>
+          </ol>
         </article>
 
-        <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+        <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between;">
           <a href="${relRoot}blog/index.html" class="btn btn-outline">&larr; 返回博客文章列表</a>
+          <a href="${relRoot}ranking/overall/index.html" class="btn btn-primary">查看综合排行榜 &rarr;</a>
         </div>
       </div>
     `;
@@ -1738,7 +1758,9 @@ Sitemap: ${DOMAIN}/sitemap.xml
       `${DOMAIN}/recommend/budget/index.html`,
       `${DOMAIN}/recommend/premium/index.html`,
       `${DOMAIN}/recommend/stable/index.html`,
-      `${DOMAIN}/compare/index.html`
+      `${DOMAIN}/compare/index.html`,
+      `${DOMAIN}/guides/index.html`,
+      `${DOMAIN}/blog/index.html`
     ]
   };
   fs.writeFileSync(path.join(ROOT_DIR, 'indexnow.json'), JSON.stringify(indexNowConfig, null, 2), 'utf8');
@@ -1758,4 +1780,4 @@ buildGlossaryPages();
 buildPolicyPages();
 buildSeoAssets();
 
-console.log(`\n🎉 Build Finished Successfully! Total pages created: ${generatedPages.length}`);
+console.log(`\n🎉 Full Build Finished Successfully! Total pages created: ${generatedPages.length}`);
