@@ -105,7 +105,8 @@ const breadcrumbs = [
   activeNav="recommend"
 >
   <div class="container py-8">
-    <Breadcrumbs items={breadcrumbs} />
+    <div class="page-container-card">
+      <Breadcrumbs items={breadcrumbs} />
 
     <header class="article-header mb-6">
       <div style={`display:inline-block; font-size:0.8rem; font-weight:700; background:${topic.accentBg}; color:${topic.accentColor}; padding:4px 12px; border-radius:9999px; margin-bottom:10px;`}>
@@ -309,6 +310,7 @@ const breadcrumbs = [
         <div class="category-name">🎬 4K/8K流媒体解锁</div>
         <div class="category-desc">Netflix全区秒开无缓冲</div>
       </a>
+    </div>
     </div>
   </div>
 </BaseLayout>

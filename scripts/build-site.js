@@ -978,7 +978,8 @@ function buildRecommendationPages() {
 
     const bodyHtml = `
       <div class="container py-8">
-        <header class="article-header">
+        <div class="page-container-card">
+          <header class="article-header">
           <div style="display:inline-block; font-size:0.8rem; font-weight:700; background:${t.accentBg}; color:${t.accentColor}; padding:4px 12px; border-radius:9999px; margin-bottom:10px;">
             ${t.crumbName} 场景专题
           </div>
@@ -1076,6 +1077,7 @@ function buildRecommendationPages() {
 
         <!-- 全站核心内链矩阵 -->
         ${getInternalMatrixHtml(relRoot)}
+        </div>
       </div>
     `;
 
@@ -1174,68 +1176,70 @@ function buildRankingPages() {
 
     const bodyHtml = `
       <div class="container py-8">
-        <header class="article-header">
-          <h1 class="article-title">${r.h1}</h1>
-          <div class="article-meta">
-            <span>最后更新：2026年3月</span>
-            <span>评测机构：TZ网络实验室</span>
-            <span>排序规则：公开透明核算</span>
+        <div class="page-container-card">
+          <header class="article-header">
+            <h1 class="article-title">${r.h1}</h1>
+            <div class="article-meta">
+              <span>最后更新：2026年3月</span>
+              <span>评测机构：TZ网络实验室</span>
+              <span>排序规则：公开透明核算</span>
+            </div>
+          </header>
+
+          <div class="callout callout-info" style="margin-bottom:28px;">
+            <strong>榜单评选标准说明：</strong> ${r.ruleText}
           </div>
-        </header>
 
-        <div class="callout callout-info" style="margin-bottom:28px;">
-          <strong>榜单评选标准说明：</strong> ${r.ruleText}
-        </div>
+          <div class="table-responsive" style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow-x:auto;">
+            <table class="styled-table" style="min-width:980px;">
+              <thead>
+                <tr>
+                  <th style="width:70px; text-align:center; white-space:nowrap;">榜单排名</th>
+                  <th style="min-width:200px; white-space:nowrap;">品牌与优惠券</th>
+                  <th style="width:105px; text-align:center; white-space:nowrap;">起步价格</th>
+                  <th style="width:105px; text-align:center; white-space:nowrap;">月可用流量</th>
+                  <th style="width:160px; white-space:nowrap;">主干线路类型</th>
+                  <th style="min-width:240px;">最佳定位人群</th>
+                  <th style="width:110px; text-align:center; white-space:nowrap;">核验时间</th>
+                  <th style="width:130px; text-align:center; white-space:nowrap;">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
 
-        <div class="table-responsive" style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow-x:auto;">
-          <table class="styled-table" style="min-width:980px;">
-            <thead>
-              <tr>
-                <th style="width:70px; text-align:center; white-space:nowrap;">榜单排名</th>
-                <th style="min-width:200px; white-space:nowrap;">品牌与优惠券</th>
-                <th style="width:105px; text-align:center; white-space:nowrap;">起步价格</th>
-                <th style="width:105px; text-align:center; white-space:nowrap;">月可用流量</th>
-                <th style="width:160px; white-space:nowrap;">主干线路类型</th>
-                <th style="min-width:240px;">最佳定位人群</th>
-                <th style="width:110px; text-align:center; white-space:nowrap;">核验时间</th>
-                <th style="width:130px; text-align:center; white-space:nowrap;">操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rowsHtml}
-            </tbody>
-          </table>
-        </div>
+          <section class="prose" style="max-width:100%; margin-top:32px;">
+            <h2>榜单客观性与数据来源说明</h2>
+            <p>
+              TZ网络实验室的所有排行榜均建立在长期持续的链路监测数据之上。我们杜绝任何商业充值即上榜的竞价排名行为。如果某家机场在后续监控中出现严重拥堵或服务劣化，榜单排名将随时动态下调。
+            </p>
+            <p>
+              特别提醒：网络环境因各地本地运营商（电信、联通、移动、广电）而异。建议在首次使用任何机场前，优先选择<strong>单月订阅</strong>验证本地真实体验。
+            </p>
 
-        <section class="prose" style="max-width:100%; margin-top:32px;">
-          <h2>榜单客观性与数据来源说明</h2>
-          <p>
-            TZ网络实验室的所有排行榜均建立在长期持续的链路监测数据之上。我们杜绝任何商业充值即上榜的竞价排名行为。如果某家机场在后续监控中出现严重拥堵或服务劣化，榜单排名将随时动态下调。
-          </p>
-          <p>
-            特别提醒：网络环境因各地本地运营商（电信、联通、移动、广电）而异。建议在首次使用任何机场前，优先选择<strong>单月订阅</strong>验证本地真实体验。
-          </p>
+            <h2 style="margin-top:32px; margin-bottom:16px;">其他维度排行榜快速切换</h2>
+          </section>
 
-          <h2>其他维度排行榜快速切换</h2>
-        </section>
-
-        <div class="category-grid">
-          <a href="${relRoot}ranking/overall/index.html" class="category-card">
-            <div class="category-name">🏆 综合实力榜</div>
-            <div class="category-desc">多维度平衡旗舰之选</div>
-          </a>
-          <a href="${relRoot}ranking/value/index.html" class="category-card">
-            <div class="category-name">💡 性价比排行</div>
-            <div class="category-desc">单GB成本最优梯子</div>
-          </a>
-          <a href="${relRoot}ranking/budget/index.html" class="category-card">
-            <div class="category-name">🪙 低预算排行</div>
-            <div class="category-desc">月付4.9元起平价大碗</div>
-          </a>
-          <a href="${relRoot}ranking/stable/index.html" class="category-card">
-            <div class="category-name">🛡️ 晚高峰稳定榜</div>
-            <div class="category-desc">IEPL专线0丢包严选</div>
-          </a>
+          <div class="category-grid" style="margin-bottom:0;">
+            <a href="${relRoot}ranking/overall/index.html" class="category-card">
+              <div class="category-name">🏆 综合实力榜</div>
+              <div class="category-desc">多维度平衡旗舰之选</div>
+            </a>
+            <a href="${relRoot}ranking/value/index.html" class="category-card">
+              <div class="category-name">💡 性价比排行</div>
+              <div class="category-desc">单GB成本最优梯子</div>
+            </a>
+            <a href="${relRoot}ranking/budget/index.html" class="category-card">
+              <div class="category-name">🪙 低预算排行</div>
+              <div class="category-desc">月付4.9元起平价大碗</div>
+            </a>
+            <a href="${relRoot}ranking/stable/index.html" class="category-card">
+              <div class="category-name">🛡️ 晚高峰稳定榜</div>
+              <div class="category-desc">IEPL专线0丢包严选</div>
+            </a>
+          </div>
         </div>
       </div>
     `;
@@ -1330,7 +1334,8 @@ function buildAirportProfilePages() {
 
     const bodyHtml = `
       <div class="container py-8">
-        <header class="article-header">
+        <div class="page-container-card">
+          <header class="article-header">
           <h1 class="article-title">${ap.name}怎么样？${ap.name}机场套餐价格、流量与节点测速全面解析</h1>
           <div class="article-meta">
             <span>官方规格深度归档</span>
@@ -1802,51 +1807,53 @@ function buildComparePage() {
 
   const bodyHtml = `
     <div class="container py-8" id="compareToolContainer">
-      <header class="article-header">
-        <h1 class="article-title">多维度机场参数横向对比工具：价格与线路客观PK</h1>
-        <div class="article-meta">
-          <span>工具类型：动态参数对比</span>
-          <span>支持对比品牌：2 - 4 家 (覆盖14大品牌)</span>
-          <span>状态：完全本地运算秒开</span>
+      <div class="page-container-card">
+        <header class="article-header">
+          <h1 class="article-title">多维度机场参数横向对比工具：价格与线路客观PK</h1>
+          <div class="article-meta">
+            <span>工具类型：动态参数对比</span>
+            <span>支持对比品牌：2 - 4 家 (覆盖14大品牌)</span>
+            <span>状态：完全本地运算秒开</span>
+          </div>
+        </header>
+
+        <div class="callout callout-info">
+          <strong>使用说明：</strong> 从下拉菜单中选择您感兴趣的机场，点击“添加对比”即可将其加入对比大表。您可以同时对比最多 4 家机场的起步价格、起步流量、单GB成本、专线架构、AI与流媒体解锁能力等 12 项关键数据。
         </div>
-      </header>
 
-      <div class="callout callout-info">
-        <strong>使用说明：</strong> 从下拉菜单中选择您感兴趣的机场，点击“添加对比”即可将其加入对比大表。您可以同时对比最多 4 家机场的起步价格、起步流量、单GB成本、专线架构、AI与流媒体解锁能力等 12 项关键数据。
+        <!-- Compare Controls -->
+        <div class="compare-selector-bar">
+          <label for="airportSelector" style="font-weight:700;">添加候选品牌：</label>
+          <select id="airportSelector" class="select-input">
+            ${optionsHtml}
+          </select>
+          <button id="addAirportBtn" class="btn btn-primary btn-sm">添加到对比</button>
+          <div style="flex:1;"></div>
+          <div class="selected-pills" id="selectedAirportPills"></div>
+        </div>
+
+        <!-- Compare Table -->
+        <div class="table-responsive">
+          <table class="styled-table">
+            <thead>
+              <tr id="compareHeadRow"></tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+
+        <section class="prose" style="max-width:100%; margin-top:32px;">
+          <h2>如何根据对比结果进行选购？</h2>
+          <p>
+            在利用本工具对比两家或多家<strong>机场节点</strong>与<strong>梯子推荐</strong>品牌时，我们建议重点观察以下几项核心指标的权衡：
+          </p>
+          <ol>
+            <li><strong>“起步月费”与“单GB成本”的平衡：</strong>如果您的月度流量需求小于50GB，那么起步月付门槛越低越划算（如飞V 4.9元/月）；如果您需要经常观看4K高码率视频，则单GB成本（如微风网络 0.04元/GB）更具决定性。</li>
+            <li><strong>“线路架构”对网络稳定性的决定作用：</strong>纯 IEPL/IPLC 专线（如隐形人、闪跃、灵猫）虽然单价略高，但完全不受公网拥堵影响；优质骨干中转在日常环境下延迟极佳且性价比突出，两者适合不同预算段。</li>
+            <li><strong>“设备数限制”对家庭或多端用户的限制：</strong>多部手机、电脑甚至电视盒子同时使用者，务必优先选择不限设备数或设备额度充足的品牌（如飞猫云或微风网络）。</li>
+          </ol>
+        </section>
       </div>
-
-      <!-- Compare Controls -->
-      <div class="compare-selector-bar">
-        <label for="airportSelector" style="font-weight:700;">添加候选品牌：</label>
-        <select id="airportSelector" class="select-input">
-          ${optionsHtml}
-        </select>
-        <button id="addAirportBtn" class="btn btn-primary btn-sm">添加到对比</button>
-        <div style="flex:1;"></div>
-        <div class="selected-pills" id="selectedAirportPills"></div>
-      </div>
-
-      <!-- Compare Table -->
-      <div class="table-responsive">
-        <table class="styled-table">
-          <thead>
-            <tr id="compareHeadRow"></tr>
-          </thead>
-          <tbody id="compareTableBody"></tbody>
-        </table>
-      </div>
-
-      <section class="prose" style="max-width:100%; margin-top:32px;">
-        <h2>如何根据对比结果进行选购？</h2>
-        <p>
-          在利用本工具对比两家或多家<strong>机场节点</strong>与<strong>梯子推荐</strong>品牌时，我们建议重点观察以下几项核心指标的权衡：
-        </p>
-        <ol>
-          <li><strong>“起步月费”与“单GB成本”的平衡：</strong>如果您的月度流量需求小于50GB，那么起步月付门槛越低越划算（如飞V 4.9元/月）；如果您需要经常观看4K高码率视频，则单GB成本（如微风网络 0.04元/GB）更具决定性。</li>
-          <li><strong>“线路架构”对网络稳定性的决定作用：</strong>纯 IEPL/IPLC 专线（如隐形人、闪跃、灵猫）虽然单价略高，但完全不受公网拥堵影响；优质骨干中转在日常环境下延迟极佳且性价比突出，两者适合不同预算段。</li>
-          <li><strong>“设备数限制”对家庭或多端用户的限制：</strong>多部手机、电脑甚至电视盒子同时使用者，务必优先选择不限设备数或设备额度充足的品牌（如飞猫云或微风网络）。</li>
-        </ol>
-      </section>
     </div>
   `;
 
@@ -1887,7 +1894,8 @@ function buildGuidePages() {
 
     const bodyHtml = `
       <div class="container py-8">
-        <header class="article-header">
+        <div class="page-container-card">
+          <header class="article-header">
           <h1 class="article-title">全平台科学上网客户端使用与配置教程大全 (30篇指南)</h1>
           <p style="color:var(--text-muted); font-size:1rem;">覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由及电视盒子</p>
         </header>
@@ -1963,7 +1971,8 @@ function buildGuidePages() {
 
     const bodyHtml = `
       <div class="container py-8">
-        <header class="article-header">
+        <div class="page-container-card">
+          <header class="article-header">
           <h1 class="article-title">${plat.h1}</h1>
           <p style="color:var(--text-muted); font-size:1rem;">${plat.desc}</p>
         </header>
@@ -2150,7 +2159,8 @@ function buildBlogPages() {
 
     const bodyHtml = `
       <div class="container py-8">
-        <header class="article-header">
+        <div class="page-container-card">
+          <header class="article-header">
           <h1 class="article-title">网络资讯、技术科普与行业深度博文大全 (100篇专栏)</h1>
           <p style="color:var(--text-muted); font-size:1rem;">汇集前沿代理协议技术解析、机场避坑策略、流媒体与AI专线深度教程</p>
         </header>

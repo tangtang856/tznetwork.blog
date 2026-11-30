@@ -67,104 +67,116 @@ const breadcrumbs = [
   activeNav="ranking"
 >
   <div class="container py-8">
-    <Breadcrumbs items={breadcrumbs} />
+    <div class="page-container-card">
+      <Breadcrumbs items={breadcrumbs} />
 
-    <header class="article-header mb-6">
-      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
-        {ranking.h1}
-      </h1>
-      <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:16px;">
-        <span>最后更新：2026年3月</span>
-        <span>评测机构：TZ网络实验室</span>
-        <span>排序规则：公开透明核算</span>
+      <header class="article-header mb-6">
+        <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+          {ranking.h1}
+        </h1>
+        <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:16px;">
+          <span>最后更新：2026年3月</span>
+          <span>评测机构：TZ网络实验室</span>
+          <span>排序规则：公开透明核算</span>
+        </div>
+      </header>
+
+      <div class="callout callout-info" style="margin-bottom:28px;">
+        <strong>榜单评选标准说明：</strong> {ranking.ruleText}
       </div>
-    </header>
 
-    <div class="callout callout-info" style="margin-bottom:28px;">
-      <strong>榜单评选标准说明：</strong> {ranking.ruleText}
-    </div>
+      <!-- Ranking Table -->
+      <div class="table-responsive" style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow-x:auto;">
+        <table class="styled-table" style="min-width:980px;">
+          <thead>
+            <tr>
+              <th style="width:70px; text-align:center; white-space:nowrap;">榜单排名</th>
+              <th style="min-width:200px; white-space:nowrap;">品牌与优惠券</th>
+              <th style="width:105px; text-align:center; white-space:nowrap;">起步价格</th>
+              <th style="width:105px; text-align:center; white-space:nowrap;">月可用流量</th>
+              <th style="width:160px; white-space:nowrap;">主干线路类型</th>
+              <th style="min-width:240px;">最佳定位人群</th>
+              <th style="width:110px; text-align:center; white-space:nowrap;">核验时间</th>
+              <th style="width:130px; text-align:center; white-space:nowrap;">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airportsList.map((ap, idx) => {
+              const rankColor = idx === 0 ? '#eab308' : (idx === 1 ? '#94a3b8' : (idx === 2 ? '#d97706' : '#64748b'));
+              const rankBg = idx === 0 ? '#fefce8' : (idx === 1 ? '#f8fafc' : (idx === 2 ? '#fffbeb' : '#f1f5f9'));
+              return (
+                <tr>
+                  <td style="text-align:center; white-space:nowrap;">
+                    <span style={`display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:${rankBg}; color:${rankColor}; font-weight:800; font-size:0.85rem; border:1px solid ${rankColor};`}>
+                      {idx + 1}
+                    </span>
+                  </td>
+                  <td style="white-space:nowrap;">
+                    <div style="font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:6px;">
+                      <a href={`/review/${ap.slug}/`} style="color:var(--text-main); text-decoration:none;">{ap.name}</a>
+                      {ap.coupon && (
+                        <span class="badge" style="display:inline-block; font-size:0.75rem; background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:4px; font-weight:700; white-space:nowrap;">
+                          券: {ap.coupon}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td style="white-space:nowrap; text-align:center;">
+                    <span style="color:var(--primary); font-weight:800; font-size:1rem;">¥{ap.startingPrice}</span><span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">/月</span>
+                  </td>
+                  <td style="white-space:nowrap; text-align:center;"><strong style="color:var(--text-main); font-size:0.9rem;">{ap.plans[0].traffic}</strong></td>
+                  <td style="white-space:nowrap;"><span style="font-size:0.88rem; color:var(--text-muted); font-weight:500;">{ap.plans[0].lines}</span></td>
+                  <td style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">{ap.suitableFor[0]}</td>
+                  <td class="nowrap" style="text-align:center;">
+                    <span class="badge badge-verified" style="font-size:0.78rem;">{ap.lastVerified} 实测</span>
+                  </td>
+                  <td class="nowrap" style="text-align:center;">
+                    <div style="display:inline-flex; gap:6px; justify-content:center;">
+                      <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:0.82rem;">
+                        直达
+                      </a>
+                      <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.82rem;">
+                        评测
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
 
-    <!-- Ranking Table -->
-    <div class="table-responsive" style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow-x:auto;">
-      <table class="styled-table" style="min-width:980px;">
-        <thead>
-          <tr>
-            <th style="width:70px; text-align:center; white-space:nowrap;">榜单排名</th>
-            <th style="min-width:200px; white-space:nowrap;">品牌与优惠券</th>
-            <th style="width:105px; text-align:center; white-space:nowrap;">起步价格</th>
-            <th style="width:105px; text-align:center; white-space:nowrap;">月可用流量</th>
-            <th style="width:160px; white-space:nowrap;">主干线路类型</th>
-            <th style="min-width:240px;">最佳定位人群</th>
-            <th style="width:110px; text-align:center; white-space:nowrap;">核验时间</th>
-            <th style="width:130px; text-align:center; white-space:nowrap;">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          {airportsList.map((ap, idx) => {
-            const rankColor = idx === 0 ? '#eab308' : (idx === 1 ? '#94a3b8' : (idx === 2 ? '#d97706' : '#64748b'));
-            const rankBg = idx === 0 ? '#fefce8' : (idx === 1 ? '#f8fafc' : (idx === 2 ? '#fffbeb' : '#f1f5f9'));
-            return (
-              <tr>
-                <td style="text-align:center; white-space:nowrap;">
-                  <span style={`display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:${rankBg}; color:${rankColor}; font-weight:800; font-size:0.85rem; border:1px solid ${rankColor};`}>
-                    {idx + 1}
-                  </span>
-                </td>
-                <td style="white-space:nowrap;">
-                  <div style="font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:6px;">
-                    <a href={`/review/${ap.slug}/`} style="color:var(--text-main); text-decoration:none;">{ap.name}</a>
-                    {ap.coupon && (
-                      <span class="badge" style="display:inline-block; font-size:0.75rem; background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:4px; font-weight:700; white-space:nowrap;">
-                        券: {ap.coupon}
-                      </span>
-                    )}
-                  </div>
-                </td>
-                <td style="white-space:nowrap; text-align:center;">
-                  <span style="color:var(--primary); font-weight:800; font-size:1rem;">¥{ap.startingPrice}</span><span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">/月</span>
-                </td>
-                <td style="white-space:nowrap; text-align:center;"><strong style="color:var(--text-main); font-size:0.9rem;">{ap.plans[0].traffic}</strong></td>
-                <td style="white-space:nowrap;"><span style="font-size:0.88rem; color:var(--text-muted); font-weight:500;">{ap.plans[0].lines}</span></td>
-                <td style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">{ap.suitableFor[0]}</td>
-                <td class="nowrap" style="text-align:center;">
-                  <span class="badge badge-verified" style="font-size:0.78rem;">{ap.lastVerified} 实测</span>
-                </td>
-                <td class="nowrap" style="text-align:center;">
-                  <div style="display:inline-flex; gap:6px; justify-content:center;">
-                    <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:0.82rem;">
-                      直达
-                    </a>
-                    <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.82rem;">
-                      评测
-                    </a>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+      <!-- Explanations & Notes -->
+      <section class="prose" style="max-width:100%; margin-top:32px;">
+        <h2>榜单客观性与数据来源说明</h2>
+        <p>
+          TZ网络实验室的所有排行榜均建立在长期持续的链路监测数据之上。我们杜绝任何商业充值即上榜的竞价排名行为。如果某家机场在后续监控中出现严重拥堵或服务劣化，榜单排名将随时动态下调。
+        </p>
+        <p>
+          特别提醒：网络环境因各地本地运营商（电信、联通、移动、广电）而异。建议在首次使用任何机场前，优先选择<strong>单月订阅</strong>验证本地真实体验。
+        </p>
 
-    <!-- Category Nav Cards -->
-    <div style="margin-top:40px;">
-      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">切换查看其他维度排行榜</h3>
-      <div class="grid-4">
-        <a href="/ranking/overall/" class="card" style="display:block;">
-          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">🏆 综合排行榜</div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">14大品牌多维度综合核验</p>
+        <h2 style="margin-top:32px; margin-bottom:16px;">其他维度排行榜快速切换</h2>
+      </section>
+
+      <!-- Category Nav Cards -->
+      <div class="category-grid" style="margin-bottom:0;">
+        <a href="/ranking/overall/" class="category-card">
+          <div class="category-name">🏆 综合实力榜</div>
+          <div class="category-desc">多维度平衡旗舰之选</div>
         </a>
-        <a href="/ranking/value/" class="card" style="display:block;">
-          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">💡 性价比排行</div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">单GB成本最优梯子精选</p>
+        <a href="/ranking/value/" class="category-card">
+          <div class="category-name">💡 性价比排行</div>
+          <div class="category-desc">单GB成本最优梯子</div>
         </a>
-        <a href="/ranking/budget/" class="card" style="display:block;">
-          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">🪙 低预算排行</div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">月付4.9元起平价大碗</p>
+        <a href="/ranking/budget/" class="category-card">
+          <div class="category-name">🪙 低预算排行</div>
+          <div class="category-desc">月付4.9元起平价大碗</div>
         </a>
-        <a href="/ranking/stable/" class="card" style="display:block;">
-          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">🛡️ 晚高峰稳定榜</div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">IEPL专线0丢包严选</p>
+        <a href="/ranking/stable/" class="category-card">
+          <div class="category-name">🛡️ 晚高峰稳定榜</div>
+          <div class="category-desc">IEPL专线0丢包严选</div>
         </a>
       </div>
     </div>

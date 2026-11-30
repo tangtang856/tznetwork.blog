@@ -18,56 +18,58 @@ const airportsJson = JSON.stringify(AIRPORTS);
   activeNav="compare"
 >
   <div class="container py-8" id="compareContainer">
-    <Breadcrumbs items={breadcrumbs} />
+    <div class="page-container-card">
+      <Breadcrumbs items={breadcrumbs} />
 
-    <header class="article-header mb-6">
-      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
-        多维度机场参数横向对比工具：价格与线路客观PK
-      </h1>
-      <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:16px;">
-        <span>工具类型：动态参数对比</span>
-        <span>支持品牌：14大优质品牌</span>
-        <span>状态：完全本地运算秒开</span>
+      <header class="article-header mb-6">
+        <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+          多维度机场参数横向对比工具：价格与线路客观PK
+        </h1>
+        <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:16px;">
+          <span>工具类型：动态参数对比</span>
+          <span>支持品牌：14大优质品牌</span>
+          <span>状态：完全本地运算秒开</span>
+        </div>
+      </header>
+
+      <div class="callout callout-info">
+        <strong>使用说明：</strong> 从下拉菜单中选择您感兴趣的机场，点击“添加对比”即可将其加入对比大表。您可以同时对比最多 4 家机场的起步价格、起步流量、单GB成本、专线架构、AI与流媒体解锁能力等核心数据。
       </div>
-    </header>
 
-    <div class="callout callout-info">
-      <strong>使用说明：</strong> 从下拉菜单中选择您感兴趣的机场，点击“添加对比”即可将其加入对比大表。您可以同时对比最多 4 家机场的起步价格、起步流量、单GB成本、专线架构、AI与流媒体解锁能力等核心数据。
+      <!-- Controls -->
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:24px 0; background:#f8fafc; border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+        <label for="airportSelect" style="font-weight:700; font-size:0.95rem;">添加候选品牌：</label>
+        <select id="airportSelect" style="padding:8px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.9rem; min-width:240px; background:#ffffff;">
+          {AIRPORTS.map(ap => (
+            <option value={ap.id}>{ap.name} ({ap.plans[0].lines}) - ¥{ap.startingPrice}/月</option>
+          ))}
+        </select>
+        <button id="addBtn" class="btn btn-primary btn-sm">添加到对比</button>
+        <div id="pillsContainer" style="display:flex; gap:8px; flex-wrap:wrap; margin-left:auto;"></div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-responsive">
+        <table class="styled-table">
+          <thead>
+            <tr id="compareHeadRow"></tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+
+      <section class="prose" style="max-width:100%; margin-top:40px;">
+        <h2>如何根据对比结果进行选购？</h2>
+        <p>
+          在利用本工具对比两家或多家<strong>机场节点</strong>与<strong>梯子推荐</strong>品牌时，我们建议重点观察以下几项核心指标的权衡：
+        </p>
+        <ol>
+          <li><strong>“起步月费”与“单GB成本”的平衡：</strong>如果您的月度流量需求小于50GB，那么起步月付门槛越低越划算（如飞V 4.9元/月）；如果您需要经常观看4K高码率视频，则单GB成本（如微风网络 0.04元/GB）更具决定性。</li>
+          <li><strong>“线路架构”对网络稳定性的决定作用：</strong>纯 IEPL/IPLC 专线（如隐形人、闪跃、灵猫）虽然单价略高，但完全不受公网拥堵影响；优质骨干中转在日常环境下延迟极佳且性价比突出，两者适合不同预算段。</li>
+          <li><strong>“设备数限制”对家庭或多端用户的限制：</strong>多部手机、电脑甚至电视盒子同时使用者，务必优先选择不限设备数或设备额度充足的品牌（如飞猫云或微风网络）。</li>
+        </ol>
+      </section>
     </div>
-
-    <!-- Controls -->
-    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:24px 0; background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
-      <label for="airportSelect" style="font-weight:700; font-size:0.95rem;">添加候选品牌：</label>
-      <select id="airportSelect" style="padding:8px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.9rem; min-width:240px;">
-        {AIRPORTS.map(ap => (
-          <option value={ap.id}>{ap.name} ({ap.plans[0].lines}) - ¥{ap.startingPrice}/月</option>
-        ))}
-      </select>
-      <button id="addBtn" class="btn btn-primary btn-sm">添加到对比</button>
-      <div id="pillsContainer" style="display:flex; gap:8px; flex-wrap:wrap; margin-left:auto;"></div>
-    </div>
-
-    <!-- Comparison Table -->
-    <div class="table-responsive">
-      <table class="styled-table">
-        <thead>
-          <tr id="compareHeadRow"></tr>
-        </thead>
-        <tbody id="compareBody"></tbody>
-      </table>
-    </div>
-
-    <section class="prose" style="max-width:100%; margin-top:40px;">
-      <h2>如何根据对比结果进行选购？</h2>
-      <p>
-        在利用本工具对比两家或多家<strong>机场节点</strong>与<strong>梯子推荐</strong>品牌时，我们建议重点观察以下几项核心指标的权衡：
-      </p>
-      <ol>
-        <li><strong>“起步月费”与“单GB成本”的平衡：</strong>如果您的月度流量需求小于50GB，那么起步月付门槛越低越划算（如飞V 4.9元/月）；如果您需要经常观看4K高码率视频，则单GB成本（如微风网络 0.04元/GB）更具决定性。</li>
-        <li><strong>“线路架构”对网络稳定性的决定作用：</strong>纯 IEPL/IPLC 专线（如隐形人、闪跃、灵猫）虽然单价略高，但完全不受公网拥堵影响；优质骨干中转在日常环境下延迟极佳且性价比突出，两者适合不同预算段。</li>
-        <li><strong>“设备数限制”对家庭或多端用户的限制：</strong>多部手机、电脑甚至电视盒子同时使用者，务必优先选择不限设备数或设备额度充足的品牌（如飞猫云或微风网络）。</li>
-      </ol>
-    </section>
   </div>
 </BaseLayout>
 
