@@ -87,8 +87,8 @@ function buildHomepage() {
         <td>${ap.plans[0].traffic}</td>
         <td>${ap.plans[0].lines}</td>
         <td>${ap.suitableFor[0]}</td>
-        <td><span class="badge-verified">${ap.lastVerified} 核验</span></td>
-        <td>
+        <td class="nowrap"><span class="badge-verified">${ap.lastVerified} 核验</span></td>
+        <td class="nowrap">
           <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 8px;">直达</a>
           <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">评测</a>
         </td>
@@ -623,7 +623,7 @@ function buildRankingPages() {
       title: '2026年稳定机场节点与高速线路综合排行榜 - TZ网络实验室',
       h1: '2026年优质机场节点与高速网络线路综合排行榜',
       desc: '基于真实晚高峰稳定性、单GB成本、流媒体与AI解锁率等多维度权重的2026综合排行榜。全方位呈现14大品牌真实优劣势。',
-      sortFn: (a, b) => (b.startingPrice >= 20 ? 1 : -1), // balanced
+      sortFn: null, // strictly preserve 1 to 14 master ranking order
       ruleText: '综合榜综合考量：晚高峰稳定性(40%) + 节点覆盖度(25%) + 单GB性价比(20%) + 客服与技术运维(15%)。'
     },
     {
@@ -659,7 +659,7 @@ function buildRankingPages() {
     const relPath = `ranking/${r.slug}/index.html`;
     const relRoot = getRelRoot(relPath);
 
-    const sortedList = [...AIRPORTS].sort(r.sortFn);
+    const sortedList = r.sortFn ? [...AIRPORTS].sort(r.sortFn) : [...AIRPORTS];
 
     const rowsHtml = sortedList.map((ap, idx) => {
       const rankClass = idx === 0 ? 'rank-1' : (idx === 1 ? 'rank-2' : (idx === 2 ? 'rank-3' : 'rank-default'));
@@ -674,8 +674,8 @@ function buildRankingPages() {
           <td>${ap.plans[0].traffic}</td>
           <td>${ap.plans[0].lines}</td>
           <td>${ap.suitableFor[0]}</td>
-          <td><span class="badge-verified">${ap.lastVerified} 实测</span></td>
-          <td>
+          <td class="nowrap"><span class="badge-verified">${ap.lastVerified} 实测</span></td>
+          <td class="nowrap">
             <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 8px;">直达</a>
             <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">评测</a>
           </td>

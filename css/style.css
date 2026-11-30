@@ -605,6 +605,11 @@ a:hover {
   padding: 14px 16px;
   border-bottom: 1px solid var(--border);
   color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.styled-table td.nowrap {
+  white-space: nowrap;
 }
 
 .styled-table tr:last-child td {
@@ -1006,5 +1011,5 @@ a:hover {
 .mb-8 { margin-bottom: 32px; }
 .py-8 { padding-top: 32px; padding-bottom: 32px; }
 .py-12 { padding-top: 48px; padding-bottom: 48px; }
-.badge-unverified { background-color: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
-.badge-verified { background-color: #ecfdf5; color: #047857; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+.badge-unverified { background-color: #f1f5f9; color: #64748b; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; white-space: nowrap; display: inline-block; }
+.badge-verified { background-color: #ecfdf5; color: #047857; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; display: inline-block; }
