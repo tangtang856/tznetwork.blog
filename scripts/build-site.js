@@ -148,20 +148,20 @@ function buildHomepage() {
     const rankClass = idx === 0 ? 'rank-1' : (idx === 1 ? 'rank-2' : (idx === 2 ? 'rank-3' : 'rank-default'));
     return `
       <tr>
-        <td style="text-align:center;"><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
-        <td>
-          <div style="font-weight:700; font-size:0.95rem;">
+        <td style="text-align:center; white-space:nowrap;"><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
+        <td style="white-space:nowrap;">
+          <div style="font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:6px;">
             <a href="${relRoot}review/${ap.slug}/index.html" style="color:var(--text-main); text-decoration:none;">${ap.name}</a>
-            ${ap.coupon ? `<span style="display:inline-block; font-size:0.75rem; background:#fee2e2; color:#b91c1c; padding:1px 6px; border-radius:4px; font-weight:700; margin-left:6px;">券: ${ap.coupon}</span>` : ''}
+            ${ap.coupon ? `<span class="badge" style="display:inline-block; font-size:0.75rem; background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:4px; font-weight:700; white-space:nowrap;">券: ${ap.coupon}</span>` : ''}
           </div>
         </td>
-        <td><span style="color:var(--primary); font-weight:800; font-size:1rem;">¥${ap.startingPrice}</span> <span style="font-size:0.8rem; color:var(--text-muted);">${ap.currency}</span></td>
-        <td><span style="font-weight:600; color:var(--text-main); font-size:0.9rem;">${ap.plans[0].traffic}</span></td>
-        <td><span style="font-size:0.88rem; color:var(--text-muted);">${ap.plans[0].lines}</span></td>
-        <td><span style="font-size:0.85rem; color:var(--text-muted);">${ap.suitableFor[0]}</span></td>
-        <td class="nowrap" style="text-align:center;"><span class="badge-verified" style="font-size:0.75rem;">${ap.lastVerified} 核验</span></td>
+        <td style="white-space:nowrap; text-align:center;"><span style="color:var(--primary); font-weight:800; font-size:1rem;">¥${ap.startingPrice}</span><span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">/月</span></td>
+        <td style="white-space:nowrap; text-align:center;"><span style="font-weight:700; color:var(--text-main); font-size:0.9rem;">${ap.plans[0].traffic}</span></td>
+        <td style="white-space:nowrap;"><span style="font-size:0.88rem; color:var(--text-muted); font-weight:500;">${ap.plans[0].lines}</span></td>
+        <td style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">${ap.suitableFor[0]}</td>
+        <td class="nowrap" style="text-align:center;"><span class="badge-verified" style="font-size:0.78rem;">${ap.lastVerified} 实测</span></td>
         <td class="nowrap" style="text-align:center;">
-          <div style="display:flex; gap:6px; justify-content:center;">
+          <div style="display:inline-flex; gap:6px; justify-content:center;">
             <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 12px; font-size:0.82rem;">直达</a>
             <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.82rem;">评测</a>
           </div>
@@ -1150,19 +1150,23 @@ function buildRankingPages() {
       const rankClass = idx === 0 ? 'rank-1' : (idx === 1 ? 'rank-2' : (idx === 2 ? 'rank-3' : 'rank-default'));
       return `
         <tr>
-          <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
-          <td>
-            <strong>${ap.name}</strong>
-            ${ap.coupon ? `<span style="font-size:0.75rem; background:#fee2e2; color:#dc2626; padding:1px 6px; border-radius:4px; margin-left:4px;">券: ${ap.coupon}</span>` : ''}
+          <td style="text-align:center; white-space:nowrap;"><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
+          <td style="white-space:nowrap;">
+            <div style="font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:6px;">
+              <a href="${relRoot}review/${ap.slug}/index.html" style="color:var(--text-main); text-decoration:none;">${ap.name}</a>
+              ${ap.coupon ? `<span class="badge" style="display:inline-block; font-size:0.75rem; background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:4px; font-weight:700; white-space:nowrap;">券: ${ap.coupon}</span>` : ''}
+            </div>
           </td>
-          <td><span style="color:var(--primary); font-weight:700;">¥${ap.startingPrice}</span> ${ap.currency}</td>
-          <td>${ap.plans[0].traffic}</td>
-          <td>${ap.plans[0].lines}</td>
-          <td>${ap.suitableFor[0]}</td>
-          <td class="nowrap"><span class="badge-verified">${ap.lastVerified} 实测</span></td>
-          <td class="nowrap">
-            <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 8px;">直达</a>
-            <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">评测</a>
+          <td style="white-space:nowrap; text-align:center;"><span style="color:var(--primary); font-weight:800; font-size:1rem;">¥${ap.startingPrice}</span><span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">/月</span></td>
+          <td style="white-space:nowrap; text-align:center;"><strong style="color:var(--text-main); font-size:0.9rem;">${ap.plans[0].traffic}</strong></td>
+          <td style="white-space:nowrap;"><span style="font-size:0.88rem; color:var(--text-muted); font-weight:500;">${ap.plans[0].lines}</span></td>
+          <td style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">${ap.suitableFor[0]}</td>
+          <td class="nowrap" style="text-align:center;"><span class="badge-verified" style="font-size:0.78rem;">${ap.lastVerified} 实测</span></td>
+          <td class="nowrap" style="text-align:center;">
+            <div style="display:inline-flex; gap:6px; justify-content:center;">
+              <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:0.82rem;">直达</a>
+              <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.82rem;">评测</a>
+            </div>
           </td>
         </tr>
       `;
@@ -1179,22 +1183,22 @@ function buildRankingPages() {
           </div>
         </header>
 
-        <div class="callout callout-info">
+        <div class="callout callout-info" style="margin-bottom:28px;">
           <strong>榜单评选标准说明：</strong> ${r.ruleText}
         </div>
 
-        <div class="table-responsive">
-          <table class="styled-table">
+        <div class="table-responsive" style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow-x:auto;">
+          <table class="styled-table" style="min-width:980px;">
             <thead>
               <tr>
-                <th>榜单排名</th>
-                <th>品牌与优惠券</th>
-                <th>起步价格</th>
-                <th>月可用流量</th>
-                <th>主干线路类型</th>
-                <th>最佳定位人群</th>
-                <th>核验时间</th>
-                <th>操作</th>
+                <th style="width:70px; text-align:center; white-space:nowrap;">榜单排名</th>
+                <th style="min-width:200px; white-space:nowrap;">品牌与优惠券</th>
+                <th style="width:105px; text-align:center; white-space:nowrap;">起步价格</th>
+                <th style="width:105px; text-align:center; white-space:nowrap;">月可用流量</th>
+                <th style="width:160px; white-space:nowrap;">主干线路类型</th>
+                <th style="min-width:240px;">最佳定位人群</th>
+                <th style="width:110px; text-align:center; white-space:nowrap;">核验时间</th>
+                <th style="width:130px; text-align:center; white-space:nowrap;">操作</th>
               </tr>
             </thead>
             <tbody>
