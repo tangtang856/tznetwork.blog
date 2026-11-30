@@ -1,18 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import AirportCard from '../../components/AirportCard.astro';
-import { AIRPORTS } from '../../utils/airports';
+import { AIRPORTS, getAirportMetrics } from '../../utils/airports';
 
 const breadcrumbs = [
   { name: '首页', href: '/' },
-  { name: '机场推荐' }
+  { name: '场景推荐中心' }
 ];
 ---
 
 <BaseLayout
-  title="2026年度优质机场推荐中心 - 按场景精准选购高可用专线梯子"
-  description="TZ网络实验室2026年度机场推荐专题中心。覆盖低预算高性价比、高端IEPL企业专线、ChatGPT/AI工具专用、4K流媒体解锁等精选专区。"
+  title="2026场景化机场推荐与选型中心 - 按网络需求精准匹配 - TZ网络实验室"
+  description="TZ网络实验室场景化机场推荐专题中心。覆盖平民省钱高性价比、企业级IEPL纯专线、小白极简上手、晚高峰抗封锁、AI工具专用及4K流媒体解锁专区。"
   keywords="机场推荐, 梯子推荐, 性价比机场, 机场节点, 稳定机场, 翻墙教程"
   activeNav="recommend"
 >
@@ -21,51 +20,95 @@ const breadcrumbs = [
 
     <header class="article-header mb-8">
       <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
-        2026年度优质机场推荐中心
+        2026场景化机场推荐与科学上网节点选型中心
       </h1>
       <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
-        按使用场景、月付预算与网络协议精准挑选，避开超售卡顿与虚假宣传。
+        告别盲目选购与商家宣传套路。TZ网络实验室依据长期真实实测监控，将14大核验品牌按使用预算、底层骨干拓扑与业务场景分类归档，助您精准匹配最适合的网络梯子。
       </p>
     </header>
 
     <div class="grid-3 mb-10">
-      <a href="/recommend/budget/" class="card" style="display:block;">
-        <div style="font-size:1.8rem; margin-bottom:6px;">💰</div>
-        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高性价比低预算专区</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">微风网络与飞猫云，月付4.9-8元起</p>
+      <a href="/recommend/budget/" class="card" style="display:block; text-decoration:none; border-top:4px solid #10b981; transition:transform 0.2s ease;">
+        <div style="font-size:2rem; margin-bottom:8px;">💰</div>
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">平民省钱高性价比严选</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">单GB低至0.04元，月付4.9-8元起步。专为学生党与预算有限者打造，无虚标无暗藏倍率。</p>
+        <span style="font-size:0.85rem; font-weight:700; color:#059669;">查看平价严选大表 &rarr;</span>
       </a>
-      <a href="/recommend/premium/" class="card" style="display:block;">
-        <div style="font-size:1.8rem; margin-bottom:6px;">⚡</div>
-        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高端IEPL内网专线专区</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">隐形人、闪跃、无忧纯专线架构</p>
+      <a href="/recommend/premium/" class="card" style="display:block; text-decoration:none; border-top:4px solid #7c3aed; transition:transform 0.2s ease;">
+        <div style="font-size:2rem; margin-bottom:8px;">⚡</div>
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">企业级IEPL/IPLC纯专线</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">纯物理光缆内网直连，晚高峰0丢包低抖动。外贸办公、跨境电商防关联首选。</p>
+        <span style="font-size:0.85rem; font-weight:700; color:#7c3aed;">查看企业专线测评 &rarr;</span>
       </a>
-      <a href="/recommend/beginner/" class="card" style="display:block;">
-        <div style="font-size:1.8rem; margin-bottom:6px;">🚀</div>
-        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">新手小白入门专区</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">全平台客户端一键导入配置教程</p>
+      <a href="/recommend/beginner/" class="card" style="display:block; text-decoration:none; border-top:4px solid #0284c7; transition:transform 0.2s ease;">
+        <div style="font-size:2rem; margin-bottom:8px;">🚀</div>
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">零基础新手极简上手与防坑</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">全平台客户端一键导入配置，免繁琐设置。坚持月付试错原则，防跑路防套牢。</p>
+        <span style="font-size:0.85rem; font-weight:700; color:#0284c7;">查看小白入门指南 &rarr;</span>
       </a>
-      <a href="/recommend/stable/" class="card" style="display:block;">
-        <div style="font-size:1.8rem; margin-bottom:6px;">🛡️</div>
-        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高稳定性VPN节点专区</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">99.8%超高可用连通率抗封锁</p>
+      <a href="/recommend/stable/" class="card" style="display:block; text-decoration:none; border-top:4px solid #0f766e; transition:transform 0.2s ease;">
+        <div style="font-size:2rem; margin-bottom:8px;">🛡️</div>
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">晚高峰抗封锁高可用专线</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">晚间20:00-23:00骨干拥堵期专项压测。多入口BGP智能故障转移，全天候稳定在线。</p>
+        <span style="font-size:0.85rem; font-weight:700; color:#0f766e;">查看晚高峰防断连方案 &rarr;</span>
       </a>
-      <a href="/recommend/ai/" class="card" style="display:block;">
-        <div style="font-size:1.8rem; margin-bottom:6px;">🤖</div>
-        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">ChatGPT与AI专用专区</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">纯净住宅原生IP解决封号拦截</p>
+      <a href="/recommend/ai/" class="card" style="display:block; text-decoration:none; border-top:4px solid #4f46e5; transition:transform 0.2s ease;">
+        <div style="font-size:2rem; margin-bottom:8px;">🤖</div>
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">ChatGPT与AI专用原生住宅IP</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">精选纯净家庭住宅IP节点，免除OpenAI与Claude 3.7严格风控封号与频繁人机验证。</p>
+        <span style="font-size:0.85rem; font-weight:700; color:#4f46e5;">查看AI专用节点严选 &rarr;</span>
       </a>
-      <a href="/recommend/streaming/" class="card" style="display:block;">
-        <div style="font-size:1.8rem; margin-bottom:6px;">🎬</div>
-        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">Netflix/4K流媒体专区</h3>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">4K秒开，原生解锁多国版权库</p>
+      <a href="/recommend/streaming/" class="card" style="display:block; text-decoration:none; border-top:4px solid #e11d48; transition:transform 0.2s ease;">
+        <div style="font-size:2rem; margin-bottom:8px;">🎬</div>
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main); margin-bottom:6px;">4K/8K海外流媒体解锁专用</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">实测秒开Netflix美区日区、Disney+、YouTube 8K拖拽无缓冲，DNS分流解锁全区版权。</p>
+        <span style="font-size:0.85rem; font-weight:700; color:#e11d48;">查看流媒体观影专题 &rarr;</span>
       </a>
     </div>
 
-    <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:16px;">精选核验品牌一览</h2>
-    <div class="grid-3">
-      {AIRPORTS.slice(0, 6).map(ap => (
-        <AirportCard airport={ap} />
-      ))}
+    <!-- 14大核验品牌核心基准快速参考大表 -->
+    <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:16px; color:var(--text-main);">
+      全站14大品牌核心基准快速对照
+    </h2>
+    <div class="table-responsive">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>品牌名称</th>
+            <th>起步价格</th>
+            <th>基础月流量</th>
+            <th>折合单GB成本</th>
+            <th>骨干网络线路</th>
+            <th>最适合场景</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {AIRPORTS.map((ap) => {
+            const getGB = parseFloat(ap.plans[0].traffic.replace(/[^0-9\.]/g, '')) || 100;
+            const perGB = (ap.startingPrice / getGB).toFixed(3);
+            return (
+              <tr>
+                <td>
+                  <strong>{ap.name}</strong>
+                  {ap.coupon && <span style="font-size:0.75rem; color:#b91c1c; font-weight:700; display:block;">券: {ap.coupon}</span>}
+                </td>
+                <td><span style="color:var(--primary); font-weight:700;">¥{ap.startingPrice}</span> /月</td>
+                <td><strong>{ap.plans[0].traffic}</strong></td>
+                <td>¥{perGB} / GB</td>
+                <td>{ap.plans[0].lines}</td>
+                <td style="font-size:0.85rem; color:var(--text-muted);">{ap.suitableFor[0]}</td>
+                <td>
+                  <div style="display:flex; gap:6px;">
+                    <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:0.8rem;">官网</a>
+                    <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.8rem;">评测</a>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   </div>
 </BaseLayout>

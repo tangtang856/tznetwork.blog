@@ -32,7 +32,7 @@ function getRelRoot(pagePath) {
 function getNavMenu(relRoot, activeKey = '') {
   const items = [
     { key: 'home', title: '首页', href: `${relRoot}index.html` },
-    { key: 'recommend', title: '机场推荐', href: `${relRoot}recommend/budget/index.html` },
+    { key: 'recommend', title: '机场推荐', href: `${relRoot}recommend/index.html` },
     { key: 'ranking', title: '机场排行', href: `${relRoot}ranking/overall/index.html` },
     { key: 'review', title: '机场评测', href: `${relRoot}review/breezenet/index.html` },
     { key: 'compare', title: '机场对比', href: `${relRoot}compare/index.html` },
