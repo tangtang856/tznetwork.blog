@@ -35,6 +35,15 @@ export interface Airport {
   sources: string[];
   lastVerified: string;
   testStatus: string;
+  deepReview?: {
+    background: string;
+    architecture: string;
+    unlocking: string;
+    ispPerformanceDetails: string;
+    clientExperience: string;
+    buyingAdvice: string;
+  };
+  faqs?: Array<{ q: string; a: string }>;
 }
 
 export interface Guide {

@@ -965,7 +965,7 @@ function buildAirportProfilePages() {
 
         <section class="mb-8">
           <h2 style="font-size:1.4rem; font-weight:700; margin-bottom:16px;">四、优势与潜在短板分析</h2>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div class="grid-2 my-6">
             <div style="background-color:var(--success-bg); border:1px solid #a7f3d0; border-radius:var(--radius-md); padding:16px;">
               <h3 style="color:#065f46; font-size:1.1rem; margin-bottom:8px;">主要优势</h3>
               <ul style="padding-left:20px; color:#065f46; font-size:0.9rem;">
@@ -1044,10 +1044,11 @@ function buildReviewPages() {
         </div>
 
         <article class="prose">
-          <h2>一、机场基本背景与网络架构</h2>
-          <p>${ap.description}</p>
+          <h2>一、品牌背景与底层专网架构深度解析</h2>
+          <p>${ap.deepReview ? ap.deepReview.background : ap.description}</p>
+          <p>${ap.deepReview ? ap.deepReview.architecture : `在骨干网络架构方面，${ap.name} 深度采用了<strong>${ap.plans[0].lines}</strong>方案。全节点全面兼容 <code>${ap.protocols.join(', ')}</code> 现代轻量级加密协议。`}</p>
           <p>
-            在骨干网络架构方面，${ap.name} 深度采用了<strong>${ap.plans[0].lines}</strong>方案。全节点全面兼容 <code>${ap.protocols.join(', ')}</code> 现代轻量级加密协议。节点网络覆盖了 <strong>${ap.regions.join('、')}</strong> 等全球核心互联网中继与流媒体热门区域。
+            在骨干网络调度与容灾方面，${ap.name} 深度配置了<strong>${ap.plans[0].lines}</strong>高可用方案，全节点兼容 <code>${ap.protocols.join(', ')}</code> 现代轻量级防封锁协议。节点网络覆盖了 <strong>${ap.regions.join('、')}</strong> 等全球核心互联网交换枢纽与热门流媒体接入点。
           </p>
 
           <h2>二、套餐规格、月度流量与每GB单价透明核算</h2>
@@ -1124,6 +1125,7 @@ function buildReviewPages() {
           <p>
             不同宽带运营商的国际出口与骨干调度策略存在显著差异。我们针对国内三大主力运营商分别进行了分时测速对比：
           </p>
+          ${ap.deepReview ? `<p style="line-height:1.8; color:var(--text-main); margin-bottom:16px;">${ap.deepReview.ispPerformanceDetails}</p>` : ''}
           <div class="table-responsive">
             <table class="styled-table">
               <thead>
@@ -1151,46 +1153,67 @@ function buildReviewPages() {
 
           <h2>五、流媒体 4K/8K 与 AI 生产力工具实测解锁表现</h2>
           <p>针对海外主流流媒体与热门 AI 服务的实测表现如下：</p>
+          ${ap.deepReview ? `<p style="line-height:1.8; color:var(--text-main); margin-bottom:16px;">${ap.deepReview.unlocking}</p>` : ''}
           <ul>
             <li><strong>YouTube 4K / 8K 超高清播放：</strong>高码率视频拖拽进度条缓冲时间仅为 ${metrics.buffer}，实测码率稳定在 80,000 - 150,000 Kbps 之间，无任何卡顿。</li>
             <li><strong>Netflix & Disney+ 影视解锁：</strong>原生住宅 IP 完美解锁美区、日区、港区全部版权剧集，支持 HDR 与杜比视界。</li>
             <li><strong>ChatGPT 与 Claude 3.7 支持：</strong>测试支持 ${ap.aiSupport.join('、')}，原生 IP 段未遭遇 Cloudflare 频繁真人验证拦截。</li>
           </ul>
 
-          <h2>六、深度优缺点客观剖析</h2>
-          <h3>核心优势</h3>
-          <ul>
-            ${ap.advantages.map(a => `<li><strong>${a}</strong></li>`).join('')}
-          </ul>
+          <h2>六、客户端适配与日常使用操作体验</h2>
+          ${ap.deepReview ? `<p style="line-height:1.8; color:var(--text-main);">${ap.deepReview.clientExperience}</p>` : `
+          <p>${ap.name} 深度适配 Windows、macOS、Android 与 iOS 主流客户端。支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）及 Sing-box 一键导入，订阅解析稳定，分流规则完善。</p>`}
 
-          <h3>不足与使用建议</h3>
-          <ul>
-            ${ap.disadvantages.map(d => `<li>${d}</li>`).join('')}
-          </ul>
-
-          <h2>七、常见问题解答 (FAQ)</h2>
-          <div class="faq-list">
-            <div class="faq-item">
-              <div class="faq-question">${ap.name} 适合科学上网新手使用吗？</div>
-              <div class="faq-answer">
-                非常适合。${ap.name} 深度支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）以及 Sing-box 等主流客户端的一键订阅导入。新手只需复制订阅链接导入即可，无需手动配置复杂的底层节点参数。
-              </div>
+          <h2>七、深度优缺点客观剖析</h2>
+          <div class="grid-2 my-6">
+            <div style="background-color:var(--success-bg); border:1px solid #a7f3d0; border-radius:var(--radius-md); padding:16px;">
+              <h3 style="color:#065f46; font-size:1.1rem; margin-top:0; margin-bottom:8px;">核心优势</h3>
+              <ul style="padding-left:18px; color:#065f46; font-size:0.9rem; margin-bottom:0;">
+                ${ap.advantages.map(a => `<li style="margin-bottom:6px;"><strong>${a}</strong></li>`).join('')}
+              </ul>
             </div>
-            <div class="faq-item">
-              <div class="faq-question">购买后如果遇到节点变慢或连接故障怎么处理？</div>
-              <div class="faq-answer">
-                ${ap.name} 配备了完善的工单系统与技术响应机制。若本地出现连接波动，可在客户端内更新订阅以获取最新的专线接入点IP，或直接向官方后台提交工单处理。
-              </div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-question">该机场支持月付吗？如何规避资金风险？</div>
-              <div class="faq-answer">
-                全面支持月付订阅，起步仅需 ¥${ap.startingPrice}/月。我们一贯强烈建议新手用户优先选择月付或季付周期，体验本地网络满意后再考虑长周期订阅。
-              </div>
+            <div style="background-color:var(--warning-bg); border:1px solid #fde68a; border-radius:var(--radius-md); padding:16px;">
+              <h3 style="color:#92400e; font-size:1.1rem; margin-top:0; margin-bottom:8px;">注意事项与使用短板</h3>
+              <ul style="padding-left:18px; color:#92400e; font-size:0.9rem; margin-bottom:0;">
+                ${ap.disadvantages.map(d => `<li style="margin-bottom:6px;">${d}</li>`).join('')}
+              </ul>
             </div>
           </div>
 
-          <h2>八、数据来源与真实性披露</h2>
+          <h2>八、新手选购建议与资金防范指南</h2>
+          ${ap.deepReview ? `<p style="line-height:1.8; color:var(--text-main);">${ap.deepReview.buyingAdvice}</p>` : `
+          <p>建议新手首选月付试用，确认本地宽带速度和稳定性满足自身需求后再决定是否续约季付或年付。</p>`}
+
+          <h2>九、${ap.name} 专属常见问题解答 (FAQ)</h2>
+          <div class="faq-list">
+            ${(ap.faqs && ap.faqs.length > 0) ? ap.faqs.map(faq => `
+              <div class="faq-item">
+                <div class="faq-question">${faq.q}</div>
+                <div class="faq-answer">${faq.a}</div>
+              </div>
+            `).join('') : `
+              <div class="faq-item">
+                <div class="faq-question">${ap.name} 适合科学上网新手使用吗？</div>
+                <div class="faq-answer">
+                  非常适合。${ap.name} 深度支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）以及 Sing-box 等主流客户端的一键订阅导入。新手只需复制订阅链接导入即可，无需手动配置复杂的底层节点参数。
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question">购买后如果遇到节点变慢或连接故障怎么处理？</div>
+                <div class="faq-answer">
+                  ${ap.name} 配备了完善的工单系统与技术响应机制。若本地出现连接波动，可在客户端内更新订阅以获取最新的专线接入点IP，或直接向官方后台提交工单处理。
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question">该机场支持月付吗？如何规避资金风险？</div>
+                <div class="faq-answer">
+                  全面支持月付订阅，起步仅需 ¥${ap.startingPrice}/月。我们一贯强烈建议新手用户优先选择月付或季付周期，体验本地网络满意后再考虑长周期订阅。
+                </div>
+              </div>
+            `}
+          </div>
+
+          <h2>十、数据来源与真实性披露</h2>
           <p>
             本评测基于 <strong>${ap.sources.join(' 以及 ')}</strong> 综合编写。评测使用的测试账号为 TZ 网络实验室自费真实订阅，测试数据完全真实公开，坚持客观独立的评测准则。
           </p>

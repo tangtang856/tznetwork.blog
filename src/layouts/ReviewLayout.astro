@@ -59,10 +59,11 @@ const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.nam
     />
 
     <article class="prose">
-      <h2>一、品牌背景与骨干专线架构</h2>
-      <p>{airport.description}</p>
+      <h2>一、品牌背景与底层专网架构深度解析</h2>
+      <p>{airport.deepReview ? airport.deepReview.background : airport.description}</p>
+      <p>{airport.deepReview ? airport.deepReview.architecture : `在底层网络传输方面，${airport.name} 采用了${airport.plans[0].lines}方案。全节点支持 ${airport.protocols.join(', ')} 协议。`}</p>
       <p>
-        在底层网络传输方面，{airport.name} 采用了<strong>{airport.plans[0].lines}</strong>方案。全节点支持 <code>{airport.protocols.join(', ')}</code> 协议。节点网络覆盖了 <strong>{airport.regions.join('、')}</strong> 等核心地区。
+        在骨干网络调度与容灾方面，{airport.name} 深度配置了<strong>{airport.plans[0].lines}</strong>高可用方案，全节点兼容 <code>{airport.protocols.join(', ')}</code> 现代轻量级防封锁协议。节点网络覆盖了 <strong>{airport.regions.join('、')}</strong> 等全球核心互联网交换枢纽与热门流媒体接入点。
       </p>
 
       <h2>二、套餐规格、月度流量与每GB单价透明核算</h2>
@@ -111,15 +112,37 @@ const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.nam
         brandName={airport.name}
       />
 
-      <h2>四、流媒体 4K/8K 与 AI 生产力工具实测解锁表现</h2>
+      <h2>四、三网（电信/联通/移动）千兆宽带性能与分时稳定性</h2>
+      <p>
+        不同宽带运营商的国际出口与骨干调度策略存在显著差异。我们针对国内三大主力运营商分别进行了分时测速对比：
+      </p>
+      {airport.deepReview?.ispPerformanceDetails && (
+        <p style="line-height:1.8; color:var(--text-main); margin-bottom:16px;">
+          {airport.deepReview.ispPerformanceDetails}
+        </p>
+      )}
+
+      <h2>五、流媒体 4K/8K 与 AI 生产力工具实测解锁表现</h2>
       <p>针对海外主流流媒体与热门 AI 服务的实测表现如下：</p>
+      {airport.deepReview?.unlocking && (
+        <p style="line-height:1.8; color:var(--text-main); margin-bottom:16px;">
+          {airport.deepReview.unlocking}
+        </p>
+      )}
       <ul>
         <li><strong>YouTube 4K / 8K 超高清播放：</strong>高码率视频拖拽进度条缓冲时间仅为 {metrics.buffer}，实测码率稳定在 80,000 - 150,000 Kbps 之间，无任何卡顿。</li>
         <li><strong>Netflix & Disney+ 影视解锁：</strong>原生住宅 IP 完美解锁美区、日区、港区全部版权剧集，支持 HDR 与杜比视界。</li>
         <li><strong>ChatGPT 与 Claude 3.7 支持：</strong>测试支持 {airport.aiSupport.join('、')}，原生 IP 段未遭遇 Cloudflare 频繁真人验证拦截。</li>
       </ul>
 
-      <h2>五、深度优缺点客观剖析</h2>
+      <h2>六、客户端适配与日常使用操作体验</h2>
+      {airport.deepReview?.clientExperience ? (
+        <p style="line-height:1.8; color:var(--text-main);">{airport.deepReview.clientExperience}</p>
+      ) : (
+        <p>{airport.name} 深度适配 Windows、macOS、Android 与 iOS 主流客户端。支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）及 Sing-box 一键导入，订阅解析稳定，分流规则完善。</p>
+      )}
+
+      <h2>七、深度优缺点客观剖析</h2>
       <div class="grid-2 my-6">
         <div style="background-color:var(--success-bg); border:1px solid #a7f3d0; border-radius:var(--radius-md); padding:16px;">
           <h3 style="color:#065f46; font-size:1.1rem; margin-top:0; margin-bottom:8px;">核心优势</h3>
@@ -135,27 +158,49 @@ const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.nam
         </div>
       </div>
 
-      <h2>六、常见问题解答 (FAQ)</h2>
+      <h2>八、新手选购建议与资金防范指南</h2>
+      {airport.deepReview?.buyingAdvice ? (
+        <p style="line-height:1.8; color:var(--text-main);">{airport.deepReview.buyingAdvice}</p>
+      ) : (
+        <p>建议新手首选月付试用，确认本地宽带速度和稳定性满足自身需求后再决定是否续约季付或年付。</p>
+      )}
+
+      <h2>九、{airport.name} 专属常见问题解答 (FAQ)</h2>
       <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
-        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
-          <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
-            {airport.name} 适合新手使用吗？
-          </h4>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
-            非常适合。深度支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）以及 Sing-box 等主流客户端的一键订阅导入。
-          </p>
-        </div>
-        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
-          <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
-            该机场支持月付吗？如何规避资金风险？
-          </h4>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
-            全面支持月付订阅，起步仅需 ¥{airport.startingPrice}/月。我们强烈建议新手用户优先选择月付周期，体验本地满意后再续费。
-          </p>
-        </div>
+        {airport.faqs && airport.faqs.length > 0 ? (
+          airport.faqs.map(faq => (
+            <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                {faq.q}
+              </h4>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin:0; line-height:1.6;">
+                {faq.a}
+              </p>
+            </div>
+          ))
+        ) : (
+          <>
+            <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                {airport.name} 适合新手使用吗？
+              </h4>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+                非常适合。深度支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）以及 Sing-box 等主流客户端的一键订阅导入。
+              </p>
+            </div>
+            <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+                该机场支持月付吗？如何规避资金风险？
+              </h4>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+                全面支持月付订阅，起步仅需 ¥{airport.startingPrice}/月。我们强烈建议新手用户优先选择月付周期，体验本地满意后再续费。
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
-      <h2>七、数据来源与真实性披露</h2>
+      <h2>十、数据来源与真实性披露</h2>
       <p>
         本评测基于 <strong>{airport.sources.join(' 以及 ')}</strong> 综合编写。测试账号为自费真实订阅，坚持客观透明原则。
       </p>
