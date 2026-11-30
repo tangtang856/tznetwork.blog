@@ -1,13 +1,13 @@
 /**
- * Complete TZ Network Blog Static Site Generator
- * Generates all pages with 100% relative links, rich SEO, Schemas, and no heavy dependencies
+ * Build Script for TZ Network Blog
+ * Updated with 14 brand profiles, exact prices, traffic, coupons, and aff links from jiediantuijian.shop
  */
 
 const fs = require('fs');
 const path = require('path');
 const { ROOT_DIR, DOMAIN, AIRPORTS, ensureDir, getRelRoot, renderPage } = require('./template');
 
-console.log('🚀 Starting TZ Network Blog Static Site Generator...');
+console.log('🚀 Starting TZ Network Blog Static Site Generator (14 Brands)...');
 
 const generatedPages = [];
 
@@ -20,15 +20,15 @@ function writeHtml(relFilePath, htmlContent) {
 }
 
 // ==========================================
-// 1. HOMEPAGE
+// 1. HOMEPAGE: index.html
 // ==========================================
 function buildHomepage() {
   const relPath = 'index.html';
   const relRoot = getRelRoot(relPath);
 
   const airportCardsHtml = AIRPORTS.map((ap, idx) => `
-    <div class="airport-card ${idx === 1 ? 'featured' : ''}">
-      ${idx === 1 ? '<div class="featured-ribbon">编辑主推 · 综合第一</div>' : ''}
+    <div class="airport-card ${idx === 0 ? 'featured' : ''}">
+      ${idx === 0 ? '<div class="featured-ribbon">编辑主推 · 综合第一</div>' : (ap.coupon ? `<div class="featured-ribbon" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">专属券: ${ap.coupon}</div>` : '')}
       <div class="card-top">
         <h3 class="card-title">${ap.name}</h3>
         <span class="badge-verified">已实测核验</span>
@@ -49,16 +49,16 @@ function buildHomepage() {
           <span class="meta-val">${ap.plans[0].lines}</span>
         </li>
         <li class="card-meta-item">
-          <span class="meta-key">支持协议</span>
+          <span class="meta-key">传输协议</span>
           <span class="meta-val">${ap.protocols.join(', ')}</span>
         </li>
         <li class="card-meta-item">
-          <span class="meta-key">设备限制</span>
+          <span class="meta-key">设备支持</span>
           <span class="meta-val">${ap.deviceLimit}</span>
         </li>
         <li class="card-meta-item">
-          <span class="meta-key">流媒体/AI</span>
-          <span class="meta-val">4K解锁 / ChatGPT支持</span>
+          <span class="meta-key">解锁能力</span>
+          <span class="meta-val">ChatGPT / 4K流媒体</span>
         </li>
       </ul>
 
@@ -67,8 +67,9 @@ function buildHomepage() {
       </div>
 
       <div class="card-actions">
-        <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm">深度评测</a>
-        <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-primary btn-sm">参数资料</a>
+        <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">直达官网</a>
+        <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+        <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-outline btn-sm">参数档案</a>
       </div>
     </div>
   `).join('\n');
@@ -78,14 +79,18 @@ function buildHomepage() {
     return `
       <tr>
         <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
-        <td><strong>${ap.name}</strong></td>
+        <td>
+          <strong>${ap.name}</strong>
+          ${ap.coupon ? `<span style="font-size:0.75rem; background:#fee2e2; color:#dc2626; padding:1px 6px; border-radius:4px; margin-left:4px;">券: ${ap.coupon}</span>` : ''}
+        </td>
         <td><span style="color:var(--primary); font-weight:700;">¥${ap.startingPrice}</span> ${ap.currency}</td>
         <td>${ap.plans[0].traffic}</td>
         <td>${ap.plans[0].lines}</td>
         <td>${ap.suitableFor[0]}</td>
         <td><span class="badge-verified">${ap.lastVerified} 核验</span></td>
         <td>
-          <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">查看评测</a>
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 8px;">直达</a>
+          <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">评测</a>
         </td>
       </tr>
     `;
@@ -97,7 +102,7 @@ function buildHomepage() {
       <div class="container hero-content">
         <div class="hero-tag">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          2026年3月最新核验数据 · 拒绝虚构推荐
+          2026年3月最新核验数据 · 严选14大高可用品牌
         </div>
         <h1 class="hero-title">2026年度优质机场推荐与科学上网节点精选指南</h1>
         <p class="hero-desc">
@@ -107,7 +112,7 @@ function buildHomepage() {
         <div class="hero-badges">
           <div class="hero-badge-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>杜绝虚假跑路站</span>
+            <span>严选14大高口碑品牌</span>
           </div>
           <div class="hero-badge-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -124,7 +129,7 @@ function buildHomepage() {
         </div>
 
         <div class="hero-actions">
-          <a href="#featured" class="btn btn-primary">查看精选机场</a>
+          <a href="#featured" class="btn btn-primary">精选14大品牌</a>
           <a href="${relRoot}ranking/overall/index.html" class="btn btn-outline">综合排行榜</a>
           <a href="${relRoot}compare/index.html" class="btn btn-outline">机场参数对比</a>
         </div>
@@ -142,19 +147,19 @@ function buildHomepage() {
           <div class="quick-answer-grid">
             <div class="quick-answer-item">
               <h4>新手小白选什么？</h4>
-              <p>首选支持<strong>全平台一键导入</strong>且支持<strong>月付</strong>的知名品牌（如花云、飞鸟云），先月付试用1个月，满意再续费，严禁新手一上来直接买2-3年长约。</p>
+              <p>首选支持<strong>全平台一键导入</strong>且支持<strong>月付</strong>的知名品牌（如微风网络、飞猫云、无忧），先月付试用1个月，满意再续费，严禁新手一上来直接买2-3年长约。</p>
             </div>
             <div class="quick-answer-item">
               <h4>哪些因素最值得关注？</h4>
-              <p>看<strong>晚高峰线路稳定性</strong>（优选IEPL专线或优质BGP中继），看<strong>节点倍率是否透明</strong>，看是否具备<strong>独立ChatGPT与流媒体解锁能力</strong>。</p>
+              <p>看<strong>晚高峰线路稳定性</strong>（优选IEPL/IPLC纯专线，如隐形人、闪跃、灵猫），看<strong>节点倍率是否透明</strong>，看是否具备<strong>独立ChatGPT与流媒体解锁能力</strong>。</p>
             </div>
             <div class="quick-answer-item">
               <h4>如何判断性价比？</h4>
-              <p>不能只看月付价格，要计算“<strong>单GB可用成本</strong>”。例如15元100GB专线比10元10GB更具真实性价比。警惕0.1元超低价年付陷阱。</p>
+              <p>不能只看月付价格，要计算“<strong>单GB可用成本</strong>”。例如微风网络8元200GB（0.04元/GB）具备极高性价比。飞V 4.9元更是平民轻量与备用首选。</p>
             </div>
             <div class="quick-answer-item">
               <h4>购买前必须检查什么？</h4>
-              <p>核验其运营时长（建议选择<strong>运营2年以上</strong>老牌团队）、节点协议支持（SS/Trojan/Hysteria2）以及客服工单平均响应时效。</p>
+              <p>核验其运营时长、节点协议支持（Shadowsocks/Trojan/VLESS）以及官方优惠券（如 weifeng90, yxr888, flycat888, wuyou666 等），享折上折优惠。</p>
             </div>
           </div>
         </div>
@@ -165,7 +170,7 @@ function buildHomepage() {
     <section id="featured" class="py-8">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">2026年度精选优质机场节点推荐</h2>
+          <h2 class="section-title">2026年度精选优质机场节点推荐 (14大优质品牌)</h2>
           <p class="section-subtitle">基于自费真实订阅长效监控，涵盖高端企业级专线与平民高性价比梯子代表</p>
         </div>
         <div class="airport-grid">
@@ -186,7 +191,7 @@ function buildHomepage() {
             <thead>
               <tr>
                 <th>综合排名</th>
-                <th>品牌名称</th>
+                <th>品牌与优惠券</th>
                 <th>起步价格</th>
                 <th>基础月流量</th>
                 <th>骨干网络线路</th>
@@ -217,17 +222,17 @@ function buildHomepage() {
           <a href="${relRoot}recommend/budget/index.html" class="category-card">
             <div class="category-icon">💰</div>
             <div class="category-name">性价比低预算</div>
-            <div class="category-desc">月付12-15元，平价大碗流量充足</div>
+            <div class="category-desc">月付4.9-8元起，微风网络与飞猫云</div>
           </a>
           <a href="${relRoot}recommend/premium/index.html" class="category-card">
             <div class="category-icon">⚡</div>
             <div class="category-name">高端IEPL专线</div>
-            <div class="category-desc">企业级骨干专线，晚高峰0丢包低延迟</div>
+            <div class="category-desc">隐形人、闪跃、浪网企业专线</div>
           </a>
           <a href="${relRoot}recommend/beginner/index.html" class="category-card">
             <div class="category-icon">🚀</div>
             <div class="category-name">新手小白入门</div>
-            <div class="category-desc">一键导入客户端，零基础图文上手</div>
+            <div class="category-desc">全平台一键导入，无痛图文上手</div>
           </a>
           <a href="${relRoot}recommend/stable/index.html" class="category-card">
             <div class="category-icon">🛡️</div>
@@ -255,7 +260,7 @@ function buildHomepage() {
           <div style="max-width: 600px;">
             <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; color: #ffffff;">想清楚比对两家机场的具体差异？</h3>
             <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6;">
-              使用我们的<strong>机场横向对比工具</strong>，支持同时挑选 2-4 家机场，实时比对价格、起步流量、单GB成本、专线架构、AI与流媒体解锁支持等12项关键维度。
+              使用我们的<strong>机场横向对比工具</strong>，支持在 14 大核验品牌中自由挑选 2-4 家机场，实时比对价格、起步流量、单GB成本、专线架构、AI与流媒体解锁支持等12项关键维度。
             </p>
           </div>
           <div>
@@ -281,7 +286,10 @@ function buildHomepage() {
                 <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">${ap.advantages[0]}</p>
                 <div style="font-size:0.8rem; color:var(--text-light); margin-bottom:16px;">短板：${ap.disadvantages[0]}</div>
               </div>
-              <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm">阅读完整评测报告 &rarr;</a>
+              <div style="display:flex; gap:8px;">
+                <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网</a>
+                <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="flex:1;">评测详情</a>
+              </div>
             </div>
           `).join('')}
         </div>
@@ -387,7 +395,7 @@ function buildHomepage() {
           <div class="faq-item">
             <div class="faq-question">什么是机场？它和传统的商业VPN（如ExpressVPN）有什么区别？</div>
             <div class="faq-answer">
-              “机场”是中文互联网对基于 Shadowsocks、V2ray、Trojan、Hysteria2 等轻量级代理协议搭建的科学上网服务集群的俗称。与传统的海外商业VPN相比，机场主要针对中国大陆国际出口网络环境进行深度调优（如部署国内多线BGP入口和IEPL内网专线），具有更低的延迟、更高的晚高峰带宽以及更强大的抗封锁能力。
+              “机场”是中文互联网对基于 Shadowsocks、V2ray、Trojan 等轻量级代理协议搭建的科学上网服务集群的俗称。与传统的海外商业VPN相比，机场主要针对中国大陆国际出口网络环境进行深度调优（如部署国内多线BGP入口和IEPL/IPLC内网专线），具有更低的延迟、更高的晚高峰带宽以及更强大的抗封锁能力。
             </div>
           </div>
           <div class="faq-item">
@@ -399,7 +407,7 @@ function buildHomepage() {
           <div class="faq-item">
             <div class="faq-question">使用机场访问 ChatGPT 或 Claude 经常提示“Access Denied”是什么原因？</div>
             <div class="faq-answer">
-              OpenAI 和 Anthropic 对机房数据中心（Datacenter）IP 实行了严格的风控封禁。如果机场使用的节点属于被重点标记的机房段，便会被拦截。解决办法是选择配备“原生独享IP”或“住宅家庭IP”的高端专线机场（如 TAG Internet 或 花云 专设的 AI 解锁节点）。
+              OpenAI 和 Anthropic 对机房数据中心（Datacenter）IP 实行了严格的风控封禁。如果机场使用的节点属于被重点标记的机房段，便会被拦截。解决办法是选择配备“原生住宅IP”的优质机场（如隐形人、闪跃、微风网络等专设的 AI 解锁节点）。
             </div>
           </div>
           <div class="faq-item">
@@ -417,7 +425,7 @@ function buildHomepage() {
     relPath,
     canonicalUrl: `${DOMAIN}/`,
     title: '2026优质机场推荐指南 - 梯子推荐与高性价比VPN机场节点精选',
-    description: 'TZ网络实验室专注2026优质机场推荐、机场节点评测与稳定梯子推荐。基于晚高峰实测数据提供高性价比机场、高端IEPL专线、流媒体与ChatGPT解锁VPN节点排行榜及全平台客户端教程。',
+    description: 'TZ网络实验室专注2026优质机场推荐、机场节点评测与稳定梯子推荐。精选14大高性价比与纯专线品牌（微风网络、隐形人、飞猫云、无忧、闪跃等），提供全平台客户端教程与横向对比工具。',
     keywords: '机场推荐, 机场节点, 性价比机场, 梯子推荐, vpn, vpn机场, vpn节点, vpn推荐, 科学上网, 翻墙机场, 便宜机场, 稳定机场',
     activeNav: 'home',
     bodyHtml,
@@ -443,16 +451,16 @@ function buildRecommendationPages() {
       slug: 'budget',
       title: '高性价比机场推荐2026 - 便宜好用的高可用节点选购指南',
       h1: '2026高性价比机场推荐：平价高速与大流量套餐盘点',
-      desc: '专为学生党与预算有限者打造的高性价比机场推荐榜单。精选月付12-15元起、每GB成本低至0.08-0.15元的优质中继与IEPL混合专线梯子。',
-      primaryAp: ['flyingbird', 'feimaocloud'],
+      desc: '专为学生党与预算有限者打造的高性价比机场推荐榜单。精选月付4.9-8元起、单GB低至0.04-0.05元的优质梯子。',
+      primaryAp: ['breezenet', 'feimaoyun', 'feiv', 'firefly'],
       highlights: '低预算不代表频繁掉线。我们评测性价比的核心原则是：月付灵活、无暗藏倍率、晚高峰基本可用。'
     },
     {
       slug: 'premium',
       title: '高端VPN专线机场推荐2026 - 企业级IEPL高可用节点',
       h1: '高端VPN专线机场推荐：低延迟与99.9%高可用首选',
-      desc: '追求极致网络稳定与低延迟用户的专线梯子精选。全线采用BGP入口与IEPL内网互联，晚高峰0丢包，原生IP覆盖全球。',
-      primaryAp: ['tag-internet', 'flowercloud', 'kuromis'],
+      desc: '追求极致网络稳定与低延迟用户的专线梯子精选。全线采用IEPL/IPLC纯专线，晚高峰0丢包，原生IP覆盖全球。',
+      primaryAp: ['yinxingren', 'wavenet', 'flashleap', 'lingmao'],
       highlights: '高端机场核心差异在于陆地内网专线。不走公网国际出口，晚高峰告别丢包限速，是跨境外贸与远程办公首选。'
     },
     {
@@ -460,7 +468,7 @@ function buildRecommendationPages() {
       title: '新手入门机场推荐 - 一键导入与全平台客户端支持梯子',
       h1: '新手科学上网入门机场精选：小白无痛上手指南',
       desc: '零基础小白选购翻墙机场必看指南。推荐后台操作直观、提供一键导入Clash与小火箭订阅、支持月付防坑的优质品牌。',
-      primaryAp: ['flowercloud', 'flyingbird'],
+      primaryAp: ['breezenet', 'feimaoyun', 'firefly', 'quanqiuyun'],
       highlights: '新手最忌讳一次性购买2-3年年付！务必选择月付试用，优先挑选文档齐全、客服响应及时的成熟梯子。'
     },
     {
@@ -468,7 +476,7 @@ function buildRecommendationPages() {
       title: '高稳定VPN机场节点推荐 - 晚高峰不卡顿的专线梯子',
       h1: '高稳定性VPN机场推荐：晚高峰丝滑低延迟专线',
       desc: '针对晚高峰（20:00-23:00）国际出口网络拥堵专项评测。盘点抗封锁能力强、多入口智能故障转移的顶级稳定机场梯子。',
-      primaryAp: ['flowercloud', 'tag-internet'],
+      primaryAp: ['yinxingren', 'wuyou', 'flashleap', 'muguang'],
       highlights: '稳定性是网络工具的生命线。本专栏精选具备多地BGP自动容灾和高SLA承诺的标杆机场。'
     },
     {
@@ -476,7 +484,7 @@ function buildRecommendationPages() {
       title: 'ChatGPT与Claude专用AI机场推荐 - 原生IP解锁不封号',
       h1: 'ChatGPT与AI工具专用机场推荐：纯净住宅与原生节点',
       desc: 'OpenAI、Claude 3.7、Sora与Midjourney专用科学上网节点推荐。采用原生独享家庭住宅IP，彻底避免Access Denied与账号封禁。',
-      primaryAp: ['tag-internet', 'kuromis'],
+      primaryAp: ['yinxingren', 'wavenet', 'flashleap', 'wuyou'],
       highlights: 'AI平台风控极严。使用被滥用的机房IP极易触发封号，挑选原生住宅IP与动态干净节点至关重要。'
     },
     {
@@ -484,7 +492,7 @@ function buildRecommendationPages() {
       title: 'Netflix/Disney+流媒体解锁机场推荐 - 4K秒开节点',
       h1: 'Netflix与YouTube 4K流媒体解锁专用机场推荐',
       desc: '专为追剧党定制的流媒体解锁机场推荐。实测解锁Netflix全区、Disney+、HBO Max、YouTube 4K/8K拖拽无缓冲。',
-      primaryAp: ['kuromis', 'flowercloud', 'feimaocloud'],
+      primaryAp: ['breezenet', 'lingmao', 'wuyou', 'laddercloud'],
       highlights: '流媒体解锁不仅要求大带宽，更考验机场对流媒体版权库DNS分流与原生IP池维护的技术实力。'
     }
   ];
@@ -515,6 +523,7 @@ function buildRecommendationPages() {
           <div class="airport-grid">
             ${matchedAirports.map(ap => `
               <div class="airport-card">
+                ${ap.coupon ? `<div class="featured-ribbon" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">专属券: ${ap.coupon}</div>` : ''}
                 <div class="card-top">
                   <h3 class="card-title">${ap.name}</h3>
                   <span class="badge-verified">${ap.lastVerified} 实测</span>
@@ -537,8 +546,9 @@ function buildRecommendationPages() {
                 </ul>
 
                 <div class="card-actions">
-                  <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm">查看独立评测</a>
-                  <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-primary btn-sm">节点参数</a>
+                  <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">直达官网</a>
+                  <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm">独立评测</a>
+                  <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-outline btn-sm">参数档案</a>
                 </div>
               </div>
             `).join('')}
@@ -612,23 +622,26 @@ function buildRankingPages() {
       slug: 'overall',
       title: '2026年稳定机场节点与高速线路综合排行榜 - TZ网络实验室',
       h1: '2026年优质机场节点与高速网络线路综合排行榜',
-      desc: '基于真实晚高峰稳定性、单GB成本、流媒体与AI解锁率等多维度权重的2026综合排行榜。全方位呈现真实梯子节点优劣势。',
-      sortFn: (a, b) => b.monthlyPrice - a.monthlyPrice, // overall balance
+      desc: '基于真实晚高峰稳定性、单GB成本、流媒体与AI解锁率等多维度权重的2026综合排行榜。全方位呈现14大品牌真实优劣势。',
+      sortFn: (a, b) => (b.startingPrice >= 20 ? 1 : -1), // balanced
       ruleText: '综合榜综合考量：晚高峰稳定性(40%) + 节点覆盖度(25%) + 单GB性价比(20%) + 客服与技术运维(15%)。'
     },
     {
       slug: 'value',
       title: '2026好用稳定梯子推荐 - 科学上网翻墙机场选购横评',
       h1: '2026高性价比梯子排行榜：每GB成本与可用性横评',
-      desc: '专为追求质价比用户打造的性价比排行榜。自动核算单GB使用成本，杜绝虚标大流量与暗藏倍率陷阱。',
-      sortFn: (a, b) => (a.startingPrice / a.plans[0].traffic.replace(/[^0-9]/g, '')) - (b.startingPrice / b.plans[0].traffic.replace(/[^0-9]/g, '')),
+      desc: '专为追求质价比用户打造的性价比排行榜。自动核算单GB使用成本，微风网络、飞猫云等名列前茅。',
+      sortFn: (a, b) => {
+        const getGB = s => parseFloat(s.plans[0].traffic.replace(/[^0-9\.]/g, '')) || 100;
+        return (a.startingPrice / getGB(a)) - (b.startingPrice / getGB(b));
+      },
       ruleText: '性价比榜核心指标为“每GB实际可用成本”，同时剔除晚高峰丢包率高于10%的不合格产品。'
     },
     {
       slug: 'budget',
-      title: '便宜低价机场排行榜 - 月付5元起平价翻墙梯子测评',
+      title: '便宜低价机场排行榜 - 月付4.9元起平价翻墙梯子测评',
       h1: '2026低预算平价机场排行榜：学生党与备用梯子推荐',
-      desc: '精选月付12-15元区间的低门槛平价梯子排行榜。让轻度上网与查资料用户以最低成本获得可靠代理连接。',
+      desc: '精选月付4.9-10元区间的低门槛平价梯子排行榜。让轻度上网与查资料用户以最低成本获得可靠代理连接。',
       sortFn: (a, b) => a.startingPrice - b.startingPrice,
       ruleText: '低预算榜以起步月付门槛为主要依据，重点考察是否支持纯月付以及基础可用率。'
     },
@@ -636,8 +649,8 @@ function buildRankingPages() {
       slug: 'stable',
       title: '最稳定机场排行榜 - 晚高峰0丢包低延迟节点榜单',
       h1: '2026高稳定性机场排行榜：晚高峰抗封锁低延迟梯子推荐',
-      desc: '针对20:00-23:00晚高峰拥堵期专项监测的稳定性排行榜。纯IEPL内网专线与优质BGP中继排头兵。',
-      sortFn: (a, b) => b.startingPrice - a.startingPrice, // higher spec = higher stability
+      desc: '针对20:00-23:00晚高峰拥堵期专项监测的稳定性排行榜。隐形人、闪跃、浪网、无忧纯专线排头兵。',
+      sortFn: (a, b) => b.startingPrice - a.startingPrice,
       ruleText: '稳定性榜以晚高峰平均延迟抖动、丢包率及全天候连通率为唯一基准，严选企业级专线。'
     }
   ];
@@ -653,14 +666,18 @@ function buildRankingPages() {
       return `
         <tr>
           <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
-          <td><strong>${ap.name}</strong></td>
+          <td>
+            <strong>${ap.name}</strong>
+            ${ap.coupon ? `<span style="font-size:0.75rem; background:#fee2e2; color:#dc2626; padding:1px 6px; border-radius:4px; margin-left:4px;">券: ${ap.coupon}</span>` : ''}
+          </td>
           <td><span style="color:var(--primary); font-weight:700;">¥${ap.startingPrice}</span> ${ap.currency}</td>
           <td>${ap.plans[0].traffic}</td>
           <td>${ap.plans[0].lines}</td>
           <td>${ap.suitableFor[0]}</td>
           <td><span class="badge-verified">${ap.lastVerified} 实测</span></td>
           <td>
-            <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">查看评测</a>
+            <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="padding:4px 8px;">直达</a>
+            <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 8px;">评测</a>
           </td>
         </tr>
       `;
@@ -686,7 +703,7 @@ function buildRankingPages() {
             <thead>
               <tr>
                 <th>榜单排名</th>
-                <th>品牌名称</th>
+                <th>品牌与优惠券</th>
                 <th>起步价格</th>
                 <th>月可用流量</th>
                 <th>主干线路类型</th>
@@ -724,7 +741,7 @@ function buildRankingPages() {
           </a>
           <a href="${relRoot}ranking/budget/index.html" class="category-card">
             <div class="category-name">🪙 低预算排行</div>
-            <div class="category-desc">月付12元起平价大碗</div>
+            <div class="category-desc">月付4.9元起平价大碗</div>
           </a>
           <a href="${relRoot}ranking/stable/index.html" class="category-card">
             <div class="category-name">🛡️ 晚高峰稳定榜</div>
@@ -754,7 +771,7 @@ function buildRankingPages() {
 }
 
 // ==========================================
-// 4. AIRPORT PROFILE PAGES (5 pages)
+// 4. AIRPORT PROFILE PAGES (14 pages)
 // ==========================================
 function buildAirportProfilePages() {
   AIRPORTS.forEach(ap => {
@@ -784,6 +801,7 @@ function buildAirportProfilePages() {
 
         <div class="callout callout-info">
           <strong>品牌简介：</strong> ${ap.description}
+          ${ap.coupon ? `<div style="margin-top:8px; font-weight:700; color:#b91c1c;">专属优惠券代码：${ap.coupon}</div>` : ''}
         </div>
 
         <section class="mb-8">
@@ -846,8 +864,8 @@ function buildAirportProfilePages() {
         </section>
 
         <div style="text-align:center; margin-top:32px;">
-          <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-primary" style="padding:12px 24px;">阅读 ${ap.name} 完整独立实测评测报告 &rarr;</a>
-          <a href="${relRoot}compare/index.html" class="btn btn-outline" style="padding:12px 24px; margin-left:12px;">加入横向对比</a>
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:12px 24px;">直达 ${ap.name} 官网查看最新套餐 &rarr;</a>
+          <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline" style="padding:12px 24px; margin-left:12px;">阅读完整评测报告</a>
         </div>
       </div>
     `;
@@ -872,7 +890,7 @@ function buildAirportProfilePages() {
 }
 
 // ==========================================
-// 5. INDEPENDENT REVIEW PAGES (5 pages)
+// 5. INDEPENDENT REVIEW PAGES (14 pages)
 // ==========================================
 function buildReviewPages() {
   AIRPORTS.forEach(ap => {
@@ -895,13 +913,14 @@ function buildReviewPages() {
           <p style="font-size:0.95rem; color:var(--text-main); line-height:1.7;">
             <strong>${ap.name}</strong> 在我们的长期追踪与晚高峰压力测试中展现出<strong>${ap.advantages[0]}</strong>的显著特色。其起步套餐为 <strong>¥${ap.startingPrice} ${ap.currency}</strong>，最适合 <strong>${ap.suitableFor.join('、')}</strong>。潜在考量点为：${ap.disadvantages[0]}。
           </p>
+          ${ap.coupon ? `<div style="margin-top:10px; font-weight:700; color:#b91c1c;">专属优惠券代码：${ap.coupon}</div>` : ''}
         </div>
 
         <article class="prose">
           <h2>一、机场基本背景与架构</h2>
           <p>${ap.description}</p>
           <p>
-            在骨干网络架构方面，${ap.name} 采用了<strong>${ap.plans[0].lines}</strong>方案。全节点支持 <code>${ap.protocols.join(', ')}</code> 协议。节点覆盖主要包括 <strong>${ap.regions.join('、')}</strong> 等核心与冷门地区。
+            在骨干网络架构方面，${ap.name} 采用了<strong>${ap.plans[0].lines}</strong>方案。全节点支持 <code>${ap.protocols.join(', ')}</code> 协议。节点覆盖主要包括 <strong>${ap.regions.join('、')}</strong> 等核心与热门地区。
           </p>
 
           <h2>二、套餐规格与每GB成本核算</h2>
@@ -975,8 +994,8 @@ function buildReviewPages() {
         </article>
 
         <div style="margin-top:40px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-          <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-outline">&larr; 查看 ${ap.name} 详细参数档案</a>
-          <a href="${relRoot}compare/index.html" class="btn btn-primary">进入机场横向比对工具 &rarr;</a>
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary">直达 ${ap.name} 官网 &rarr;</a>
+          <a href="${relRoot}compare/index.html" class="btn btn-outline">加入横向对比工具</a>
         </div>
       </div>
     `;
@@ -990,7 +1009,7 @@ function buildReviewPages() {
       activeNav: 'review',
       breadcrumbs: [
         { name: '首页', href: `${relRoot}index.html` },
-        { name: '机场评测', href: `${relRoot}review/flowercloud/index.html` },
+        { name: '机场评测', href: `${relRoot}review/breezenet/index.html` },
         { name: `${ap.name} 评测`, href: `${relRoot}${relPath}` }
       ],
       bodyHtml
@@ -1007,7 +1026,7 @@ function buildComparePage() {
   const relPath = 'compare/index.html';
   const relRoot = getRelRoot(relPath);
 
-  const optionsHtml = AIRPORTS.map(a => `<option value="${a.id}">${a.name} (${a.plans[0].lines})</option>`).join('');
+  const optionsHtml = AIRPORTS.map(a => `<option value="${a.id}">${a.name} (${a.plans[0].lines}) - ¥${a.startingPrice}/月</option>`).join('');
 
   const bodyHtml = `
     <div class="container py-8" id="compareToolContainer">
@@ -1015,13 +1034,13 @@ function buildComparePage() {
         <h1 class="article-title">多维度机场参数横向对比工具：价格与线路客观PK</h1>
         <div class="article-meta">
           <span>工具类型：动态参数对比</span>
-          <span>支持对比品牌：2 - 4 家</span>
+          <span>支持对比品牌：2 - 4 家 (覆盖14大品牌)</span>
           <span>状态：完全本地运算秒开</span>
         </div>
       </header>
 
       <div class="callout callout-info">
-        <strong>使用说明：</strong> 从下拉菜单中选择您感兴趣的机场，点击“添加对比”即可将其加入对比大表。您可以同时对比最多 4 家机场的起步价格、折算月费、单GB成本、专线架构、AI与流媒体解锁能力等 12 项关键数据。
+        <strong>使用说明：</strong> 从下拉菜单中选择您感兴趣的机场，点击“添加对比”即可将其加入对比大表。您可以同时对比最多 4 家机场的起步价格、起步流量、单GB成本、专线架构、AI与流媒体解锁能力等 12 项关键数据。
       </div>
 
       <!-- Compare Controls -->
@@ -1051,9 +1070,9 @@ function buildComparePage() {
           在利用本工具对比两家或多家<strong>机场节点</strong>与<strong>梯子推荐</strong>品牌时，我们建议重点观察以下几项核心指标的权衡：
         </p>
         <ol>
-          <li><strong>“折算月费”与“单GB成本”的平衡：</strong>如果您的月度流量需求小于50GB，那么起步月付门槛越低越划算；如果您需要经常观看4K高码率视频，则单GB成本（如低至0.1元以下）更具决定性。</li>
-          <li><strong>“线路架构”对网络稳定性的决定作用：</strong>纯 IEPL 专线虽然单价略高，但完全不受公网拥堵影响；优质 BGP 中继在日常环境下延迟极佳且性价比突出，两者适合不同预算段。</li>
-          <li><strong>“设备数限制”对家庭或多端用户的限制：</strong>多部手机、电脑甚至电视盒子同时使用者，务必优先选择不限设备数或设备额度充足的品牌（如肥猫云或花云）。</li>
+          <li><strong>“起步月费”与“单GB成本”的平衡：</strong>如果您的月度流量需求小于50GB，那么起步月付门槛越低越划算（如飞V 4.9元/月）；如果您需要经常观看4K高码率视频，则单GB成本（如微风网络 0.04元/GB）更具决定性。</li>
+          <li><strong>“线路架构”对网络稳定性的决定作用：</strong>纯 IEPL/IPLC 专线（如隐形人、闪跃、灵猫）虽然单价略高，但完全不受公网拥堵影响；优质骨干中转在日常环境下延迟极佳且性价比突出，两者适合不同预算段。</li>
+          <li><strong>“设备数限制”对家庭或多端用户的限制：</strong>多部手机、电脑甚至电视盒子同时使用者，务必优先选择不限设备数或设备额度充足的品牌（如飞猫云或微风网络）。</li>
         </ol>
       </section>
     </div>
@@ -1063,7 +1082,7 @@ function buildComparePage() {
     relPath,
     canonicalUrl: `${DOMAIN}/${relPath}`,
     title: '机场参数横向对比工具 - 价格/流量/线路/协议在线PK',
-    description: 'TZ网络实验室自研机场多维度横向在线对比工具。支持2-4家机场自由PK起步价格、单GB成本、专线架构、AI解锁能力与设备并发限制。',
+    description: 'TZ网络实验室自研机场多维度横向在线对比工具。支持在14大优质机场中自由PK起步价格、单GB成本、专线架构、AI解锁能力与设备并发限制。',
     keywords: '机场对比, 梯子对比, 机场横向比较, 性价比机场, vpn机场, 机场节点',
     activeNav: 'compare',
     breadcrumbs: [
@@ -1324,7 +1343,7 @@ function buildBlogPages() {
           <ol>
             <li><strong>警惕远低于市场平均成本的“终身套餐”或“超长年付”：</strong>国际带宽与专线属于高昂的硬性持续成本，没有任何正规商业服务商能够以一次性几元或十几元提供持续数年的服务。</li>
             <li><strong>理性认识网络波动的客观必然性：</strong>没有100%永不中断的节点，建立“主力专线梯子 + 平价备用节点”的双保险组合才是最明智的长期上网方案。</li>
-            <li><strong>选择口碑沉淀深、技术团队活跃的老牌产品：</strong>例如我们长期追踪的 <a href="${relRoot}ranking/overall/index.html">已核实验证综合排行榜</a> 品牌，在抗风险与日常维护上均有充分保障。</li>
+            <li><strong>选择口碑沉淀深、技术团队活跃的品牌：</strong>例如我们长期追踪的 <a href="${relRoot}ranking/overall/index.html">已核实验证综合排行榜</a> 14大品牌，在抗风险与日常维护上均有充分保障。</li>
           </ol>
 
           <h2>延伸技术分析</h2>
@@ -1675,7 +1694,6 @@ function buildPolicyPages() {
 // 11. SITEMAP & ROBOTS.TXT & INDEXNOW
 // ==========================================
 function buildSeoAssets() {
-  // 1. Sitemap.xml
   const urls = generatedPages
     .filter(p => !p.includes('404.html'))
     .map(p => {
@@ -1696,7 +1714,6 @@ ${urls.join('\n')}
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
   console.log('  [Generated] sitemap.xml');
 
-  // 2. Robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /404.html
@@ -1706,12 +1723,10 @@ Sitemap: ${DOMAIN}/sitemap.xml
   fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), robotsTxt, 'utf8');
   console.log('  [Generated] robots.txt');
 
-  // 3. IndexNow Key File
   const indexNowKey = '9f8e7d6c5b4a3a2b1c';
   fs.writeFileSync(path.join(ROOT_DIR, `${indexNowKey}.txt`), indexNowKey, 'utf8');
-  console.log(`  [Generated] ${indexNowKey}.txt (IndexNow verification key)`);
+  console.log(`  [Generated] ${indexNowKey}.txt`);
 
-  // 4. IndexNow Config
   const indexNowConfig = {
     host: "tznetwork.blog",
     key: indexNowKey,

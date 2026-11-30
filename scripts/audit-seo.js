@@ -114,5 +114,5 @@ if (auditErrors.length > 0) {
   auditErrors.forEach(e => console.error('  ' + e));
   process.exit(1);
 } else {
-  console.log('✅ PASS: All 44 pages passed Title, Description, Canonical, Single-H1, Robots, Schema, and Variable validations!');
+  console.log(`✅ PASS: All ${passCount} pages passed Title, Description, Canonical, Single-H1, Robots, Schema, and Variable validations!`);
 }

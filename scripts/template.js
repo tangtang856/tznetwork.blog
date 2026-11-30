@@ -34,7 +34,7 @@ function getNavMenu(relRoot, activeKey = '') {
     { key: 'home', title: '首页', href: `${relRoot}index.html` },
     { key: 'recommend', title: '机场推荐', href: `${relRoot}recommend/budget/index.html` },
     { key: 'ranking', title: '机场排行', href: `${relRoot}ranking/overall/index.html` },
-    { key: 'review', title: '机场评测', href: `${relRoot}review/flowercloud/index.html` },
+    { key: 'review', title: '机场评测', href: `${relRoot}review/breezenet/index.html` },
     { key: 'compare', title: '机场对比', href: `${relRoot}compare/index.html` },
     { key: 'guides', title: '使用教程', href: `${relRoot}guides/windows/index.html` },
     { key: 'blog', title: '博客文章', href: `${relRoot}blog/index.html` },
