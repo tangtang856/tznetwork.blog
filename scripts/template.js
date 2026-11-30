@@ -278,7 +278,6 @@ ${JSON.stringify(finalSchema, null, 2)}
             <li><a href="${relRoot}contact/index.html">联系与勘误</a></li>
             <li><a href="${relRoot}privacy-policy/index.html">隐私政策</a></li>
             <li><a href="${relRoot}disclaimer/index.html">免责声明</a></li>
-            <li><a href="${relRoot}sitemap.xml">站点地图 Sitemap</a></li>
           </ul>
         </div>
       </div>
