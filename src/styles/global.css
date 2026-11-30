@@ -2,6 +2,12 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+
 :root {
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
