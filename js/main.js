@@ -16,7 +16,69 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 2. Comparison Tool Logic (if on compare page)
   initCompareTool();
+
+  // 3. Contact Dropdown Logic
+  initContactDropdown();
 });
+
+// Contact Dropdown & One-Click Copy Helper
+window.copyContactText = function (text, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showCopiedFeedback(btn);
+    }).catch(function () {
+      fallbackCopy(text, btn);
+    });
+  } else {
+    fallbackCopy(text, btn);
+  }
+};
+
+function fallbackCopy(text, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showCopiedFeedback(btn);
+  } catch (err) {
+    prompt('请长按或 Ctrl+C 复制联系方式：', text);
+  }
+  document.body.removeChild(ta);
+}
+
+function showCopiedFeedback(btn) {
+  var originalHtml = btn.innerHTML;
+  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 已复制！';
+  btn.classList.add('copied');
+  setTimeout(function () {
+    btn.innerHTML = originalHtml;
+    btn.classList.remove('copied');
+  }, 2000);
+}
+
+function initContactDropdown() {
+  var wrapper = document.getElementById('contactDropdownWrapper');
+  var btn = document.getElementById('contactTriggerBtn');
+  var card = document.getElementById('contactPopoverCard');
+  if (wrapper && btn && card) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = wrapper.classList.toggle('active');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    card.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('click', function () {
+      wrapper.classList.remove('active');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+}
 
 // Airport Database for Comparison Tool (14 brands from jiediantuijian.shop)
 var AIRPORT_DATA = [

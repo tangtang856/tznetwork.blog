@@ -26,18 +26,56 @@ const breadcrumbs = [
     </header>
 
     <article class="prose">
-      <h2>一、读者反馈与技术答疑</h2>
-      <p>如果您在阅读我们的客户端教程或机场评测过程中发现任何数据有误、节点参数已更新，或在客户端配置中遭遇疑难故障，欢迎通过以下官方渠道与我们取得联系：</p>
-      <ul>
-        <li><strong>官方电子邮箱：</strong> <code>contact@tznetwork.blog</code></li>
-        <li><strong>数据勘误通道：</strong> 邮件主题请注明【数据勘误 + 品牌名称】，我们将在 48 小时内核实并修正。</li>
-      </ul>
+      <p style="font-size:1.05rem; line-height:1.8; color:var(--text-main);">
+        TZ 网络实验室始终秉持“数据客观、实测公开、合作共赢”的原则。如果您是机场运营方需要提交真实节点参与评测、发现本站收录数据存在变更需要勘误，或有商务广告与技术学术合作需求，欢迎随时通过以下官方官方直通渠道与我们取得联系。
+      </p>
 
-      <h2>二、机场运营方送测准则</h2>
-      <p>我们欢迎各大机场运营团队申请接入 TZ 网络实验室的自动化长效监控节点池。但请注意：</p>
+      <div class="grid-2 my-6">
+        <div style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#EA4335"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--text-main);">官方商务与咨询邮箱</h3>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">适合发送正式商务合作函、节点送测文档、大促优惠券更新及长期赞助洽谈。</p>
+          <div style="font-family:ui-monospace,monospace; font-size:1rem; font-weight:700; color:var(--text-main); background:#f8fafc; padding:10px 14px; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:16px;">
+            xintangtang888@gmail.com
+          </div>
+          <div style="display:flex; gap:10px;">
+            <a href="mailto:xintangtang888@gmail.com?subject=【TZ网络实验室】咨询与商务合作" class="btn btn-primary btn-sm" style="background:#ea4335; border-color:#ea4335;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              发送邮件
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyContactText('xintangtang888@gmail.com', this)">复制邮箱</button>
+          </div>
+        </div>
+
+        <div style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#0088cc"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.17 3.35-1.37 3.73-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            <h3 style="margin:0; font-size:1.2rem; font-weight:800; color:var(--text-main);">Telegram 即时客服 / 商务直通</h3>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">7×12 小时在线即时沟通，适合突发节点故障报修、紧急商务沟通与快速评测答疑。</p>
+          <div style="font-family:ui-monospace,monospace; font-size:1rem; font-weight:700; color:var(--text-main); background:#f8fafc; padding:10px 14px; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:16px;">
+            @xintangtang
+          </div>
+          <div style="display:flex; gap:10px;">
+            <a href="https://t.me/xintangtang" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="background:#0088cc; border-color:#0088cc;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              直达 Telegram
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyContactText('@xintangtang', this)">复制账号</button>
+          </div>
+        </div>
+      </div>
+
+      <h2>二、数据勘误与节点参数修正流程</h2>
+      <p>若机场运营商更新了套餐规格、价格调整或新增了骨干专线架构，请通过邮件或 Telegram 附带官方公告链接及相关证明。我们将在核验后 24~48 小时内完成全站数据库与横向对比工具的更新。</p>
+
+      <h2>三、机场品牌送测与评测申请标准</h2>
+      <p>TZ 网络实验室欢迎优质机场加入真实自费节点监控池，但请知悉：</p>
       <ol>
-        <li>所有送测机场必须提供真实可用的生产环境订阅节点，严禁提供特殊“测速专用高优先级节点”。</li>
-        <li>我们保留如实发布包括晚高峰丢包、节点熔断、流媒体风控等一切负面实测数据的权利。</li>
+        <li><strong>真实生产节点原则：</strong>严禁提供特殊提速专用节点，测试账号必须为与普通付费用户完全一致的生产环境节点。</li>
+        <li><strong>客观评价与数据透明：</strong>如实披露晚高峰测速、延迟抖动及流媒体/AI 解锁情况，不接受任何要求掩盖真实故障的虚假宣传。</li>
       </ol>
     </article>
   </div>
