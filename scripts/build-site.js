@@ -29,50 +29,155 @@ function buildHomepage() {
   const relPath = 'index.html';
   const relRoot = getRelRoot(relPath);
 
-  const airportCardsHtml = AIRPORTS.map((ap, idx) => `
-    <div class="airport-card ${idx === 0 ? 'featured' : ''}">
-      ${idx === 0 ? '<div class="featured-ribbon">综合首推 · 综合第一</div>' : (ap.coupon ? `<div class="featured-ribbon" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">专属券: ${ap.coupon}</div>` : '')}
-      <div class="card-top">
-        <h3 class="card-title">${ap.name}</h3>
-        <span class="badge-verified">已实测核验</span>
-      </div>
-      <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:12px;">${ap.description}</p>
-      
-      <div class="card-price-box">
+  // Top 1: 微风网络 Breezenet Showcase
+  const top1 = AIRPORTS[0];
+  const heroAwardHtml = `
+    <div class="hero-award-card">
+      <div class="hero-award-badge">👑 2026年度综合评测第一 · 最佳质价比首选</div>
+      <div class="hero-award-grid">
         <div>
-          <span class="price-val">¥${ap.startingPrice}</span>
-          <span class="price-unit">${ap.currency}</span>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <h3 style="font-size:1.6rem; font-weight:800; color:var(--text-main); margin:0;">
+              <a href="${relRoot}review/${top1.slug}/index.html">${top1.name}</a>
+            </h3>
+            <span class="badge-verified">官方认证核验</span>
+          </div>
+          <p style="font-size:0.95rem; color:var(--text-muted); line-height:1.7; margin-bottom:14px;">
+            ${top1.description}
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <span class="tag-pill success">IEPL/IPLC纯内网专线</span>
+            <span class="tag-pill success">晚高峰0丢包</span>
+            <span class="tag-pill success">原生住宅IP解锁4K/ChatGPT</span>
+            <span class="tag-pill">3-5台设备并发</span>
+          </div>
+          ${top1.coupon ? `
+            <div style="background:#fef2f2; border:1px dashed #f87171; border-radius:var(--radius-sm); padding:6px 12px; display:inline-block; font-size:0.85rem; color:#b91c1c; font-weight:700; margin-bottom:16px;">
+              专属优惠券代码：${top1.coupon}（全周期立折）
+            </div>
+          ` : ''}
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="${top1.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:10px 22px;">直达 ${top1.name} 官网 &rarr;</a>
+            <a href="${relRoot}review/${top1.slug}/index.html" class="btn btn-outline" style="padding:10px 18px;">深度评测报告</a>
+            <a href="${relRoot}airport/${top1.slug}/index.html" class="btn btn-outline" style="padding:10px 14px;">参数档案</a>
+          </div>
         </div>
-        <div class="traffic-val">${ap.plans[0].traffic}</div>
+
+        <div style="background:#ffffff; border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow-sm);">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">官方起步套餐</div>
+          <div style="font-size:2.2rem; font-weight:900; color:var(--primary); line-height:1; margin-bottom:6px;">
+            ¥${top1.startingPrice} <span style="font-size:0.9rem; font-weight:normal; color:var(--text-muted);">${top1.currency}</span>
+          </div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--text-main); margin-bottom:12px;">
+            基础流量：${top1.plans[0].traffic}（低至 ¥0.04/GB）
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px; font-size:0.82rem; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between;"><span>晚高峰实测延迟:</span><strong style="color:var(--primary);">32ms (极速)</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>实测下行带宽:</span><strong>520 Mbps</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>流媒体解锁支持:</span><span class="badge-verified">Netflix/Disney+ 4K</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Top 2 & Top 3 Flagships: 暮光网络 & 飞猫云
+  const top2 = AIRPORTS[1];
+  const top3 = AIRPORTS[2];
+  const flagshipHtml = `
+    <div class="flagship-grid">
+      <!-- Top 2 -->
+      <div class="flagship-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+            <div>
+              <span class="tag-pill" style="background:#eff6ff; color:var(--primary); font-weight:700;">⚡ 最佳专线旗舰 · Top 2</span>
+              <h3 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
+                <a href="${relRoot}review/${top2.slug}/index.html">${top2.name}</a>
+              </h3>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">¥${top2.startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">${top2.currency}</span></div>
+              <div style="font-size:0.8rem; color:var(--text-light);">${top2.plans[0].traffic}</div>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+            ${top2.description}
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+            <span class="tag-pill">纯专线节点</span>
+            <span class="tag-pill">VLESS协议支持</span>
+            <span class="tag-pill">晚高峰大带宽</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="${top2.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网 &rarr;</a>
+          <a href="${relRoot}review/${top2.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+        </div>
       </div>
 
-      <ul class="card-meta-list">
-        <li class="card-meta-item">
-          <span class="meta-key">线路架构</span>
-          <span class="meta-val">${ap.plans[0].lines}</span>
-        </li>
-        <li class="card-meta-item">
-          <span class="meta-key">传输协议</span>
-          <span class="meta-val">${ap.protocols.join(', ')}</span>
-        </li>
-        <li class="card-meta-item">
-          <span class="meta-key">设备支持</span>
-          <span class="meta-val">${ap.deviceLimit}</span>
-        </li>
-        <li class="card-meta-item">
-          <span class="meta-key">解锁能力</span>
-          <span class="meta-val">ChatGPT / 4K流媒体</span>
-        </li>
-      </ul>
-
-      <div class="tag-list">
-        ${ap.suitableFor.slice(0, 2).map(s => `<span class="tag-pill">${s}</span>`).join('')}
+      <!-- Top 3 -->
+      <div class="flagship-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+            <div>
+              <span class="tag-pill" style="background:#ecfdf5; color:#059669; font-weight:700;">💰 最佳平价大流量 · Top 3</span>
+              ${top3.coupon ? `<span class="tag-pill" style="background:#fee2e2; color:#dc2626; font-weight:700; margin-left:4px;">券: ${top3.coupon}</span>` : ''}
+              <h3 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
+                <a href="${relRoot}review/${top3.slug}/index.html">${top3.name}</a>
+              </h3>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">¥${top3.startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">${top3.currency}</span></div>
+              <div style="font-size:0.8rem; color:var(--text-light);">${top3.plans[0].traffic}</div>
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+            ${top3.description}
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+            <span class="tag-pill">单GB仅0.047元</span>
+            <span class="tag-pill">IEPL/中转混合</span>
+            <span class="tag-pill">不限设备并发</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="${top3.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网 &rarr;</a>
+          <a href="${relRoot}review/${top3.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+        </div>
       </div>
+    </div>
+  `;
 
-      <div class="card-actions">
-        <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">直达官网</a>
+  // Remaining Brands Grid (Rank 4 to 14)
+  const remainingAirports = AIRPORTS.slice(3);
+  const remainingCardsHtml = remainingAirports.map(ap => `
+    <div class="modern-brand-card">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <div>
+            <span class="tag-pill success" style="font-size:0.75rem;">${ap.plans[0].lines}</span>
+            ${ap.coupon ? `<span class="tag-pill" style="background:#fee2e2; color:#dc2626; font-size:0.75rem; margin-left:4px;">券: ${ap.coupon}</span>` : ''}
+            <h3 style="font-size:1.15rem; font-weight:800; margin-top:6px; color:var(--text-main);">
+              <a href="${relRoot}review/${ap.slug}/index.html">${ap.name}</a>
+            </h3>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.3rem; font-weight:800; color:var(--primary);">¥${ap.startingPrice} <span style="font-size:0.75rem; font-weight:normal; color:var(--text-muted);">${ap.currency}</span></div>
+            <div style="font-size:0.75rem; color:var(--text-light);">${ap.plans[0].traffic}</div>
+          </div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+          ${ap.description}
+        </p>
+        <div style="background:var(--bg-alt); border-radius:var(--radius-sm); padding:8px 10px; margin-bottom:14px; font-size:0.8rem; color:var(--text-muted);">
+          <strong>推荐定位：</strong> ${ap.suitableFor[0]}
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">官网直达</a>
         <a href="${relRoot}review/${ap.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
-        <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-outline btn-sm">参数档案</a>
+        <a href="${relRoot}airport/${ap.slug}/index.html" class="btn btn-outline btn-sm" style="padding:4px 6px;">档案</a>
       </div>
     </div>
   `).join('\n');
@@ -169,15 +274,24 @@ function buildHomepage() {
       </div>
     </section>
 
-    <!-- Section 4: 精选推荐 -->
+    <!-- Section 4: 2026年度王牌与精选推荐 -->
     <section id="featured" class="py-8">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">2026年度精选优质机场节点推荐 (14大优质品牌)</h2>
-          <p class="section-subtitle">基于自费真实订阅长效监控，涵盖高端企业级专线与平民高性价比梯子代表</p>
+          <p class="section-subtitle">告别千篇一律的机械套板。基于自费真实订阅长效监控，涵盖综合王牌、专线旗舰与平价代表</p>
         </div>
-        <div class="airport-grid">
-          ${airportCardsHtml}
+
+        <!-- Top 1 Showcase Banner -->
+        ${heroAwardHtml}
+
+        <!-- Top 2 & Top 3 Showcase Dual Cards -->
+        ${flagshipHtml}
+
+        <!-- Remaining 11 Brands Matrix -->
+        <h3 style="font-size:1.3rem; font-weight:800; margin-top:24px; margin-bottom:16px;">更多已核验高可用机场节点 (第4至14名)</h3>
+        <div class="modern-brand-grid">
+          ${remainingCardsHtml}
         </div>
       </div>
     </section>

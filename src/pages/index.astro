@@ -79,19 +79,160 @@ const topGuides = GUIDES.slice(0, 4);
     </div>
   </section>
 
-  <!-- Featured Airports -->
+  <!-- Featured Showcase: Top 1 + Top 2/3 + Grid -->
   <section class="py-12">
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">2026年度精选优质机场节点推荐</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">基于自费真实订阅长效监控，涵盖高端企业级专线与平民高性价比梯子代表</p>
+          <h2 style="font-size:1.6rem; font-weight:800;">2026年度精选优质机场节点推荐 (14大优质品牌)</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem;">告别千篇一律的机械套板。基于自费真实订阅长效监控，涵盖综合王牌、专线旗舰与平价代表</p>
         </div>
         <a href="/recommend/budget/" class="btn btn-outline btn-sm">查看全部推荐专题 &rarr;</a>
       </div>
-      <div class="grid-3">
-        {featuredAirports.map(ap => (
-          <AirportCard airport={ap} />
+
+      <!-- Top 1 Showcase Banner -->
+      <div class="hero-award-card">
+        <div class="hero-award-badge">👑 2026年度综合评测第一 · 最佳质价比首选</div>
+        <div class="hero-award-grid">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <h3 style="font-size:1.6rem; font-weight:800; color:var(--text-main); margin:0;">
+                <a href={`/review/${AIRPORTS[0].slug}/`}>{AIRPORTS[0].name}</a>
+              </h3>
+              <span class="badge-verified">官方认证核验</span>
+            </div>
+            <p style="font-size:0.95rem; color:var(--text-muted); line-height:1.7; margin-bottom:14px;">
+              {AIRPORTS[0].description}
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+              <span class="tag-pill success">IEPL/IPLC纯内网专线</span>
+              <span class="tag-pill success">晚高峰0丢包</span>
+              <span class="tag-pill success">原生住宅IP解锁4K/ChatGPT</span>
+              <span class="tag-pill">3-5台设备并发</span>
+            </div>
+            {AIRPORTS[0].coupon && (
+              <div style="background:#fef2f2; border:1px dashed #f87171; border-radius:var(--radius-sm); padding:6px 12px; display:inline-block; font-size:0.85rem; color:#b91c1c; font-weight:700; margin-bottom:16px;">
+                专属优惠券代码：{AIRPORTS[0].coupon}（全周期立折）
+              </div>
+            )}
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href={AIRPORTS[0].affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:10px 22px;">直达 {AIRPORTS[0].name} 官网 &rarr;</a>
+              <a href={`/review/${AIRPORTS[0].slug}/`} class="btn btn-outline" style="padding:10px 18px;">深度评测报告</a>
+              <a href={`/airport/${AIRPORTS[0].slug}/`} class="btn btn-outline" style="padding:10px 14px;">参数档案</a>
+            </div>
+          </div>
+
+          <div style="background:#ffffff; border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow-sm);">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">官方起步套餐</div>
+            <div style="font-size:2.2rem; font-weight:900; color:var(--primary); line-height:1; margin-bottom:6px;">
+              ¥{AIRPORTS[0].startingPrice} <span style="font-size:0.9rem; font-weight:normal; color:var(--text-muted);">{AIRPORTS[0].currency}</span>
+            </div>
+            <div style="font-size:0.9rem; font-weight:700; color:var(--text-main); margin-bottom:12px;">
+              基础流量：{AIRPORTS[0].plans[0].traffic}（低至 ¥0.04/GB）
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:10px; font-size:0.82rem; display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; justify-content:space-between;"><span>晚高峰实测延迟:</span><strong style="color:var(--primary);">32ms (极速)</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>实测下行带宽:</span><strong>520 Mbps</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>流媒体解锁支持:</span><span class="badge-verified">Netflix/Disney+ 4K</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 2 & Top 3 Showcase Dual Cards -->
+      <div class="flagship-grid">
+        <div class="flagship-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <div>
+                <span class="tag-pill" style="background:#eff6ff; color:var(--primary); font-weight:700;">⚡ 最佳专线旗舰 · Top 2</span>
+                <h3 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
+                  <a href={`/review/${AIRPORTS[1].slug}/`}>{AIRPORTS[1].name}</a>
+                </h3>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">¥{AIRPORTS[1].startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">{AIRPORTS[1].currency}</span></div>
+                <div style="font-size:0.8rem; color:var(--text-light);">{AIRPORTS[1].plans[0].traffic}</div>
+              </div>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+              {AIRPORTS[1].description}
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+              <span class="tag-pill">纯专线节点</span>
+              <span class="tag-pill">VLESS协议支持</span>
+              <span class="tag-pill">晚高峰大带宽</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href={AIRPORTS[1].affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网 &rarr;</a>
+            <a href={`/review/${AIRPORTS[1].slug}/`} class="btn btn-outline btn-sm">评测报告</a>
+          </div>
+        </div>
+
+        <div class="flagship-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <div>
+                <span class="tag-pill" style="background:#ecfdf5; color:#059669; font-weight:700;">💰 最佳平价大流量 · Top 3</span>
+                {AIRPORTS[2].coupon && <span class="tag-pill" style="background:#fee2e2; color:#dc2626; font-weight:700; margin-left:4px;">券: {AIRPORTS[2].coupon}</span>}
+                <h3 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
+                  <a href={`/review/${AIRPORTS[2].slug}/`}>{AIRPORTS[2].name}</a>
+                </h3>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">¥{AIRPORTS[2].startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">{AIRPORTS[2].currency}</span></div>
+                <div style="font-size:0.8rem; color:var(--text-light);">{AIRPORTS[2].plans[0].traffic}</div>
+              </div>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+              {AIRPORTS[2].description}
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+              <span class="tag-pill">单GB仅0.047元</span>
+              <span class="tag-pill">IEPL/中转混合</span>
+              <span class="tag-pill">不限设备并发</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href={AIRPORTS[2].affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网 &rarr;</a>
+            <a href={`/review/${AIRPORTS[2].slug}/`} class="btn btn-outline btn-sm">评测报告</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remaining 11 Brands Matrix -->
+      <h3 style="font-size:1.3rem; font-weight:800; margin-top:24px; margin-bottom:16px;">更多已核验高可用机场节点 (第4至14名)</h3>
+      <div class="modern-brand-grid">
+        {AIRPORTS.slice(3).map(ap => (
+          <div class="modern-brand-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                <div>
+                  <span class="tag-pill success" style="font-size:0.75rem;">{ap.plans[0].lines}</span>
+                  {ap.coupon && <span class="tag-pill" style="background:#fee2e2; color:#dc2626; font-size:0.75rem; margin-left:4px;">券: {ap.coupon}</span>}
+                  <h3 style="font-size:1.15rem; font-weight:800; margin-top:6px; color:var(--text-main);">
+                    <a href={`/review/${ap.slug}/`}>{ap.name}</a>
+                  </h3>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:1.3rem; font-weight:800; color:var(--primary);">¥{ap.startingPrice} <span style="font-size:0.75rem; font-weight:normal; color:var(--text-muted);">{ap.currency}</span></div>
+                  <div style="font-size:0.75rem; color:var(--text-light);">{ap.plans[0].traffic}</div>
+                </div>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+                {ap.description}
+              </p>
+              <div style="background:var(--bg-alt); border-radius:var(--radius-sm); padding:8px 10px; margin-bottom:14px; font-size:0.8rem; color:var(--text-muted);">
+                <strong>推荐定位：</strong> {ap.suitableFor[0]}
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">官网直达</a>
+              <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm">评测报告</a>
+              <a href={`/airport/${ap.slug}/`} class="btn btn-outline btn-sm" style="padding:4px 6px;">档案</a>
+            </div>
+          </div>
         ))}
       </div>
     </div>
