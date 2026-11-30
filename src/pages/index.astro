@@ -16,15 +16,15 @@ const topGuides = GUIDES.slice(0, 4);
   activeNav="home"
 >
   <!-- Hero Section -->
-  <section class="hero-section" style="background:linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%); border-bottom:1px solid var(--border); padding:56px 0 44px 0;">
+  <section class="hero-section">
     <div class="container text-center">
-      <div style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; border:1px solid #bfdbfe; color:var(--primary); padding:4px 12px; border-radius:var(--radius-full); font-size:0.85rem; font-weight:700; margin-bottom:16px;">
+      <div class="hero-tag">
         <span>🛡️ 2026年度权威评测 · 14大品牌真实自费核验</span>
       </div>
-      <h1 style="font-size:2.5rem; font-weight:900; color:var(--text-main); line-height:1.25; margin-bottom:16px; letter-spacing:-0.02em;">
+      <h1 class="hero-title">
         2026年度优质机场推荐与科学上网节点精选指南
       </h1>
-      <p style="font-size:1.1rem; color:var(--text-muted); max-width:800px; margin:0 auto 24px auto; line-height:1.7;">
+      <p class="hero-desc">
         告别晚高峰频繁掉线与不良商家跑路陷阱。TZ网络实验室基于国内三网千兆宽带环境长期监测，为您提供透明、客观的<strong>性价比机场</strong>、<strong>IEPL内网专线</strong>、<strong>流媒体与AI专线梯子推荐</strong>。
       </p>
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
@@ -39,11 +39,11 @@ const topGuides = GUIDES.slice(0, 4);
   </section>
 
   <!-- Quick Answers Decision Tree -->
-  <section class="py-10" style="border-bottom:1px solid var(--border); background:#ffffff;">
+  <section class="py-10">
     <div class="container">
       <div style="text-align:center; margin-bottom:28px;">
-        <h2 style="font-size:1.6rem; font-weight:800;">快速选购决策树：新手如何选择适合自己的梯子？</h2>
-        <p style="color:var(--text-muted); font-size:0.95rem;">30秒根据自身预算与网络场景快速匹配</p>
+        <h2 style="font-size:1.6rem; font-weight:800; color:#ffffff; text-shadow:0 2px 10px rgba(0,0,0,0.85);">快速选购决策树：新手如何选择适合自己的梯子？</h2>
+        <p style="color:#94a3b8; font-size:0.95rem; text-shadow:0 1px 4px rgba(0,0,0,0.8);">30秒根据自身预算与网络场景快速匹配</p>
       </div>
       <div class="grid-4">
         <div class="card">
@@ -83,8 +83,8 @@ const topGuides = GUIDES.slice(0, 4);
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">2026年度精选优质机场节点综合排名榜单 (14大优质品牌)</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">基于自费真实订阅长效监控，涵盖综合王牌、企业专线与高性价比梯子代表</p>
+          <h2 style="font-size:1.6rem; font-weight:800; color:#ffffff; text-shadow:0 2px 10px rgba(0,0,0,0.85);">2026年度精选优质机场节点综合排名榜单 (14大优质品牌)</h2>
+          <p style="color:#94a3b8; font-size:0.95rem; text-shadow:0 1px 4px rgba(0,0,0,0.8);">基于自费真实订阅长效监控，涵盖综合王牌、企业专线与高性价比梯子代表</p>
         </div>
         <div style="display:flex; gap:8px;">
           <a href="/ranking/overall/" class="btn btn-outline btn-sm">查看综合性能大榜 &rarr;</a>
@@ -236,12 +236,12 @@ const topGuides = GUIDES.slice(0, 4);
   </section>
 
   <!-- Client Guides Section -->
-  <section class="py-12" style="background:#ffffff;">
+  <section class="py-12">
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">全平台科学上网客户端使用与配置教程 (30篇系统指南)</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">覆盖 Windows、Android、iOS、macOS、Linux、软路由与电视盒子</p>
+          <h2 style="font-size:1.6rem; font-weight:800; color:#ffffff; text-shadow:0 2px 10px rgba(0,0,0,0.85);">全平台科学上网客户端使用与配置教程 (30篇系统指南)</h2>
+          <p style="color:#94a3b8; font-size:0.95rem; text-shadow:0 1px 4px rgba(0,0,0,0.8);">覆盖 Windows、Android、iOS、macOS、Linux、软路由与电视盒子</p>
         </div>
         <a href="/guides/" class="btn btn-outline btn-sm">查看全部30篇教程 &rarr;</a>
       </div>
@@ -266,12 +266,12 @@ const topGuides = GUIDES.slice(0, 4);
   </section>
 
   <!-- Latest Articles Section -->
-  <section class="py-12" style="background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <section class="py-12">
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">科学上网与网络技术深度博文专栏 (100篇权威文章)</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">汇集前沿代理协议技术解析、机场避坑策略、流媒体与AI专线深度实操</p>
+          <h2 style="font-size:1.6rem; font-weight:800; color:#ffffff; text-shadow:0 2px 10px rgba(0,0,0,0.85);">科学上网与网络技术深度博文专栏 (100篇权威文章)</h2>
+          <p style="color:#94a3b8; font-size:0.95rem; text-shadow:0 1px 4px rgba(0,0,0,0.8);">汇集前沿代理协议技术解析、机场避坑策略、流媒体与AI专线深度实操</p>
         </div>
         <a href="/blog/" class="btn btn-outline btn-sm">查看全部100篇文章 &rarr;</a>
       </div>
