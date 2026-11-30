@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置 - TZ网络实验室</title>
+  <meta name="description" content="苹果手机与iPad使用Shadowrocket（小火箭）科学上网保姆级教程。包含外区Apple ID获取、节点一键添加、全局分流模式与自动更新订阅规则。">
+  <meta name="keywords" content="Shadowrocket (小火箭), iOS / iPadOS翻墙, 机场推荐, 梯子教程, 机场节点导入, 科学上网配置">
+  <link rel="canonical" href="https://tznetwork.blog/guides/ios/index.html">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置 - TZ网络实验室">
+  <meta property="og:description" content="苹果手机与iPad使用Shadowrocket（小火箭）科学上网保姆级教程。包含外区Apple ID获取、节点一键添加、全局分流模式与自动更新订阅规则。">
+  <meta property="og:url" content="https://tznetwork.blog/guides/ios/index.html">
+  <meta property="og:site_name" content="TZ网络实验室">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置 - TZ网络实验室">
+  <meta name="twitter:description" content="苹果手机与iPad使用Shadowrocket（小火箭）科学上网保姆级教程。包含外区Apple ID获取、节点一键添加、全局分流模式与自动更新订阅规则。">
+
+  <!-- CSS Style strictly relative -->
+  <link rel="stylesheet" href="../../css/style.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置 - TZ网络实验室",
+  "description": "苹果手机与iPad使用Shadowrocket（小火箭）科学上网保姆级教程。包含外区Apple ID获取、节点一键添加、全局分流模式与自动更新订阅规则。",
+  "url": "https://tznetwork.blog/guides/ios/index.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "TZ网络实验室",
+    "url": "https://tznetwork.blog/"
+  }
+}
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="site-logo">
+        <span class="logo-badge">TZ</span>
+        <span>TZ网络实验室</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="切换菜单">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../../index.html" class="nav-link">首页</a></li>
+            <li><a href="../../recommend/budget/index.html" class="nav-link">机场推荐</a></li>
+            <li><a href="../../ranking/overall/index.html" class="nav-link">机场排行</a></li>
+            <li><a href="../../review/flowercloud/index.html" class="nav-link">机场评测</a></li>
+            <li><a href="../../compare/index.html" class="nav-link">机场对比</a></li>
+            <li><a href="../../guides/windows/index.html" class="nav-link active">使用教程</a></li>
+            <li><a href="../../blog/index.html" class="nav-link">博客文章</a></li>
+            <li><a href="../../glossary/index.html" class="nav-link">知识百科</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="../../compare/index.html" class="btn-header-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span>横向对比</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="../../index.html"><span itemprop="name">首页</span></a>
+          <meta itemprop="position" content="1" />
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="../../guides/windows/index.html"><span itemprop="name">使用教程</span></a>
+          <meta itemprop="position" content="2" />
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="../../guides/ios/index.html"><span itemprop="name">苹果iOS科学上网教程</span></a>
+          <meta itemprop="position" content="3" />
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    
+      <div class="article-container py-8">
+        <header class="article-header">
+          <h1 class="article-title">苹果iOS科学上网教程：小火箭Shadowrocket安装与节点导入</h1>
+          <div class="article-meta">
+            <span>支持系统：iOS / iPadOS</span>
+            <span>推荐客户端：Shadowrocket (小火箭)</span>
+            <span>更新时间：2026年3月</span>
+          </div>
+        </header>
+
+        <div class="quick-answer-card">
+          <div class="quick-answer-header">3分钟极速上手要点</div>
+          <p style="font-size:0.95rem; color:var(--text-main); line-height:1.7;">
+            配置<strong>iOS / iPadOS</strong>科学上网核心只有三步：① 下载并安装官方开源的 <strong>Shadowrocket (小火箭)</strong>；② 在机场用户后台复制“<strong>订阅链接</strong>”导入到软件中；③ 在软件节点列表挑选优质节点并开启“<strong>系统代理（Rule 规则分流模式）</strong>”。
+          </p>
+        </div>
+
+        <article class="prose">
+          <h2>第一步：下载推荐的开源客户端</h2>
+          <p>
+            在 iOS / iPadOS 平台上，我们强烈建议使用经过广泛安全审计的开源或老牌客户端，杜绝来源不明的第三方修改版或内置后门客户端：
+          </p>
+          <ul>
+            <li><strong>核心推荐：</strong><code>Shadowrocket (小火箭)</code> - 界面美观、内存占用极低、完美适配主流代理协议。</li>
+            <li><strong>备选推荐：</strong><code>Sing-box</code> - 新一代通用通用网络代理平台，规则匹配速度极快。</li>
+          </ul>
+
+          <h2>第二步：获取并导入机场订阅链接</h2>
+          <p>
+            登录您购买的<a href="../../ranking/overall/index.html">优质机场推荐后台</a>，进入“用户中心”或“仪表盘”，找到“一键导入订阅”或复制通用订阅URL：
+          </p>
+          <ol>
+            <li>打开 Shadowrocket (小火箭)，找到 <code>订阅管理 (Profiles / Subscriptions)</code> 页面。</li>
+            <li>将复制好的订阅链接粘贴到输入框中，点击 <strong>下载 (Download)</strong> 或 <strong>保存 (Save)</strong>。</li>
+            <li>等待软件解析节点列表，若出现节点列表（如香港、台湾、日本、新加坡等）即表示配置成功。</li>
+          </ol>
+
+          <h2>第三步：选择节点与分流模式</h2>
+          <p>
+            分流模式是科学上网最关键的设置：
+          </p>
+          <ul>
+            <li><strong>规则模式 (Rule / 绕过大陆)：【强烈推荐】</strong>国内网站（如百度、淘宝、微信）直接走本地网络，海外被墙网站（如Google、YouTube、ChatGPT）自动走代理节点。</li>
+            <li><strong>全局模式 (Global)：</strong>所有网络流量强制走代理，常用于排查网络问题或临时固定IP。</li>
+            <li><strong>直连模式 (Direct)：</strong>相当于关闭代理，所有网络走本地宽带。</li>
+          </ul>
+
+          <h2>第四步：日常使用常见问题排错</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">导入订阅提示“连接超时”或“解析失败”怎么办？</div>
+              <div class="faq-answer">
+                通常是由于当前网络无法直接访问订阅服务器。您可以尝试开启热点或借助临时可用节点刷新，也可以在机场后台检查订阅是否已过期。
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">为什么开启代理后无法访问微信或网银？</div>
+              <div class="faq-answer">
+                请确认当前分流模式为“规则模式 (Rule)”。若误开了“全局模式”，国内应用可能会因检测到海外IP而触发安全风控。
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+          <a href="../../ranking/overall/index.html" class="btn btn-outline">&larr; 返回机场排行榜挑选节点</a>
+        </div>
+      </div>
+    
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="site-logo" style="margin-bottom: 12px;">
+            <span class="logo-badge">TZ</span>
+            <span>TZ网络实验室</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
+            TZ网络实验室是一个专注于全球网络拓扑、优质机场推荐、梯子推荐与VPN节点性能横评的第三方客观资讯平台。坚持“真实实测、公开透明、杜绝虚构”原则，为科研工作者、跨境出海团队及广大网民提供可信赖的选购指南。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>推荐与排行</h4>
+          <ul class="footer-links">
+            <li><a href="../../recommend/budget/index.html">高性价比机场</a></li>
+            <li><a href="../../recommend/premium/index.html">高端专线机场</a></li>
+            <li><a href="../../recommend/stable/index.html">高稳定VPN机场</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场参数对比</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>客户端与教程</h4>
+          <ul class="footer-links">
+            <li><a href="../../guides/windows/index.html">Windows 配置教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 手机教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 小火箭配置</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 电脑教程</a></li>
+            <li><a href="../../glossary/vpn-vs-airport/index.html">VPN与机场区别</a></li>
+            <li><a href="../../glossary/iepl-line/index.html">IEPL专线科普</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>政策与关于</h4>
+          <ul class="footer-links">
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../editorial-policy/index.html">编辑与测评政策</a></li>
+            <li><a href="../../contact/index.html">联系与勘误</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap.xml">站点地图 Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 TZ网络实验室 (tznetwork.blog) - 保留所有权利。内容仅供学术科研与合法网络技术交流。</p>
+        <div class="footer-legal-links">
+          <a href="../../editorial-policy/index.html">测评准则</a>
+          <a href="../../disclaimer/index.html">免责条款</a>
+          <a href="../../privacy-policy/index.html">隐私权保护</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Lightweight JS strictly relative -->
+  <script src="../../js/main.js"></script>
+</body>
+</html>

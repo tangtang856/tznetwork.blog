@@ -1,0 +1,26 @@
+{
+  "name": "tznetwork-blog",
+  "version": "1.0.0",
+  "description": "2026中文机场博客 · Bing SEO专业建站系统 (tznetwork.blog)",
+  "main": "scripts/build-site.js",
+  "scripts": {
+    "build": "node scripts/build-site.js",
+    "test": "node scripts/check-links.js && node scripts/audit-seo.js && node scripts/validate-content.js",
+    "check:links": "node scripts/check-links.js",
+    "audit:seo": "node scripts/audit-seo.js",
+    "validate:content": "node scripts/validate-content.js",
+    "indexnow": "node scripts/indexnow.js"
+  },
+  "keywords": [
+    "机场推荐",
+    "机场节点",
+    "性价比机场",
+    "梯子推荐",
+    "vpn",
+    "vpn机场",
+    "vpn节点",
+    "vpn推荐"
+  ],
+  "author": "TZ网络实验室",
+  "license": "MIT"
+}

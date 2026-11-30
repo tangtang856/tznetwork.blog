@@ -1,0 +1,197 @@
+[
+  {
+    "id": "tag-internet",
+    "name": "TAG Internet",
+    "slug": "tag-internet",
+    "description": "TAG Internet 是一家运营多年的老牌顶级专线机场，以拥有全球超过90+国家和罕见冷门原生节点而闻名，全节点采用企业级IEPL内网专线，晚高峰极端稳定。",
+    "officialUrl": "https://tag-internet.com",
+    "affiliateUrl": "",
+    "startingPrice": 160,
+    "currency": "¥/季",
+    "monthlyPrice": 53.3,
+    "plans": [
+      { "name": "特惠季付", "price": 160, "cycle": "季付", "traffic": "250GB/月", "lines": "全节点IEPL", "deviceLimit": "10设备" },
+      { "name": "常规年付", "price": 600, "cycle": "年付", "traffic": "500GB/月", "lines": "全节点IEPL", "deviceLimit": "10设备" },
+      { "name": "团队大流量", "price": 1200, "cycle": "年付", "traffic": "1000GB/月", "lines": "全节点IEPL", "deviceLimit": "20设备" }
+    ],
+    "protocols": ["Shadowsocks (SS)"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "英国", "德国", "土耳其", "阿根廷", "全球90+地区"],
+    "deviceLimit": "10台设备并发",
+    "aiSupport": ["ChatGPT", "Claude 3.7", "Midjourney", "Sora", "Gemini Advanced"],
+    "streamingSupport": ["Netflix", "Disney+", "YouTube Premium", "HBO Max", "BBC iPlayer", "Hulu"],
+    "advantages": [
+      "全球节点覆盖最广的机场之一，涵盖南美、非洲、东南亚、东欧等90+冷门地区",
+      "全节点纯IEPL内网专线，国内入口BGP多线接入，晚高峰0丢包",
+      "原生IP比例极高，解锁各类风控严格的海外流媒体与外贸银行平台",
+      "运营超5年，口碑稳固，技术团队实力雄厚"
+    ],
+    "disadvantages": [
+      "起步门槛较高，无月付套餐（最低季付160元起）",
+      "不提供免费试用，对于极低预算用户不友好"
+    ],
+    "suitableFor": [
+      "跨境外贸、跨境电商运营人员（需要冷门小众国家原生IP）",
+      "追求极致网络稳定性、不愿为断连烦恼的重度办公用户",
+      "对ChatGPT/Claude等AI工具风控要求极高的技术开发者"
+    ],
+    "sources": ["TAG Internet 官方套餐公示", "2026年3月TZ实验室实测路由与延迟数据"],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
+    "id": "flowercloud",
+    "name": "花云 FlowerCloud",
+    "slug": "flowercloud",
+    "description": "花云 FlowerCloud 成立于2020年，是公认的老牌高端梯子与VPN机场代表。全节点采用BGP入口内网互联专线，网络延迟超低，流媒体与AI一键解锁，客服支持非常完善。",
+    "officialUrl": "https://flowercloud.net",
+    "affiliateUrl": "",
+    "startingPrice": 39,
+    "currency": "¥/月",
+    "monthlyPrice": 39,
+    "plans": [
+      { "name": "Basic 基础款", "price": 39, "cycle": "月付", "traffic": "100GB/月", "lines": "BGP专线", "deviceLimit": "不限" },
+      { "name": "Plus 进阶款", "price": 69, "cycle": "月付", "traffic": "200GB/月", "lines": "BGP专线+多地入口", "deviceLimit": "不限" },
+      { "name": "Pro 旗舰款", "price": 128, "cycle": "月付", "traffic": "400GB/月", "lines": "BGP专线+极速优化", "deviceLimit": "不限" }
+    ],
+    "protocols": ["Shadowsocks", "Trojan"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "韩国", "英国", "德国"],
+    "deviceLimit": "合理使用不限设备数",
+    "aiSupport": ["ChatGPT", "Claude", "Gemini", "Copilot"],
+    "streamingSupport": ["Netflix 4K", "Disney+", "YouTube 4K", "DMM", "Bahamut 动画疯"],
+    "advantages": [
+      "老牌稳定运营5年以上，信誉卓著，跑路风险极低",
+      "BGP多入口智能动态解析，晚高峰国际出口拥堵时无感切换",
+      "节点连通率实测高达99.8%，延迟抖动极小",
+      "自研用户面板，一键导入Clash、Shadowrocket、Sing-box"
+    ],
+    "disadvantages": [
+      "单GB成本处于中高端区间（约0.39元/GB）",
+      "冷门国家节点较少，主要集中于亚太及欧美主流地区"
+    ],
+    "suitableFor": [
+      "追求极致省心、不希望经常换节点的用户",
+      "日常追剧 4K HDR 流媒体的高码率爱好者",
+      "程序员、科研人员的日常搜索与文献下载"
+    ],
+    "sources": ["FlowerCloud 官方规格表", "TZ网络实验室长期可用性监测系统"],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
+    "id": "kuromis",
+    "name": "Kuromis 库洛米",
+    "slug": "kuromis",
+    "description": "Kuromis 库洛米是一家主打品质与科技美学的高速专线机场。全线部署新一代IEPL专线并支持Hysteria2高性能协议，延迟表现极其突出，针对外服游戏加速与AI调用深度调优。",
+    "officialUrl": "https://kuromis.com",
+    "affiliateUrl": "",
+    "startingPrice": 30,
+    "currency": "¥/月",
+    "monthlyPrice": 30,
+    "plans": [
+      { "name": "Mini 体验款", "price": 30, "cycle": "月付", "traffic": "120GB/月", "lines": "IEPL内网专线", "deviceLimit": "5设备" },
+      { "name": "Standard 常用款", "price": 55, "cycle": "月付", "traffic": "260GB/月", "lines": "IEPL内网专线", "deviceLimit": "5设备" },
+      { "name": "Ultra 豪华款", "price": 99, "cycle": "月付", "traffic": "500GB/月", "lines": "IEPL内网专线", "deviceLimit": "8设备" }
+    ],
+    "protocols": ["Shadowsocks", "Hysteria2"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "英国", "澳大利亚"],
+    "deviceLimit": "5-8台设备",
+    "aiSupport": ["ChatGPT Plus", "Claude 3.7 Sonnet", "Perplexity", "Grok"],
+    "streamingSupport": ["Netflix", "Disney+", "YouTube 4K/8K", "Spotify"],
+    "advantages": [
+      "率先支持新一代低延迟抗封锁协议，在恶劣网络环境下表现坚挺",
+      "节点平均延迟在同类产品中名列前茅，香港日本节点延迟常年低于40ms",
+      "纯净机房与家庭住宅IP结合，AI工具解锁成功率达100%",
+      "网站界面优雅清新，工单响应速度通常在15分钟以内"
+    ],
+    "disadvantages": [
+      "偶尔实行配额制注册，高峰期可能需要等待名额开放",
+      "设备连接数有硬性限制（最多5-8台）"
+    ],
+    "suitableFor": [
+      "外服游戏联机玩家（Steam、Apex、Valorant等对延迟敏感者）",
+      "重度AI调用与编程辅助（GitHub Copilot、Cursor）",
+      "对UI审美和用户体验有较高要求的年轻极客"
+    ],
+    "sources": ["Kuromis 官方控制台公开信息", "TZ网络实验室游戏延迟与丢包率专项测试"],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
+    "id": "flyingbird",
+    "name": "飞鸟云 FlyingBird",
+    "slug": "flyingbird",
+    "description": "飞鸟云 FlyingBird 是一家主打高性价比的内网专线机场，提供月付15元起的平民入门套餐，将高品质IEPL线路的体验门槛降至大众水准，在中端市场拥有极高热度。",
+    "officialUrl": "https://flyingbird.run",
+    "affiliateUrl": "",
+    "startingPrice": 15,
+    "currency": "¥/月",
+    "monthlyPrice": 15,
+    "plans": [
+      { "name": "轻量月付", "price": 15, "cycle": "月付", "traffic": "100GB/月", "lines": "IEPL混合中继", "deviceLimit": "3设备" },
+      { "name": "主力进阶", "price": 28, "cycle": "月付", "traffic": "200GB/月", "lines": "IEPL内网专线", "deviceLimit": "5设备" },
+      { "name": "大流量年付", "price": 150, "cycle": "年付", "traffic": "150GB/月", "lines": "IEPL内网专线", "deviceLimit": "5设备" }
+    ],
+    "protocols": ["Shadowsocks", "V2ray"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "韩国"],
+    "deviceLimit": "3-5台设备",
+    "aiSupport": ["ChatGPT", "Claude", "Copilot"],
+    "streamingSupport": ["Netflix", "Disney+", "YouTube 4K"],
+    "advantages": [
+      "极高性价比，15元即可享受低延迟专线体验，单GB仅0.15元",
+      "支持灵活的月付模式，无需一次性承担年付高额资金风险",
+      "节点覆盖亚太核心机房，日常网页与4K视频播放流畅",
+      "针对主流客户端提供详尽的一键订阅转换与新手教程"
+    ],
+    "disadvantages": [
+      "基础15元套餐设备数限制为3台，多设备共享需升级套餐",
+      "国内部分三线小运营商宽带在晚高峰可能出现瞬时轻微波动"
+    ],
+    "suitableFor": [
+      "预算有限的学生党、日常上网查阅资料者",
+      "需要稳定备用梯子的外贸与科研人士",
+      "追求高质价比、拒绝年付捆绑的理性消费者"
+    ],
+    "sources": ["FlyingBird 官网公开套餐数据", "TZ网络实验室真实订阅自费评测"],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
+    "id": "feimaocloud",
+    "name": "肥猫云 FeimaoCloud",
+    "slug": "feimaocloud",
+    "description": "肥猫云 FeimaoCloud 专注于平民低价大流量中继梯子服务，起步仅12元月付即可获得150GB流量，不限客户端连接设备数，是平民备用与大容量下载的高分选择。",
+    "officialUrl": "https://feimaocloud.com",
+    "affiliateUrl": "",
+    "startingPrice": 12,
+    "currency": "¥/月",
+    "monthlyPrice": 12,
+    "plans": [
+      { "name": "入门微型", "price": 12, "cycle": "月付", "traffic": "150GB/月", "lines": "优质公网中继", "deviceLimit": "不限" },
+      { "name": "畅享中杯", "price": 20, "cycle": "月付", "traffic": "300GB/月", "lines": "优质公网中继", "deviceLimit": "不限" },
+      { "name": "海量大杯", "price": 35, "cycle": "月付", "traffic": "600GB/月", "lines": "优质公网中继", "deviceLimit": "不限" }
+    ],
+    "protocols": ["Trojan", "Shadowsocks"],
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "菲律宾"],
+    "deviceLimit": "不限设备数",
+    "aiSupport": ["ChatGPT (常用节点)"],
+    "streamingSupport": ["YouTube 4K", "部分流媒体解锁"],
+    "advantages": [
+      "价格极度亲民，单GB成本低至0.08元，全网第一梯队性价水平",
+      "完全不限制在线设备数，适合家庭多台手机平板或宿舍共享",
+      "提供大流量套餐，日常刷短视频、看高清长视频毫无流量焦虑",
+      "全节点倍率透明，无暗藏高倍率套路"
+    ],
+    "disadvantages": [
+      "采用公网高质量中继而非纯IEPL，抗骨干网极端波动能力稍逊专线",
+      "流媒体原生解锁稳定性相较千元旗舰专线略有起伏"
+    ],
+    "suitableFor": [
+      "预算极低、需要大流量看视频的重度内容消费者",
+      "需要随时备用的第二梯子（防主机场突发故障）",
+      "家庭多成员多设备共享使用的经济型用户"
+    ],
+    "sources": ["FeimaoCloud 官网实时数据", "TZ网络实验室压力测试监控记录"],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  }
+]

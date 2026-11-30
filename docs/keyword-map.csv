@@ -1,0 +1,38 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Transactional / Informational,https://tznetwork.blog/,Homepage,P0,2026优质机场推荐指南 - 梯子推荐与高性价比VPN机场节点精选,2026年度优质机场推荐与科学上网节点精选指南
+机场节点,Informational / Transactional,https://tznetwork.blog/ranking/overall/index.html,Ranking Page,P0,2026年稳定机场节点与高速线路综合排行榜 - TZ网络实验室,2026年优质机场节点与高速网络线路综合排行榜
+性价比机场,Commercial / Transactional,https://tznetwork.blog/recommend/budget/index.html,Topic Page,P0,高性价比机场推荐2026 - 便宜好用的高可用节点选购指南,2026高性价比机场推荐：平价高速与大流量套餐盘点
+梯子推荐,Commercial / Transactional,https://tznetwork.blog/ranking/value/index.html,Ranking Page,P0,2026好用稳定梯子推荐 - 科学上网翻墙机场选购横评,2026稳定好用梯子推荐与翻墙机场横向评测
+vpn,Informational / Navigational,https://tznetwork.blog/glossary/vpn-vs-airport/index.html,Glossary Page,P0,VPN与机场有什么区别？科学上网协议原理深度科普,VPN与机场有什么区别？小白必须了解的核心差异
+vpn机场,Transactional / Commercial,https://tznetwork.blog/recommend/stable/index.html,Topic Page,P0,高稳定VPN机场节点推荐 - 晚高峰不卡顿的专线梯子,高稳定性VPN机场推荐：晚高峰丝滑低延迟专线
+vpn节点,Informational / Transactional,https://tznetwork.blog/glossary/node-types/index.html,Glossary Page,P0,VPN节点类型详解：直连/中继/IEPL内网专线全方位解析,VPN与机场节点类型全解析：直连、BGP中继与IEPL内网专线
+vpn推荐,Commercial / Transactional,https://tznetwork.blog/recommend/premium/index.html,Topic Page,P0,2026高端VPN专线机场推荐 - 企业级IEPL高可用节点,高端VPN专线机场推荐：低延迟与99.9%高可用首选
+便宜机场推荐,Commercial / Transactional,https://tznetwork.blog/ranking/budget/index.html,Ranking Page,P1,便宜低价机场排行榜 - 月付5元起平价翻墙梯子测评,超低价与平价机场排行榜：低门槛月付梯子评测
+稳定机场推荐,Commercial / Transactional,https://tznetwork.blog/ranking/stable/index.html,Ranking Page,P1,高稳定性机场排行榜 - 晚高峰0丢包低延迟节点榜单,最稳定机场排行榜：晚高峰抗封锁低延迟梯子推荐
+新手入门机场推荐,Informational / Commercial,https://tznetwork.blog/recommend/beginner/index.html,Topic Page,P1,新手入门机场推荐 - 一键导入与全平台客户端支持梯子,新手科学上网入门机场精选：小白无痛上手指南
+ChatGPT AI机场推荐,Commercial / Informational,https://tznetwork.blog/recommend/ai/index.html,Topic Page,P1,ChatGPT与Claude专用AI机场推荐 - 原生IP解锁不封号,ChatGPT与AI工具专用机场推荐：纯净住宅与原生节点
+流媒体4K解锁机场推荐,Commercial / Informational,https://tznetwork.blog/recommend/streaming/index.html,Topic Page,P1,Netflix/Disney+流媒体解锁机场推荐 - 4K秒开节点,Netflix与YouTube 4K流媒体解锁专用机场推荐
+机场横向对比工具,Tool / Commercial,https://tznetwork.blog/compare/index.html,Interactive Tool,P1,机场参数横向对比工具 - 价格/流量/线路/协议在线PK,多维度机场参数横向对比工具：价格与线路客观PK
+TAG Internet机场评测,Review / Commercial,https://tznetwork.blog/review/tag-internet/index.html,Review Page,P1,TAG Internet深度评测 - 全球90+地区冷门原生节点航母级机场,TAG Internet深度评测：全球节点最全的老牌高端机场
+花云 FlowerCloud机场评测,Review / Commercial,https://tznetwork.blog/review/flowercloud/index.html,Review Page,P1,花云 FlowerCloud深度评测 - 纯BGP内网专线老牌高端机场,花云 FlowerCloud深度评测：企业级专线与卓越晚高峰体验
+Kuromis库洛米机场评测,Review / Commercial,https://tznetwork.blog/review/kuromis/index.html,Review Page,P1,Kuromis库洛米深度评测 - 极具质感的高速专线机场,Kuromis库洛米机场深度评测：小而美的旗舰专线表现
+飞鸟云 FlyingBird机场评测,Review / Commercial,https://tznetwork.blog/review/flyingbird/index.html,Review Page,P1,飞鸟云 FlyingBird深度评测 - 高性价比IEPL专线轻量首选,飞鸟云 FlyingBird深度评测：高性价比专线梯子体验
+肥猫云 FeimaoCloud评测,Review / Commercial,https://tznetwork.blog/review/feimaocloud/index.html,Review Page,P1,肥猫云 FeimaoCloud评测 - 便宜稳定平民首选中转机场,肥猫云 FeimaoCloud评测：平价大碗的高性价比梯子
+Windows客户端使用教程,Educational / Informational,https://tznetwork.blog/guides/windows/index.html,Guide Page,P1,Windows科学上网客户端使用指南 - Clash Verge Rev与Sing-box教程,Windows电脑科学上网教程：Clash Verge Rev安装与订阅配置
+Android客户端使用教程,Educational / Informational,https://tznetwork.blog/guides/android/index.html,Guide Page,P1,Android手机科学上网教程 - Clash Meta for Android与v2rayNG,安卓手机翻墙与机场节点配置：Clash与v2rayNG图文教程
+iOS客户端使用教程,Educational / Informational,https://tznetwork.blog/guides/ios/index.html,Guide Page,P1,iPhone/iPad科学上网指南 - Shadowrocket(小火箭)配置,苹果iOS科学上网教程：小火箭Shadowrocket安装与节点导入
+macOS客户端使用教程,Educational / Informational,https://tznetwork.blog/guides/macos/index.html,Guide Page,P1,Mac电脑科学上网配置指南 - Clash Verge与Sing-box教程,苹果Mac系统科学上网教程：Clash Verge配置与日常优化
+如何选购适合自己的机场,Informational / Guide,https://tznetwork.blog/blog/how-to-choose-airport/index.html,Blog Article,P1,2026新手如何选购机场？避坑指南与核心考量维度,2026年新手如何选购机场？防跑路与避坑核心指南
+机场跑路征兆与防范策略,Informational / Educational,https://tznetwork.blog/blog/airport-risk-prevention/index.html,Blog Article,P1,机场跑路常见征兆与资金安全防范策略 - TZ网络实验室,机场跑路有哪些常见征兆？如何保护自己的订阅资金
+晚高峰网速慢与丢包原因剖析,Informational / Technical,https://tznetwork.blog/blog/peak-hour-lag-solution/index.html,Blog Article,P1,为什么你的机场晚高峰卡顿？网络拥堵原理与专线优势分析,为什么机场晚高峰会变卡？深入剖析中继与专线的真正差距
+常见翻墙协议全面对比,Informational / Technical,https://tznetwork.blog/blog/proxy-protocols-comparison/index.html,Blog Article,P1,Shadowsocks/Vmess/Trojan/Vless/Hysteria2协议深度对比,2026主流代理协议深度对比：SS、Trojan、VLESS与Hysteria2
+流媒体解锁与住宅IP揭秘,Informational / Technical,https://tznetwork.blog/blog/streaming-unlock-explained/index.html,Blog Article,P1,流媒体原生IP解锁原理揭秘：DNS分流与欺骗防范,流媒体原生IP解锁原理：机场是如何解锁Netflix与Disney+的
+什么是机场倍率,Glossary / Informational,https://tznetwork.blog/glossary/node-multiplier/index.html,Glossary Page,P2,什么是机场节点倍率？高倍率与低倍率流量扣除机制解析,什么是机场节点倍率？搞懂流量扣除逻辑不花冤枉钱
+什么是IEPL专线,Glossary / Informational,https://tznetwork.blog/glossary/iepl-line/index.html,Glossary Page,P2,什么是IEPL内网专线？与公网中继和直连有什么区别,什么是IEPL国际专线？为什么专线机场更贵更稳定
+什么是订阅转换,Glossary / Informational,https://tznetwork.blog/glossary/subscription-converter/index.html,Glossary Page,P2,什么是机场订阅转换？如何安全转换不同客户端规则,什么是机场订阅转换？如何防范订阅链接泄漏风险
+什么是分流规则,Glossary / Informational,https://tznetwork.blog/glossary/split-tunneling/index.html,Glossary Page,P2,科学上网分流规则(Rule)详解：PAC/绕过大陆/全局模式,分流规则详解：为什么国内网站直连而海外服务走代理
+关于我们,Entity / Authority,https://tznetwork.blog/about/index.html,Trust Page,P2,关于TZ网络实验室 - 专注网络测速与客观测评的专业团队,关于TZ网络实验室：独立、客观、长期的网络科技评测团队
+联系我们,Contact / Support,https://tznetwork.blog/contact/index.html,Trust Page,P2,联系TZ网络实验室 - 商务咨询、数据勘误与读者反馈,联系我们：商务合作、数据勘误与技术交流
+编辑与测评政策,Editorial / Trust,https://tznetwork.blog/editorial-policy/index.html,Trust Page,P2,编辑与测评准则 - 坚持客观事实、真实数据与透明披露,TZ网络实验室编辑与测评准则：坚持真实、客观与公正
+隐私政策,Legal / Compliance,https://tznetwork.blog/privacy-policy/index.html,Trust Page,P2,隐私政策 - 保护用户隐私与透明数据收集承诺,TZ网络实验室隐私政策声明
+免责声明,Legal / Compliance,https://tznetwork.blog/disclaimer/index.html,Trust Page,P2,免责声明 - 合规声明与网络服务使用风险提示,TZ网络实验室服务免责声明
