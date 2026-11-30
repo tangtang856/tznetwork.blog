@@ -1237,32 +1237,35 @@ function buildReviewPages() {
 
     const prevAirport = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
     const nextAirport = AIRPORTS[(idx + 1) % AIRPORTS.length];
+    const currentChapterNum = idx + 1;
+    const nextChapterNum = ((idx + 1) % AIRPORTS.length) + 1;
 
     const bodyHtml = `
-      <div class="article-container py-8">
-        <header class="article-header">
-          <h1 class="article-title">${ap.name}如何？${ap.name}机场套餐价格、流量规格、线路节点与2026测速实测报告</h1>
-          <div class="article-meta">
-            <span>实测更新：2026年3月</span>
-            <span>测试环境：千兆宽带 (电信/联通/移动)</span>
-            <span>评测团队：TZ网络实验室网络评测组</span>
-          </div>
-        </header>
+      <div class="review-layout-wrapper">
+        <main class="review-main-content">
+          <header class="article-header">
+            <h1 class="article-title">${ap.name}如何？${ap.name}机场套餐价格、流量规格、线路节点与2026测速实测报告</h1>
+            <div class="article-meta">
+              <span>实测更新：2026年3月</span>
+              <span>测试环境：千兆宽带 (电信/联通/移动)</span>
+              <span>评测团队：TZ网络实验室网络评测组</span>
+            </div>
+          </header>
 
-        <div class="quick-answer-card">
-          <div class="quick-answer-header">实测结论速览与核心档案</div>
-          <p style="font-size:0.95rem; color:var(--text-main); line-height:1.7;">
-            <strong>${ap.name}</strong> 在我们的长期追踪与晚高峰压力测试中展现出<strong>${ap.advantages[0]}</strong>的显著特色。其起步套餐仅需 <strong>¥${ap.startingPrice} ${ap.currency}</strong>，基础可用流量 <strong>${ap.plans[0].traffic}</strong>，采用 <strong>${ap.plans[0].lines}</strong> 架构，最适合 <strong>${ap.suitableFor.join('、')}</strong>。
-          </p>
-          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
-            <span class="badge-verified">晚高峰平均延迟: ${metrics.basePing}ms</span>
-            <span class="badge-verified">实测下行带宽: ${metrics.baseDown} Mbps</span>
-            <span class="badge-verified">晚高峰丢包率: ${metrics.loss}</span>
-            ${ap.coupon ? `<span style="font-size:0.85rem; background:#fee2e2; color:#b91c1c; padding:3px 10px; border-radius:4px; font-weight:700;">专属优惠券代码：${ap.coupon}</span>` : ''}
+          <div class="quick-answer-card">
+            <div class="quick-answer-header">实测结论速览与核心档案</div>
+            <p style="font-size:0.95rem; color:var(--text-main); line-height:1.7;">
+              <strong>${ap.name}</strong> 在我们的长期追踪与晚高峰压力测试中展现出<strong>${ap.advantages[0]}</strong>的显著特色。其起步套餐仅需 <strong>¥${ap.startingPrice} ${ap.currency}</strong>，基础可用流量 <strong>${ap.plans[0].traffic}</strong>，采用 <strong>${ap.plans[0].lines}</strong> 架构，最适合 <strong>${ap.suitableFor.join('、')}</strong>。
+            </p>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="badge-verified">晚高峰平均延迟: ${metrics.basePing}ms</span>
+              <span class="badge-verified">实测下行带宽: ${metrics.baseDown} Mbps</span>
+              <span class="badge-verified">晚高峰丢包率: ${metrics.loss}</span>
+              ${ap.coupon ? `<span style="font-size:0.85rem; background:#fee2e2; color:#b91c1c; padding:3px 10px; border-radius:4px; font-weight:700;">专属优惠券代码：${ap.coupon}</span>` : ''}
+            </div>
           </div>
-        </div>
 
-        <article class="prose">
+          <article class="prose">
           <h2>一、品牌背景与底层专网架构深度解析</h2>
           <p>${ap.deepReview ? ap.deepReview.background : ap.description}</p>
           <p>${ap.deepReview ? ap.deepReview.architecture : `在骨干网络架构方面，${ap.name} 深度采用了<strong>${ap.plans[0].lines}</strong>方案。全节点全面兼容 <code>${ap.protocols.join(', ')}</code> 现代轻量级加密协议。`}</p>
@@ -1457,8 +1460,83 @@ function buildReviewPages() {
           <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:12px 24px;">直达 ${ap.name} 官网选购套餐 &rarr;</a>
           <a href="${relRoot}compare/index.html" class="btn btn-outline" style="padding:12px 24px;">加入横向对比工具</a>
         </div>
-      </div>
-    `;
+      </main>
+
+      <!-- 右侧吸顶侧边栏：跳转到下一章机场与14品牌章节全目录 -->
+      <aside class="review-sidebar">
+        <!-- 下一章快捷跳转卡片 -->
+        <div class="sidebar-card next-chapter-hero">
+          <div class="sidebar-card-badge">
+            <span>⏩ 评测下一章</span>
+            <span class="chapter-step">第 ${currentChapterNum} 章 &rarr; 第 ${nextChapterNum} 章</span>
+          </div>
+          <div class="next-hero-info">
+            <div class="next-hero-label">NEXT CHAPTER REVIEW</div>
+            <h3 class="next-hero-title">${nextAirport.name}</h3>
+            <div class="next-hero-tags">
+              <span class="next-tag price">¥${nextAirport.startingPrice}/月起</span>
+              <span class="next-tag traffic">${nextAirport.plans[0].traffic}</span>
+              <span class="next-tag lines">${nextAirport.plans[0].lines}</span>
+            </div>
+            <p class="next-hero-desc">${nextAirport.advantages[0]}</p>
+          </div>
+          <a href="${relRoot}review/${nextAirport.slug}/index.html" class="btn-next-chapter">
+            <span>跳转到下一章：${nextAirport.name} 评测</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+          <div class="chapter-dual-nav">
+            <a href="${relRoot}review/${prevAirport.slug}/index.html" class="chapter-nav-btn prev" title="${prevAirport.name}">
+              &larr; 上一章 (${prevAirport.name})
+            </a>
+            <a href="${relRoot}review/${nextAirport.slug}/index.html" class="chapter-nav-btn next" title="${nextAirport.name}">
+              下一章 (${nextAirport.name}) &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 14大机场品牌评测全目录导航卡片 -->
+        <div class="sidebar-card chapter-directory-card">
+          <div class="chapter-dir-header">
+            <h4>📑 14大品牌评测全目录</h4>
+            <span class="dir-count">全 14 章</span>
+          </div>
+          <div class="chapter-dir-list">
+            ${AIRPORTS.map((item, i) => {
+              const isCurrent = item.slug === ap.slug;
+              const isNext = item.slug === nextAirport.slug;
+              const itemNum = String(i + 1).padStart(2, '0');
+              return `
+                <a href="${relRoot}review/${item.slug}/index.html" class="chapter-dir-item ${isCurrent ? 'active' : ''} ${isNext ? 'is-next' : ''}">
+                  <span class="ch-idx">${itemNum}.</span>
+                  <span class="ch-title">${item.name}</span>
+                  ${isCurrent 
+                    ? '<span class="ch-tag current">当前阅读</span>' 
+                    : (isNext ? '<span class="ch-tag next">下一章 👉</span>' : `<span class="ch-tag price">¥${item.startingPrice}</span>`)}
+                </a>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- 官方通道与专属优惠码 -->
+        <div class="sidebar-card sidebar-official-portal">
+          <div class="portal-header">
+            <span class="portal-icon">⚡</span>
+            <strong>${ap.name} 官方通道</strong>
+          </div>
+          ${ap.coupon ? `
+            <div class="portal-coupon-row">
+              <span>专属折扣码：</span>
+              <span class="coupon-code">${ap.coupon}</span>
+            </div>
+          ` : ''}
+          <a href="${ap.affiliateUrl}" target="_blank" rel="noopener nofollow" class="btn-portal-go">
+            直达 ${ap.name} 官方网站 &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  `;
 
     const html = renderPage({
       relPath,

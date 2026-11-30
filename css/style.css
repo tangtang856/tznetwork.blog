@@ -1653,3 +1653,361 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   Review Layout: Main Article + Sticky Sidebar
+   ========================================== */
+.review-layout-wrapper {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.review-main-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 880px;
+}
+
+.review-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 10;
+}
+
+/* Sidebar Cards General */
+.sidebar-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Next Chapter Hero Card */
+.next-chapter-hero {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 45%);
+  position: relative;
+  overflow: hidden;
+}
+
+.next-chapter-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa);
+}
+
+.sidebar-card-badge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 12px;
+}
+
+.chapter-step {
+  font-size: 0.75rem;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.next-hero-info {
+  margin-bottom: 16px;
+}
+
+.next-hero-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.next-hero-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.next-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.next-tag {
+  font-size: 0.76rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.next-tag.price {
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 700;
+}
+
+.next-tag.traffic {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.next-tag.lines {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.next-hero-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.btn-next-chapter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  transition: all 0.2s ease;
+}
+
+.btn-next-chapter:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+  transform: translateY(-1px);
+}
+
+.chapter-dual-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #dbeafe;
+}
+
+.chapter-nav-btn {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.15s ease;
+}
+
+.chapter-nav-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+/* Chapter Directory Card */
+.chapter-dir-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter-dir-header h4 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.dir-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.chapter-dir-list {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.chapter-dir-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  color: var(--text-main);
+  transition: all 0.15s ease;
+}
+
+.chapter-dir-item:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+.chapter-dir-item.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 700;
+  border-left: 3px solid #2563eb;
+}
+
+.chapter-dir-item.is-next {
+  background: #f0fdf4;
+}
+
+.ch-idx {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ch-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch-tag {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ch-tag.current {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.ch-tag.next {
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.ch-tag.price {
+  background: #f3f4f6;
+  color: var(--text-muted);
+}
+
+/* Sidebar Official Portal */
+.sidebar-official-portal {
+  background: #fafaf9;
+}
+
+.portal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.portal-coupon-row {
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.portal-coupon-row .coupon-code {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+.btn-portal-go {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: 9px 12px;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.btn-portal-go:hover {
+  background: #f3f4f6;
+  border-color: #cbd5e1;
+  color: #2563eb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .review-layout-wrapper {
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 24px;
+  }
+  .review-main-content {
+    max-width: 100%;
+  }
+  .review-sidebar {
+    width: 100%;
+    position: static;
+  }
+  .chapter-dir-list {
+    max-height: 220px;
+  }
+}

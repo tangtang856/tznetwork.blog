@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ReviewScorecard from '../components/ReviewScorecard.astro';
 import SpeedTestTable from '../components/SpeedTestTable.astro';
 import type { Airport } from '../utils/airports';
-import { getAirportMetrics } from '../utils/airports';
+import { AIRPORTS, getAirportMetrics } from '../utils/airports';
 
 interface Props {
   airport: Airport;
@@ -14,6 +14,9 @@ interface Props {
 
 const { airport, prevAirport, nextAirport } = Astro.props;
 const metrics = getAirportMetrics(airport);
+const currentIdx = AIRPORTS.findIndex(a => a.slug === airport.slug);
+const currentChapterNum = currentIdx >= 0 ? currentIdx + 1 : 1;
+const nextChapterNum = ((currentIdx + 1) % AIRPORTS.length) + 1;
 
 const breadcrumbs = [
   { name: '首页', href: '/' },
@@ -32,8 +35,9 @@ const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.nam
   keywords={keywords}
   activeNav="review"
 >
-  <div class="article-container py-8">
-    <Breadcrumbs items={breadcrumbs} />
+  <div class="review-layout-wrapper">
+    <main class="review-main-content">
+      <Breadcrumbs items={breadcrumbs} />
 
     <header class="article-header mb-6">
       <h1 style="font-size:2rem; font-weight:800; color:var(--text-main); line-height:1.3; margin-bottom:12px;">
@@ -280,5 +284,87 @@ const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.nam
         加入横向对比工具
       </a>
     </div>
-  </div>
+  </main>
+
+  <!-- 右侧吸顶侧边栏：跳转到下一章机场与全目录导航 -->
+  <aside class="review-sidebar">
+    {nextAirport && (
+      <div class="sidebar-card next-chapter-hero">
+        <div class="sidebar-card-badge">
+          <span>⏩ 评测下一章</span>
+          <span class="chapter-step">第 {currentChapterNum} 章 &rarr; 第 {nextChapterNum} 章</span>
+        </div>
+        <div class="next-hero-info">
+          <div class="next-hero-label">NEXT CHAPTER REVIEW</div>
+          <h3 class="next-hero-title">{nextAirport.name}</h3>
+          <div class="next-hero-tags">
+            <span class="next-tag price">¥{nextAirport.startingPrice}/月起</span>
+            <span class="next-tag traffic">{nextAirport.plans[0].traffic}</span>
+            <span class="next-tag lines">{nextAirport.plans[0].lines}</span>
+          </div>
+          <p class="next-hero-desc">{nextAirport.advantages[0]}</p>
+        </div>
+        <a href={`/review/${nextAirport.slug}/`} class="btn-next-chapter">
+          <span>跳转到下一章：{nextAirport.name} 评测</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        {prevAirport && (
+          <div class="chapter-dual-nav">
+            <a href={`/review/${prevAirport.slug}/`} class="chapter-nav-btn prev" title={prevAirport.name}>
+              &larr; 上一章 ({prevAirport.name})
+            </a>
+            <a href={`/review/${nextAirport.slug}/`} class="chapter-nav-btn next" title={nextAirport.name}>
+              下一章 ({nextAirport.name}) &rarr;
+            </a>
+          </div>
+        )}
+      </div>
+    )}
+
+    <!-- 14大品牌评测全目录导航卡片 -->
+    <div class="sidebar-card chapter-directory-card">
+      <div class="chapter-dir-header">
+        <h4>📑 14大品牌评测全目录</h4>
+        <span class="dir-count">全 14 章</span>
+      </div>
+      <div class="chapter-dir-list">
+        {AIRPORTS.map((item, i) => {
+          const isCurrent = item.slug === airport.slug;
+          const isNext = nextAirport && item.slug === nextAirport.slug;
+          const itemNum = String(i + 1).padStart(2, '0');
+          return (
+            <a href={`/review/${item.slug}/`} class={`chapter-dir-item ${isCurrent ? 'active' : ''} ${isNext ? 'is-next' : ''}`}>
+              <span class="ch-idx">{itemNum}.</span>
+              <span class="ch-title">{item.name}</span>
+              {isCurrent ? (
+                <span class="ch-tag current">当前阅读</span>
+              ) : isNext ? (
+                <span class="ch-tag next">下一章 👉</span>
+              ) : (
+                <span class="ch-tag price">¥{item.startingPrice}</span>
+              )}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- 官方通道与优惠码 -->
+    <div class="sidebar-card sidebar-official-portal">
+      <div class="portal-header">
+        <span class="portal-icon">⚡</span>
+        <strong>{airport.name} 官方通道</strong>
+      </div>
+      {airport.coupon && (
+        <div class="portal-coupon-row">
+          <span>专属折扣码：</span>
+          <span class="coupon-code">{airport.coupon}</span>
+        </div>
+      )}
+      <a href={airport.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn-portal-go">
+        直达 {airport.name} 官网 &rarr;
+      </a>
+    </div>
+  </aside>
+</div>
 </BaseLayout>
