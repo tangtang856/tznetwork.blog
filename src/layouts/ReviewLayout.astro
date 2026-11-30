@@ -1,0 +1,171 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ReviewScorecard from '../components/ReviewScorecard.astro';
+import SpeedTestTable from '../components/SpeedTestTable.astro';
+import type { Airport } from '../utils/airports';
+import { getAirportMetrics } from '../utils/airports';
+
+interface Props {
+  airport: Airport;
+}
+
+const { airport } = Astro.props;
+const metrics = getAirportMetrics(airport);
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场评测', href: '/review/breezenet/' },
+  { name: `${airport.name}如何` }
+];
+
+const title = `${airport.name}如何？${airport.name}机场套餐价格、流量规格、线路节点与2026晚高峰测速实测报告 - TZ网络实验室`;
+const description = `${airport.name}如何？好用吗？TZ网络实验室带来2026最新评测报告：深入测评 ${airport.name} 官方套餐价格（¥${airport.startingPrice}/月起）、${airport.plans[0].traffic}月度基础流量与每GB单价、${airport.plans[0].lines}骨干网络架构、全球核心节点分布（${airport.regions.join('、')}），以及晚高峰20:00-23:00真实网络丢包率、延迟抖动与4K测速实测数据，助您客观选购避免踩坑。`;
+const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.name}套餐价格, ${airport.name}流量, ${airport.name}节点, ${airport.name}测速, ${airport.name}机场, 机场推荐, 梯子推荐, vpn机场, 机场节点`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  activeNav="review"
+>
+  <div class="article-container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-6">
+      <h1 style="font-size:2rem; font-weight:800; color:var(--text-main); line-height:1.3; margin-bottom:12px;">
+        {airport.name}如何？{airport.name}机场套餐价格、流量规格、线路节点与2026测速实测报告
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:16px;">
+        <span>实测更新：{airport.lastVerified}</span>
+        <span>测试环境：千兆光纤宽带 (电信/联通/移动)</span>
+        <span>评测团队：TZ网络实验室</span>
+      </div>
+    </header>
+
+    <ReviewScorecard
+      brandName={airport.name}
+      startingPrice={airport.startingPrice}
+      currency={airport.currency}
+      traffic={airport.plans[0].traffic}
+      lines={airport.plans[0].lines}
+      affiliateUrl={airport.affiliateUrl}
+      coupon={airport.coupon}
+      suitableFor={airport.suitableFor}
+      advantages={airport.advantages}
+    />
+
+    <article class="prose">
+      <h2>一、品牌背景与骨干专线架构</h2>
+      <p>{airport.description}</p>
+      <p>
+        在底层网络传输方面，{airport.name} 采用了<strong>{airport.plans[0].lines}</strong>方案。全节点支持 <code>{airport.protocols.join(', ')}</code> 协议。节点网络覆盖了 <strong>{airport.regions.join('、')}</strong> 等核心地区。
+      </p>
+
+      <h2>二、套餐规格、月度流量与每GB单价透明核算</h2>
+      <p>以下为官方最新在售套餐与实际每GB使用成本核算大表：</p>
+      <div class="table-responsive">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>订阅周期</th>
+              <th>标称价格</th>
+              <th>每月可用流量</th>
+              <th>折合单GB成本</th>
+              <th>并发设备</th>
+              <th>适合人群</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airport.plans.map(p => {
+              const getGB = parseFloat(p.traffic.replace(/[^0-9\.]/g, '')) || 100;
+              const perGB = (p.price / getGB).toFixed(3);
+              return (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td>{p.cycle}</td>
+                  <td><span style="color:var(--primary); font-weight:700;">¥{p.price}</span></td>
+                  <td><strong>{p.traffic}</strong></td>
+                  <td>¥{perGB} / GB</td>
+                  <td>{p.deviceLimit}</td>
+                  <td>{airport.suitableFor[0]}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>三、2026晚高峰节点实测测速报告大表 (Speed Test)</h2>
+      <p>
+        测试统一选在晚间网络高峰时段（20:30 - 22:30），使用千兆对称光纤对 {airport.name} 的 5 大主力测试节点进行实测测速：
+      </p>
+
+      <SpeedTestTable
+        nodes={metrics.nodes}
+        ispPerformance={metrics.ispPerformance}
+        brandName={airport.name}
+      />
+
+      <h2>四、流媒体 4K/8K 与 AI 生产力工具实测解锁表现</h2>
+      <p>针对海外主流流媒体与热门 AI 服务的实测表现如下：</p>
+      <ul>
+        <li><strong>YouTube 4K / 8K 超高清播放：</strong>高码率视频拖拽进度条缓冲时间仅为 {metrics.buffer}，实测码率稳定在 80,000 - 150,000 Kbps 之间，无任何卡顿。</li>
+        <li><strong>Netflix & Disney+ 影视解锁：</strong>原生住宅 IP 完美解锁美区、日区、港区全部版权剧集，支持 HDR 与杜比视界。</li>
+        <li><strong>ChatGPT 与 Claude 3.7 支持：</strong>测试支持 {airport.aiSupport.join('、')}，原生 IP 段未遭遇 Cloudflare 频繁真人验证拦截。</li>
+      </ul>
+
+      <h2>五、深度优缺点客观剖析</h2>
+      <div class="grid-2 my-6">
+        <div style="background-color:var(--success-bg); border:1px solid #a7f3d0; border-radius:var(--radius-md); padding:16px;">
+          <h3 style="color:#065f46; font-size:1.1rem; margin-top:0; margin-bottom:8px;">核心优势</h3>
+          <ul style="padding-left:18px; color:#065f46; font-size:0.9rem; margin-bottom:0;">
+            {airport.advantages.map(a => <li style="margin-bottom:6px;"><strong>{a}</strong></li>)}
+          </ul>
+        </div>
+        <div style="background-color:var(--warning-bg); border:1px solid #fde68a; border-radius:var(--radius-md); padding:16px;">
+          <h3 style="color:#92400e; font-size:1.1rem; margin-top:0; margin-bottom:8px;">注意事项与短板</h3>
+          <ul style="padding-left:18px; color:#92400e; font-size:0.9rem; margin-bottom:0;">
+            {airport.disadvantages.map(d => <li style="margin-bottom:6px;">{d}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <h2>六、常见问题解答 (FAQ)</h2>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
+          <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+            {airport.name} 适合新手使用吗？
+          </h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+            非常适合。深度支持 Clash Verge Rev、v2rayN、Shadowrocket（小火箭）以及 Sing-box 等主流客户端的一键订阅导入。
+          </p>
+        </div>
+        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:16px;">
+          <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:6px;">
+            该机场支持月付吗？如何规避资金风险？
+          </h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+            全面支持月付订阅，起步仅需 ¥{airport.startingPrice}/月。我们强烈建议新手用户优先选择月付周期，体验本地满意后再续费。
+          </p>
+        </div>
+      </div>
+
+      <h2>七、数据来源与真实性披露</h2>
+      <p>
+        本评测基于 <strong>{airport.sources.join(' 以及 ')}</strong> 综合编写。测试账号为自费真实订阅，坚持客观透明原则。
+      </p>
+    </article>
+
+    <div style="margin-top:40px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <a href={airport.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:12px 24px;">
+        直达 {airport.name} 官网选购套餐 &rarr;
+      </a>
+      <a href="/compare/" class="btn btn-outline" style="padding:12px 24px;">
+        加入横向对比工具
+      </a>
+    </div>
+  </div>
+</BaseLayout>

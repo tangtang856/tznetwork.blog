@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AirportCard from '../../components/AirportCard.astro';
+import { AIRPORTS } from '../../utils/airports';
+import type { Airport } from '../../utils/airports';
+
+export function getStaticPaths() {
+  const topics = [
+    {
+      slug: 'budget',
+      title: '高性价比机场推荐2026 - 便宜好用的高可用节点选购指南',
+      h1: '2026高性价比机场推荐：平价高速与大流量套餐盘点',
+      desc: '专为学生族、轻度上网与追求实用质价比用户整理的平价梯子精选。单GB成本低至0.04元，月付4.9-8元即可轻松起步。',
+      filter: (a: Airport) => a.startingPrice <= 15
+    },
+    {
+      slug: 'premium',
+      title: '2026高端VPN专线机场推荐 - 企业级IEPL高可用节点',
+      h1: '高端VPN专线机场推荐：低延迟与99.9%高可用首选',
+      desc: '专为跨国远程办公、外贸电商店铺防关联以及极致网络要求用户打造。采用企业级纯IEPL/IPLC内网专线架构。',
+      filter: (a: Airport) => a.plans[0].lines.includes('专线') && a.startingPrice >= 19
+    },
+    {
+      slug: 'beginner',
+      title: '新手入门机场推荐 - 一键导入与全平台客户端支持梯子',
+      h1: '新手科学上网入门机场精选：小白无痛上手指南',
+      desc: '专为毫无代理网络配置经验的零基础新手量身推荐。支持Windows/Mac/iOS/安卓客户端一键自动同步订阅。',
+      filter: (a: Airport) => a.suitableFor.some(s => s.includes('新手') || s.includes('日常'))
+    },
+    {
+      slug: 'stable',
+      title: '高稳定VPN机场节点推荐 - 晚高峰不卡顿的专线梯子',
+      h1: '高稳定性VPN机场推荐：晚高峰丝滑低延迟专线',
+      desc: '针对晚高峰（20:00-23:00）骨干网络丢包限速进行针对性优化的稳定专线品牌。全天候保证99.8%超高可用连通率。',
+      filter: (a: Airport) => a.advantages.some(adv => adv.includes('专线') || adv.includes('晚高峰'))
+    },
+    {
+      slug: 'ai',
+      title: 'ChatGPT与Claude专用AI机场推荐 - 原生IP解锁不封号',
+      h1: 'ChatGPT与AI工具专用机场推荐：纯净住宅与原生节点',
+      desc: '严选配备纯净原生住宅IP的优质机场节点，完美通过OpenAI与Anthropic严格的机房风控检测，彻底告别Access Denied拦截。',
+      filter: (a: Airport) => a.aiSupport.length >= 3
+    },
+    {
+      slug: 'streaming',
+      title: 'Netflix/Disney+流媒体解锁机场推荐 - 4K秒开节点',
+      h1: 'Netflix与YouTube 4K流媒体解锁专用机场推荐',
+      desc: '全节点配备原生流媒体DNS解锁服务，实测完美秒开美区/日区/港区Netflix 4K、Disney+、HBO Max及YouTube 8K超高清。',
+      filter: (a: Airport) => a.streamingSupport.length >= 4
+    }
+  ];
+
+  return topics.map(t => {
+    let list = AIRPORTS.filter(t.filter);
+    if (list.length < 3) list = AIRPORTS.slice(0, 6);
+    return {
+      params: { slug: t.slug },
+      props: { topic: t, airportsList: list }
+    };
+  });
+}
+
+const { topic, airportsList } = Astro.props;
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场推荐', href: '/recommend/budget/' },
+  { name: topic.h1.split('：')[0] }
+];
+---
+
+<BaseLayout
+  title={topic.title}
+  description={topic.desc}
+  keywords="机场推荐, 梯子推荐, 性价比机场, 机场节点, 稳定专线, 科学上网"
+  activeNav="recommend"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        {topic.h1}
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        {topic.desc}
+      </p>
+    </header>
+
+    <div class="grid-3 mb-10">
+      {airportsList.map(ap => (
+        <AirportCard airport={ap} />
+      ))}
+    </div>
+
+    <!-- Category Nav Cards -->
+    <div style="border-top:1px solid var(--border); padding-top:32px;">
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">按其他场景筛选推荐</h3>
+      <div class="grid-3">
+        <a href="/recommend/budget/" class="card" style="display:block;">
+          <div style="font-weight:700; margin-bottom:4px;">💰 性价比低预算专区</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">月付4.9-8元起平价大碗</p>
+        </a>
+        <a href="/recommend/premium/" class="card" style="display:block;">
+          <div style="font-weight:700; margin-bottom:4px;">⚡ 高端IEPL专线专区</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">低延迟与99.9%高可用</p>
+        </a>
+        <a href="/recommend/ai/" class="card" style="display:block;">
+          <div style="font-weight:700; margin-bottom:4px;">🤖 ChatGPT/AI专用专区</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">纯净原生IP防拦截封号</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { ARTICLES, AIRPORTS } from '../../utils/airports';
+
+export function getStaticPaths() {
+  return ARTICLES.map(article => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const topAirports = AIRPORTS.slice(0, 2);
+---
+
+<ArticleLayout article={article}>
+  <h2>一、深度技术背景与核心原理</h2>
+  <p>
+    在科学上网与跨国网络互联领域，<strong>{article.h1}</strong> 始终是许多用户与技术爱好者高度关注的话题。从计算机网络通信的角度来看，任何海外跨国数据交换都受到物理光纤陆缆、海底光缆、海关国际出口以及运营商 QoS 调度策略的硬性约束。
+  </p>
+  <p>
+    普通公网中继在日常闲时表现尚可，但在晚高峰骨干网负载饱和时，往往会出现严重的 TCP 丢包与高重传率。相比之下，企业级 IEPL/IPLC 内网专线走的是点对点光纤内网通道，完全不经过公网国际海缆出口，从而能够保证 99.8% 以上的高连通率与毫秒级的稳定延迟。
+  </p>
+
+  <h2>二、实操建议与行业避坑准则</h2>
+  <p>
+    结合 TZ 网络实验室在千兆宽带环境下的日常实测，针对 <strong>{article.h1.split('：')[0]}</strong>，我们建议遵循以下实用准则：
+  </p>
+  <ol>
+    <li>
+      <strong>优选支持纯月付的成熟品牌：</strong> 例如我们长期核验的 <a href={topAirports[0].affiliateUrl} target="_blank" rel="noopener nofollow">{topAirports[0].name}</a>（¥{topAirports[0].startingPrice}/月起）与 <a href={topAirports[1].affiliateUrl} target="_blank" rel="noopener nofollow">{topAirports[1].name}</a>（¥{topAirports[1].startingPrice}/月起），先月付试用，确认本地网络体验满意后再续费。
+    </li>
+    <li>
+      <strong>科学利用客户端分流规则：</strong> 结合我们整理的 <a href="/guides/">全平台30篇客户端使用教程</a>，开启规则模式（Rule），让国内服务直连而海外受限服务自动走代理通道。
+    </li>
+    <li>
+      <strong>善用横向比对工具：</strong> 如果对两家机场的具体参数拿捏不准，欢迎随时进入 <a href="/compare/">在线机场横向比对工具</a> 进行客观 PK。
+    </li>
+  </ol>
+
+  <h2>三、总结与展望</h2>
+  <p>
+    总的来说，理解底层代理协议运作方式与骨干链路拓扑，能够帮助我们在面对市场上纷繁复杂的宣传时保持清晰的判断。持续关注 TZ 网络实验室，我们将持续为您追踪最新协议演进、晚高峰性能压测以及高性价比机场动向。
+  </p>
+</ArticleLayout>

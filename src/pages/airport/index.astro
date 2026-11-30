@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { AIRPORTS } from '../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场资料库' }
+];
+---
+
+<BaseLayout
+  title="机场资料库与规格档案大全 - 14大主流品牌参数索引"
+  description="收录微风网络、隐形人、飞猫云等14大科学上网机场官方最新套餐价格、流量配额、协议支持与节点分布档案。"
+  keywords="机场资料库, 机场参数, 机场规格, 机场套餐, 梯子档案"
+  activeNav="recommend"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        已核验机场参数与规格资料库 (14大品牌)
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        提供严谨、规范的官方数据归档，涵盖起步价格、线路类型、协议支持、并发限制及AI/流媒体支持状态。
+      </p>
+    </header>
+
+    <div class="table-responsive">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>品牌名称</th>
+            <th>起步价格</th>
+            <th>基础月流量</th>
+            <th>线路架构</th>
+            <th>支持协议</th>
+            <th>并发限制</th>
+            <th>核验状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {AIRPORTS.map(ap => (
+            <tr>
+              <td><strong><a href={`/airport/${ap.slug}/`}>{ap.name}</a></strong></td>
+              <td><span style="color:var(--primary); font-weight:700;">¥{ap.startingPrice}</span> {ap.currency}</td>
+              <td>{ap.plans[0].traffic}</td>
+              <td>{ap.plans[0].lines}</td>
+              <td><code>{ap.protocols.slice(0, 2).join(', ')}</code></td>
+              <td>{ap.deviceLimit}</td>
+              <td><span class="badge badge-verified">2026-03 核验</span></td>
+              <td>
+                <a href={`/airport/${ap.slug}/`} class="btn btn-outline btn-sm">查看档案</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

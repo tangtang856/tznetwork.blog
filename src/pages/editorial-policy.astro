@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '编辑政策' }
+];
+---
+
+<BaseLayout
+  title="编辑与测评准则 - 坚持客观事实、真实数据与透明披露 - TZ网络实验室"
+  description="TZ网络实验室编辑与测评准则：坚持真实、客观与公正，评分机制公开透明，杜绝虚构测试数据。"
+  keywords="编辑政策, 测评准则, 客观评测, 评分依据, TZ网络实验室"
+>
+  <div class="article-container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        TZ网络实验室编辑与测评准则：坚持真实、客观与公正
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted);">
+        生效日期：2026年3月 · 发布主体：TZ网络实验室编辑委员会
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、独立客观原则</h2>
+      <p>TZ网络实验室始终坚信：真实客观的评测是科技媒体立足的唯一基石。我们绝不会为了商业利益掩盖任何机场在晚高峰期间出现的卡顿、高丢包、掉线或工单响应迟缓等真实问题。</p>
+
+      <h2>二、评分体系公开透明</h2>
+      <p>网站公布的所有排行榜评分均遵循明确的公开算法：</p>
+      <ul>
+        <li><strong>性价比榜：</strong> 严格以“每GB实际可用单价 = 套餐标价 / 实际流量”计算，排斥任何虚假计算。</li>
+        <li><strong>稳定性榜：</strong> 晚高峰（20:00-23:00）的真实平均丢包率占比 40%，延迟抖动占比 30%，全天连通率占比 30%。</li>
+      </ul>
+
+      <h2>三、动态修正机制</h2>
+      <p>一旦某家机场出现连续 72 小时大面积节点失效、跑路预警或客服失联，TZ网络实验室将在 2 小时内将其从所有推荐榜单中降权或下架处理。</p>
+    </article>
+  </div>
+</BaseLayout>

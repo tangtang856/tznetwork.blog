@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '免责声明' }
+];
+---
+
+<BaseLayout
+  title="免责声明 - 合规声明与网络服务使用风险提示 - TZ网络实验室"
+  description="TZ网络实验室服务免责声明：本站提供的内容仅用于计算机网络技术科普、学术交流与外贸工作参考，请严格遵守本地法律法规。"
+  keywords="免责声明, 合规提示, 网络服务条款, TZ网络实验室"
+>
+  <div class="article-container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        TZ网络实验室服务免责声明
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted);">
+        生效日期：2026年3月
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、技术研究与合规使用</h2>
+      <p>本网站发布的所有网络协议科普、客户端配置教程及测速数据，仅供计算机网络协议研究、跨境电商外贸交流、学术科研以及合规出海业务参考。任何访问者均应严格遵守当地法律法规，严禁利用本站所提及的工具或技术从事任何危害国家安全、侵犯他人隐私或非法网络活动。</p>
+
+      <h2>二、第三方商业交易免责</h2>
+      <p>本站所评测的机场服务均由第三方独立团队运营。本站不拥有、不运营亦不直接售卖任何代理节点服务。用户与第三方服务商之间的交易、付款、续费或退款纠纷，本站不承担连带法律或经济赔偿责任。</p>
+
+      <h2>三、数据时效性与准确性</h2>
+      <p>各机场的套餐资费、节点可用性与网络路由处于动态调整中。尽管我们力求保持信息的最新与准确，但不保证所有数据在任何时间点均绝对精准，请在购买前以各机场官网最终公示为准。</p>
+    </article>
+  </div>
+</BaseLayout>

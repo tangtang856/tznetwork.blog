@@ -1,0 +1,15 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { GUIDES } from '../../utils/airports';
+
+export function getStaticPaths() {
+  return GUIDES.map(guide => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+const { guide } = Astro.props;
+---
+
+<GuideLayout guide={guide} />

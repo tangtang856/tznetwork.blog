@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 - 页面未找到 - TZ网络实验室"
+  description="抱歉，您访问的页面不存在或已被移除。"
+  keywords="404, 页面未找到"
+>
+  <div class="article-container py-16 text-center">
+    <div style="font-size:5rem; font-weight:900; color:var(--primary); line-height:1; margin-bottom:16px;">404</div>
+    <h1 style="font-size:1.8rem; font-weight:800; margin-bottom:16px;">抱歉，您访问的页面不存在或已被移动</h1>
+    <p style="color:var(--text-muted); max-width:500px; margin:0 auto 28px auto; font-size:1rem; line-height:1.7;">
+      您寻找的页面可能由于地址更新或已下线。您可以返回首页或查阅我们的核心推荐专栏：
+    </p>
+    <div style="display:flex; justify-content:center; gap:12px;">
+      <a href="/" class="btn btn-primary" style="padding:10px 24px;">返回网站首页</a>
+      <a href="/ranking/overall/" class="btn btn-outline" style="padding:10px 20px;">2026综合排行榜</a>
+    </div>
+  </div>
+</BaseLayout>

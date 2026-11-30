@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { GUIDES } from '../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '使用教程' }
+];
+---
+
+<BaseLayout
+  title="科学上网客户端使用教程大全 (30篇系统指南) - TZ网络实验室"
+  description="汇总Windows/Mac/iOS/安卓/软路由全平台科学上网配置教程，从Clash、小火箭到Sing-box与Tun虚拟网卡全景覆盖。"
+  keywords="科学上网教程, 翻墙教程, Clash配置, Shadowrocket教程, Sing-box教程, 机场节点导入"
+  activeNav="guides"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        全平台科学上网客户端使用与配置教程大全 (30篇指南)
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由及电视盒子，配有保姆级图文配置与排错方案。
+      </p>
+    </header>
+
+    <!-- Platform Categories -->
+    <div class="grid-4 mb-10">
+      <a href="/guides/windows/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🪟</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">Windows 专栏</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">Clash Verge / v2rayN / Sing-box</p>
+      </a>
+      <a href="/guides/android/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🤖</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">Android 专栏</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">CMFA / v2rayNG / 省电保活</p>
+      </a>
+      <a href="/guides/ios/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🍎</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">iOS / iPadOS 专栏</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">Shadowrocket / 圈X / 账号获取</p>
+      </a>
+      <a href="/guides/macos/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">💻</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">macOS 专栏</h3>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">Verge Mac / 终端代理 / Git加速</p>
+      </a>
+    </div>
+
+    <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:20px;">全部 30 篇图文教程列表</h2>
+    <div class="grid-3">
+      {GUIDES.map(g => (
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-verified">{g.category}</span>
+              <span class="badge badge-primary">{g.client}</span>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px; line-height:1.4;">
+              <a href={`/guides/${g.slug}/`}>{g.h1}</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              {g.desc}
+            </p>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.75rem; color:var(--text-light);">{g.system}</span>
+            <a href={`/guides/${g.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+              阅读教程 &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

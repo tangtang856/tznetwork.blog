@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ARTICLES } from '../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '博客文章' }
+];
+
+const categories = [...new Set(ARTICLES.map(a => a.category))];
+---
+
+<BaseLayout
+  title="科学上网与网络技术深度博文专栏 (100篇权威文章) - TZ网络实验室"
+  description="收录100篇关于机场选购避坑、代理协议演进、晚高峰丢包优化、ChatGPT与4K流媒体解锁的深度技术报告。"
+  keywords="机场推荐, 梯子推荐, 翻墙教程, 科学上网博客, 代理协议, 机场节点"
+  activeNav="blog"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        科学上网技术科普与行业深度博文专栏 (100篇专栏)
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        汇集前沿代理协议技术解析、机场避坑策略、流媒体与AI专线深度教程，帮您看透底层网络逻辑。
+      </p>
+    </header>
+
+    <!-- Category Pills -->
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px;">
+      {categories.map(c => (
+        <span class="badge badge-primary" style="font-size:0.85rem; padding:4px 12px;">
+          {c}
+        </span>
+      ))}
+    </div>
+
+    <div class="grid-3">
+      {ARTICLES.map(art => (
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="badge badge-primary">{art.category}</span>
+              <span style="font-size:0.75rem; color:var(--text-light);">{art.date} · 约 {art.readTime}</span>
+            </div>
+            <h2 style="font-size:1.15rem; font-weight:700; margin-bottom:8px; line-height:1.4;">
+              <a href={`/blog/${art.slug}/`}>{art.h1}</a>
+            </h2>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              {art.desc}
+            </p>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px; text-align:right;">
+            <a href={`/blog/${art.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+              阅读全文 &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

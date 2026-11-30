@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于我们' }
+];
+---
+
+<BaseLayout
+  title="关于TZ网络实验室 - 专注网络测速与客观测评的专业团队"
+  description="了解TZ网络实验室的团队定位、测试环境（中国电信/联通/移动千兆宽带）与评测宗旨。我们坚持真实数据，拒绝虚构评测。"
+  keywords="关于TZ网络实验室, 机场评测团队, 网络实验室, 客观测评"
+>
+  <div class="article-container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        关于TZ网络实验室：独立、客观、长期的网络科技评测团队
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted);">
+        发布主体：TZ网络实验室 · 运行时间：2026年
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、我们的定位与愿景</h2>
+      <p>
+        <strong>TZ网络实验室 (tznetwork.blog)</strong> 成立于中国大陆数字化出海与跨国远程协作蓬勃发展的时代。我们的核心目标是为广大中文互联网用户提供真实、可靠、可核验的<strong>机场推荐</strong>、<strong>梯子推荐</strong>以及主流网络协议使用教程。
+      </p>
+
+      <h2>二、我们的测试环境</h2>
+      <p>所有上架推荐与横评的机场，均在以下网络环境中进行长期追踪压测：</p>
+      <ul>
+        <li><strong>骨干网络宽带：</strong> 中国电信 1000M FTTH、中国移动 1000M FTTH、中国联通 1000M FTTH 对称光纤网络。</li>
+        <li><strong>测试时间窗口：</strong> 覆盖闲时（上午 10:00）与晚高峰极端拥堵期（20:00 - 23:00）。</li>
+        <li><strong>测试设备集群：</strong> Windows 11 PC (Intel i9 / 2.5G 网卡)、macOS (Apple M3 Max)、iPhone 15 Pro、Android 旗舰机型及 OpenWrt 软路由。</li>
+      </ul>
+
+      <h2>三、商业模式与透明披露</h2>
+      <p>
+        我们坚持自费订阅与日常长期使用。为了维持服务器运维与多线千兆测试宽带的高昂成本，网站包含合规的推广分成（Affiliate）链接。但我们郑重承诺：任何商业赞助均不能改变评测中的真实丢包率、测速跑分与缺点列举。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

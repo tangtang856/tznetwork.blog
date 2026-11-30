@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { AIRPORTS } from '../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场排行榜' }
+];
+---
+
+<BaseLayout
+  title="2026年机场排行榜大全 - 综合/性价比/低价/稳定四维榜单 - TZ网络实验室"
+  description="TZ网络实验室2026年度权威机场排行榜大全。包含综合榜、性价比榜、低预算平价榜与晚高峰稳定性排行榜，覆盖14大已核验专线品牌。"
+  keywords="机场排行榜, 梯子排行榜, 性价比机场, 稳定机场推荐, 翻墙机场排名"
+  activeNav="ranking"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        2026年度机场节点与高速线路排行榜中心
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        提供四个维度的科学上网机场榜单，满足不同预算与使用场景的精准选购需求。
+      </p>
+    </header>
+
+    <div class="grid-4 mb-8">
+      <a href="/ranking/overall/" class="card" style="display:block; border-color:var(--primary);">
+        <div style="font-size:1.5rem; margin-bottom:6px;">🏆</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px; color:var(--primary);">综合排行榜</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">全维度加权评分总榜</p>
+      </a>
+      <a href="/ranking/value/" class="card" style="display:block;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">💡</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">性价比排行</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">每GB成本最低梯子榜</p>
+      </a>
+      <a href="/ranking/budget/" class="card" style="display:block;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">🪙</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">低预算平价榜</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">月付4.9元起平价榜</p>
+      </a>
+      <a href="/ranking/stable/" class="card" style="display:block;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">🛡️</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">晚高峰稳定榜</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">IEPL专线0丢包严选榜</p>
+      </a>
+    </div>
+
+    <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:16px;">2026综合排行榜一览</h2>
+    <RankingTable airports={AIRPORTS} />
+  </div>
+</BaseLayout>

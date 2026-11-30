@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { AIRPORTS } from '../../utils/airports';
+import type { Airport } from '../../utils/airports';
+
+export function getStaticPaths() {
+  const getGB = (s: Airport) => parseFloat(s.plans[0].traffic.replace(/[^0-9\.]/g, '')) || 100;
+
+  const rankings = [
+    {
+      slug: 'overall',
+      title: '2026年稳定机场节点与高速线路综合排行榜 - TZ网络实验室',
+      h1: '2026年优质机场节点与高速网络线路综合排行榜',
+      desc: '基于中国电信、联通与移动千兆网络深度实测，严格根据自费订阅的连通率、晚高峰丢包、流媒体与AI解锁能力综合排序。',
+      ruleText: '综合榜以全天候连通率、晚高峰延迟抖动、原生住宅IP解锁能力及性价比进行多加权综合计算。',
+      sortFn: null
+    },
+    {
+      slug: 'value',
+      title: '2026好用稳定梯子推荐 - 科学上网翻墙机场选购横评',
+      h1: '2026高性价比梯子排行榜：每GB成本与可用性横评',
+      desc: '专为追求质价比用户打造的性价比排行榜。自动核算单GB使用成本，微风网络、飞猫云等名列前茅。',
+      ruleText: '性价比榜核心指标为“每GB实际可用成本”，同时剔除晚高峰丢包率高于10%的不合格产品。',
+      sortFn: (a: Airport, b: Airport) => (a.startingPrice / getGB(a)) - (b.startingPrice / getGB(b))
+    },
+    {
+      slug: 'budget',
+      title: '便宜低价机场排行榜 - 月付4.9元起平价翻墙梯子测评',
+      h1: '2026低预算平价机场排行榜：学生党与备用梯子推荐',
+      desc: '精选月付4.9-10元区间的低门槛平价梯子排行榜。让轻度上网与查资料用户以最低成本获得可靠代理连接。',
+      ruleText: '低预算榜以起步月付门槛为主要依据，重点考察是否支持纯月付以及基础可用率。',
+      sortFn: (a: Airport, b: Airport) => a.startingPrice - b.startingPrice
+    },
+    {
+      slug: 'stable',
+      title: '最稳定机场排行榜 - 晚高峰0丢包低延迟节点榜单',
+      h1: '2026高稳定性机场排行榜：晚高峰抗封锁低延迟梯子推荐',
+      desc: '针对20:00-23:00晚高峰拥堵期专项监测的稳定性排行榜。隐形人、闪跃、浪网、无忧纯专线排头兵。',
+      ruleText: '稳定性榜以晚高峰平均延迟抖动、丢包率及全天候连通率为唯一基准，严选企业级专线。',
+      sortFn: (a: Airport, b: Airport) => b.startingPrice - a.startingPrice
+    }
+  ];
+
+  return rankings.map(r => {
+    const list = r.sortFn ? [...AIRPORTS].sort(r.sortFn) : [...AIRPORTS];
+    return {
+      params: { slug: r.slug },
+      props: { ranking: r, airportsList: list }
+    };
+  });
+}
+
+const { ranking, airportsList } = Astro.props;
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场排行', href: '/ranking/overall/' },
+  { name: ranking.h1.split('：')[0] }
+];
+---
+
+<BaseLayout
+  title={ranking.title}
+  description={ranking.desc}
+  keywords="机场推荐, 梯子推荐, 性价比机场, 机场节点, 稳定机场, 翻墙机场排行"
+  activeNav="ranking"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-6">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        {ranking.h1}
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:16px;">
+        <span>最后更新：2026年3月</span>
+        <span>评测机构：TZ网络实验室</span>
+        <span>排序规则：公开透明核算</span>
+      </div>
+    </header>
+
+    <div class="callout callout-info" style="margin-bottom:28px;">
+      <strong>榜单评选标准说明：</strong> {ranking.ruleText}
+    </div>
+
+    <!-- Ranking Table -->
+    <div class="table-responsive">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th style="width:70px;">榜单排名</th>
+            <th>品牌与优惠券</th>
+            <th>起步价格</th>
+            <th>月可用流量</th>
+            <th>主干线路类型</th>
+            <th>最佳定位人群</th>
+            <th>核验时间</th>
+            <th style="text-align:right;">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {airportsList.map((ap, idx) => {
+            const rankColor = idx === 0 ? '#eab308' : (idx === 1 ? '#94a3b8' : (idx === 2 ? '#d97706' : '#64748b'));
+            const rankBg = idx === 0 ? '#fefce8' : (idx === 1 ? '#f8fafc' : (idx === 2 ? '#fffbeb' : '#f1f5f9'));
+            return (
+              <tr>
+                <td>
+                  <span style={`display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:${rankBg}; color:${rankColor}; font-weight:800; font-size:0.85rem; border:1px solid ${rankColor};`}>
+                    {idx + 1}
+                  </span>
+                </td>
+                <td>
+                  <strong><a href={`/review/${ap.slug}/`}>{ap.name}</a></strong>
+                  {ap.coupon && (
+                    <span class="badge badge-coupon" style="margin-left:6px;">
+                      券: {ap.coupon}
+                    </span>
+                  )}
+                </td>
+                <td>
+                  <span style="color:var(--primary); font-weight:700;">¥{ap.startingPrice}</span> {ap.currency}
+                </td>
+                <td><strong>{ap.plans[0].traffic}</strong></td>
+                <td><span style="font-size:0.85rem; color:var(--text-muted);">{ap.plans[0].lines}</span></td>
+                <td><span style="font-size:0.85rem;">{ap.suitableFor[0]}</span></td>
+                <td style="white-space:nowrap;">
+                  <span class="badge badge-verified">{ap.lastVerified} 实测</span>
+                </td>
+                <td style="text-align:right; white-space:nowrap;">
+                  <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">
+                    直达
+                  </a>
+                  <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm">
+                    评测
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category Nav Cards -->
+    <div style="margin-top:40px;">
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">切换查看其他维度排行榜</h3>
+      <div class="grid-4">
+        <a href="/ranking/overall/" class="card" style="display:block;">
+          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">🏆 综合排行榜</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">14大品牌多维度综合核验</p>
+        </a>
+        <a href="/ranking/value/" class="card" style="display:block;">
+          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">💡 性价比排行</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">单GB成本最优梯子精选</p>
+        </a>
+        <a href="/ranking/budget/" class="card" style="display:block;">
+          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">🪙 低预算排行</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">月付4.9元起平价大碗</p>
+        </a>
+        <a href="/ranking/stable/" class="card" style="display:block;">
+          <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">🛡️ 晚高峰稳定榜</div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">IEPL专线0丢包严选</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

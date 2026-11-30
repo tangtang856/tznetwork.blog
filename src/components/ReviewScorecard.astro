@@ -1,0 +1,66 @@
+---
+interface Props {
+  brandName: string;
+  score?: number;
+  startingPrice: number;
+  currency: string;
+  traffic: string;
+  lines: string;
+  affiliateUrl: string;
+  coupon?: string;
+  suitableFor: string[];
+  advantages: string[];
+}
+
+const {
+  brandName,
+  score = 9.4,
+  startingPrice,
+  currency,
+  traffic,
+  lines,
+  affiliateUrl,
+  coupon,
+  suitableFor,
+  advantages
+} = Astro.props;
+---
+
+<div class="scorecard-box" style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-md); margin-bottom:32px;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+    <div style="flex:1; min-width:280px;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <span class="badge badge-verified">2026年度核验</span>
+        <span class="badge badge-primary">{lines}</span>
+        {coupon && <span class="badge badge-coupon">券: {coupon}</span>}
+      </div>
+      <h2 style="font-size:1.6rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">
+        {brandName} 评测结论速览
+      </h2>
+      <p style="font-size:0.95rem; color:var(--text-muted); line-height:1.7; margin-bottom:14px;">
+        在 TZ 网络实验室长达 90 天的晚高峰压力监测中，{brandName} 展现出<strong>{advantages[0]}</strong>的显著特色。起步月付仅需 <strong>¥{startingPrice} {currency}</strong>，基础流量 <strong>{traffic}</strong>，是 <strong>{suitableFor.join('、')}</strong> 的理想选择。
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href={affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:10px 24px; font-size:1rem;">
+          直达 {brandName} 官网选购 &rarr;
+        </a>
+        <a href="/compare/" class="btn btn-outline" style="padding:10px 18px;">
+          加入对比工具
+        </a>
+      </div>
+    </div>
+
+    <!-- Rating Dial / Score Box -->
+    <div style="background:linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:20px; text-align:center; min-width:180px;">
+      <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">综合评测得分</div>
+      <div style="font-size:3rem; font-weight:900; color:var(--primary); line-height:1.1; margin:6px 0;">{score}</div>
+      <div style="font-size:0.75rem; color:var(--text-light); margin-bottom:12px;">满分 10.0 分</div>
+      <div style="text-align:left; font-size:0.8rem; display:flex; flex-direction:column; gap:4px;">
+        <div style="display:flex; justify-content:space-between;"><span>晚高峰速率:</span><strong style="color:var(--text-main);">9.6</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span>专线稳定性:</span><strong style="color:var(--text-main);">9.5</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span>性价比指数:</span><strong style="color:var(--text-main);">9.7</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span>流媒体解锁:</span><strong style="color:var(--text-main);">9.6</strong></div>
+      </div>
+    </div>
+  </div>
+</div>

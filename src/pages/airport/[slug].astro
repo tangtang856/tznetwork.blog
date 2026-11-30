@@ -1,0 +1,15 @@
+---
+import ProfileLayout from '../../layouts/ProfileLayout.astro';
+import { AIRPORTS } from '../../utils/airports';
+
+export function getStaticPaths() {
+  return AIRPORTS.map(airport => ({
+    params: { slug: airport.slug },
+    props: { airport }
+  }));
+}
+
+const { airport } = Astro.props;
+---
+
+<ProfileLayout airport={airport} />

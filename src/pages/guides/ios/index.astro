@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { GUIDES } from '../../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '使用教程', href: '/guides/' },
+  { name: 'iOS 教程' }
+];
+
+const matchedGuides = GUIDES.filter(g => g.system.includes('iOS') || g.slug.includes('ios') || g.slug.includes('shadowrocket') || g.system.includes('Apple') || g.system === '全平台' || g.system === '通用平台');
+---
+
+<BaseLayout
+  title="iOS 苹果手机科学上网与小火箭Shadowrocket配置教程 - TZ网络实验室"
+  description="针对 iPhone 与 iPad 用户的系统化代理指南，涵盖 Shadowrocket (小火箭)、Quantumult X、Loon、Stash (Clash for iOS) 订阅导入与美区 Apple ID 获取。"
+  keywords="iOS科学上网, iPhone翻墙, Shadowrocket教程, 小火箭配置, Quantumult X教程"
+  activeNav="guides"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        iOS / iPadOS 苹果生态科学上网配置指南
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        针对 iPhone 与 iPad 用户的系统化代理指南，涵盖 Shadowrocket (小火箭)、Quantumult X、Loon、Stash (Clash for iOS) 订阅导入与美区 Apple ID 获取。
+      </p>
+    </header>
+
+    <div class="callout callout-info mb-8">
+      <strong>系统适配说明：</strong> 支持 iOS 15、iOS 16、iOS 17 及最新 iOS 18 系统。重点解决应用商店小火箭下载受限、分流规则配置与证书安装难点。
+    </div>
+
+    <div class="grid-3">
+      {matchedGuides.map(g => (
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-verified">{g.category}</span>
+              <span class="badge badge-primary">{g.client}</span>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px; line-height:1.4;">
+              <a href={`/guides/${g.slug}/`}>{g.h1}</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              {g.desc}
+            </p>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.75rem; color:var(--text-light);">{g.system}</span>
+            <a href={`/guides/${g.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+              阅读教程 &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

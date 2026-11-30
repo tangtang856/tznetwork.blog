@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AirportCard from '../../components/AirportCard.astro';
+import { AIRPORTS } from '../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场推荐' }
+];
+---
+
+<BaseLayout
+  title="2026年度优质机场推荐中心 - 按场景精准选购高可用专线梯子"
+  description="TZ网络实验室2026年度机场推荐专题中心。覆盖低预算高性价比、高端IEPL企业专线、ChatGPT/AI工具专用、4K流媒体解锁等精选专区。"
+  keywords="机场推荐, 梯子推荐, 性价比机场, 机场节点, 稳定机场, 翻墙教程"
+  activeNav="recommend"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        2026年度优质机场推荐中心
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        按使用场景、月付预算与网络协议精准挑选，避开超售卡顿与虚假宣传。
+      </p>
+    </header>
+
+    <div class="grid-3 mb-10">
+      <a href="/recommend/budget/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">💰</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高性价比低预算专区</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">微风网络与飞猫云，月付4.9-8元起</p>
+      </a>
+      <a href="/recommend/premium/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">⚡</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高端IEPL内网专线专区</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">隐形人、闪跃、无忧纯专线架构</p>
+      </a>
+      <a href="/recommend/beginner/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🚀</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">新手小白入门专区</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">全平台客户端一键导入配置教程</p>
+      </a>
+      <a href="/recommend/stable/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🛡️</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高稳定性VPN节点专区</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">99.8%超高可用连通率抗封锁</p>
+      </a>
+      <a href="/recommend/ai/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🤖</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">ChatGPT与AI专用专区</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">纯净住宅原生IP解决封号拦截</p>
+      </a>
+      <a href="/recommend/streaming/" class="card" style="display:block;">
+        <div style="font-size:1.8rem; margin-bottom:6px;">🎬</div>
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">Netflix/4K流媒体专区</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">4K秒开，原生解锁多国版权库</p>
+      </a>
+    </div>
+
+    <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:16px;">精选核验品牌一览</h2>
+    <div class="grid-3">
+      {AIRPORTS.slice(0, 6).map(ap => (
+        <AirportCard airport={ap} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

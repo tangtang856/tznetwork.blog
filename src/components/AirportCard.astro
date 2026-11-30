@@ -1,0 +1,65 @@
+---
+import type { Airport } from '../utils/airports';
+
+interface Props {
+  airport: Airport;
+  featured?: boolean;
+}
+
+const { airport, featured = false } = Astro.props;
+const getGB = parseFloat(airport.plans[0].traffic.replace(/[^0-9\.]/g, '')) || 100;
+const perGB = (airport.startingPrice / getGB).toFixed(3);
+---
+
+<div class={`card airport-card ${featured ? 'border-blue-500 shadow-md ring-1 ring-blue-500/20' : ''}`}>
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+    <div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="badge badge-primary">{airport.plans[0].lines}</span>
+        {airport.coupon && <span class="badge badge-coupon">券: {airport.coupon}</span>}
+      </div>
+      <h3 style="font-size:1.25rem; font-weight:800; margin-top:6px; color:var(--text-main);">
+        <a href={`/review/${airport.slug}/`}>{airport.name}</a>
+      </h3>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:1.4rem; font-weight:900; color:var(--primary); line-height:1;">
+        ¥{airport.startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">{airport.currency}</span>
+      </div>
+      <div style="font-size:0.75rem; color:var(--text-light); margin-top:3px;">
+        ¥{perGB} / GB
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+    {airport.description}
+  </p>
+
+  <div style="background:var(--bg-alt); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:14px; font-size:0.82rem;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+      <span style="color:var(--text-muted);">基础月流量：</span>
+      <strong>{airport.plans[0].traffic}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+      <span style="color:var(--text-muted);">节点覆盖：</span>
+      <span>{airport.regions.slice(0, 4).join('、')}等{airport.regions.length}地</span>
+    </div>
+    <div style="display:flex; justify-content:space-between;">
+      <span style="color:var(--text-muted);">最适人群：</span>
+      <span style="color:var(--primary); font-weight:600;">{airport.suitableFor[0]}</span>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:8px;">
+    <a href={airport.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">
+      官网直达 &rarr;
+    </a>
+    <a href={`/review/${airport.slug}/`} class="btn btn-outline btn-sm">
+      深度评测
+    </a>
+    <a href={`/airport/${airport.slug}/`} class="btn btn-outline btn-sm" style="padding:4px 6px;">
+      档案
+    </a>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '隐私政策' }
+];
+---
+
+<BaseLayout
+  title="隐私政策 - 保护用户隐私与透明数据收集承诺 - TZ网络实验室"
+  description="TZ网络实验室隐私政策声明：我们严格保护用户隐私，不收集个人敏感数据，仅使用必要的无标识流量统计。"
+  keywords="隐私政策, 用户隐私, 数据收集, TZ网络实验室"
+>
+  <div class="article-container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        TZ网络实验室隐私政策声明
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted);">
+        生效日期：2026年3月
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>一、信息收集准则</h2>
+      <p>本网站为纯静态 HTML 页面展示平台，不包含任何用户注册系统、登录表单或个人敏感信息录入机制。我们不会主动收集或存储任何访问者的姓名、电话、密码或支付账户凭据。</p>
+
+      <h2>二、Cookies 与匿名技术指标</h2>
+      <p>为了保障网站的防 CC 攻击能力以及优化不同地域的内容加载速度，我们接入了 Cloudflare 全球 CDN。系统可能会记录匿名的 IP 地址、浏览器 User-Agent 及访问时间戳，仅用于基础流量分析与安全防御。</p>
+
+      <h2>三、第三方链接声明</h2>
+      <p>本站包含跳转至各机场官方网站的外部链接。当您点击离开本网站后，您的数据安全与隐私保护将受目标网站的独立隐私政策管辖，请注意审阅第三方条款。</p>
+    </article>
+  </div>
+</BaseLayout>

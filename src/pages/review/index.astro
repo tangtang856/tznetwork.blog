@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { AIRPORTS } from '../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '机场评测' }
+];
+---
+
+<BaseLayout
+  title="2026机场深度评测专栏 - 14大主流品牌真实测速与解锁报告"
+  description="收录微风网络、隐形人、飞猫云等14大机场品牌2026最新深度评测报告。包含晚高峰测速、单GB费用折算、Netflix/Disney+与ChatGPT原生解锁实测。"
+  keywords="机场评测, 机场测速, 机场推荐, 梯子评测, vpn机场评测, 节点稳定性"
+  activeNav="review"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        2026机场独立深度评测报告专栏 (14大优质品牌)
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        坚持“自费订阅、真实压测、客观披露”原则。所有评测均在中国电信、联通与移动千兆网络环境下完成，全面呈现晚高峰真实速率、丢包率与解锁能力。
+      </p>
+    </header>
+
+    <div class="grid-2">
+      {AIRPORTS.map(ap => (
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+              <div>
+                <span class="badge badge-primary">{ap.plans[0].lines}</span>
+                {ap.coupon && <span class="badge badge-coupon" style="margin-left:6px;">券: {ap.coupon}</span>}
+                <h2 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
+                  <a href={`/review/${ap.slug}/`}>{ap.name}</a>
+                </h2>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">
+                  ¥{ap.startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">{ap.currency}</span>
+                </div>
+                <div style="font-size:0.75rem; color:var(--text-light);">{ap.plans[0].traffic}</div>
+              </div>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              {ap.description}
+            </p>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:var(--text-muted);">
+              适合：{ap.suitableFor[0]}
+            </span>
+            <div style="display:flex; gap:8px;">
+              <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">
+                直达官网
+              </a>
+              <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm">
+                阅读评测 &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

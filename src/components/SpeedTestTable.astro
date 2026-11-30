@@ -1,0 +1,87 @@
+---
+interface NodeTest {
+  name: string;
+  protocol: string;
+  ping: string;
+  down: string;
+  up: string;
+  loss: string;
+  buffer: string;
+  rating: string;
+}
+
+interface IspTest {
+  isp: string;
+  ping: string;
+  down: string;
+  jitter: string;
+  status: string;
+}
+
+interface Props {
+  nodes: NodeTest[];
+  ispPerformance: IspTest[];
+  brandName: string;
+}
+
+const { nodes, ispPerformance, brandName } = Astro.props;
+---
+
+<div class="speed-test-section my-8">
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>测试节点名称</th>
+          <th>协议类型</th>
+          <th>晚高峰延迟</th>
+          <th>实测下行速率</th>
+          <th>实测上行速率</th>
+          <th>丢包率</th>
+          <th>4K秒开缓冲</th>
+          <th>节点状态评级</th>
+        </tr>
+      </thead>
+      <tbody>
+        {nodes.map(n => (
+          <tr>
+            <td><strong>{n.name}</strong></td>
+            <td><code>{n.protocol}</code></td>
+            <td><span style="color:var(--primary); font-weight:700;">{n.ping}</span></td>
+            <td><strong>{n.down}</strong></td>
+            <td>{n.up}</td>
+            <td>{n.loss}</td>
+            <td>{n.buffer}</td>
+            <td><span class="badge-verified">{n.rating}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:1.15rem; font-weight:700; margin-top:24px; margin-bottom:12px;">三大运营商 (电信/联通/移动) 千兆宽带实测基准</h3>
+  <div class="table-responsive">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>宽带运营商</th>
+          <th>平均延迟</th>
+          <th>晚高峰测速带宽</th>
+          <th>延迟抖动 (Jitter)</th>
+          <th>综合体验结论</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ispPerformance.map(isp => (
+          <tr>
+            <td><strong>{isp.isp}</strong></td>
+            <td><span style="color:var(--primary); font-weight:700;">{isp.ping}</span></td>
+            <td><strong>{isp.down}</strong></td>
+            <td>{isp.jitter}</td>
+            <td><span class="badge-verified">{isp.status}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

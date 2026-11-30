@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { GUIDES } from '../../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '使用教程', href: '/guides/' },
+  { name: 'macOS 教程' }
+];
+
+const matchedGuides = GUIDES.filter(g => g.system.includes('macOS') || g.slug.includes('mac') || g.system === '全平台' || g.system === '通用平台');
+---
+
+<BaseLayout
+  title="macOS 苹果电脑科学上网与客户端配置教程 - TZ网络实验室"
+  description="专为 Mac (Apple Silicon M系列及 Intel 芯片) 打造的代理配置教程，涵盖 Clash Verge Rev Mac版、Surge for Mac、Sing-box 以及终端代理命令配置。"
+  keywords="macOS科学上网, Mac翻墙教程, Clash Verge Mac, Surge Mac, 终端代理配置"
+  activeNav="guides"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        macOS 苹果电脑科学上网配置指南
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        专为 Mac (Apple Silicon M系列及 Intel 芯片) 打造的代理配置教程，涵盖 Clash Verge Rev Mac版、Surge for Mac、Sing-box 以及终端代理命令配置。
+      </p>
+    </header>
+
+    <div class="callout callout-info mb-8">
+      <strong>芯片与架构适配：</strong> 全面支持 Apple Silicon (M1/M2/M3/M4) 及 Intel 架构，重点指导系统代理授权、Tun虚拟网卡安装以及命令行开发者代理配置。
+    </div>
+
+    <div class="grid-3">
+      {matchedGuides.map(g => (
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-verified">{g.category}</span>
+              <span class="badge badge-primary">{g.client}</span>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px; line-height:1.4;">
+              <a href={`/guides/${g.slug}/`}>{g.h1}</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              {g.desc}
+            </p>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.75rem; color:var(--text-light);">{g.system}</span>
+            <a href={`/guides/${g.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+              阅读教程 &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

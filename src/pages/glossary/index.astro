@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '知识百科' }
+];
+
+const terms = [
+  {
+    slug: 'vpn-vs-airport',
+    title: 'VPN与机场有什么区别？科学上网协议原理深度科普',
+    desc: '传统海外商业VPN与现代基于Shadowsocks/Trojan协议的机场代理深度对比。从网络层加密到针对中国网络环境深度调优的本质区别解析。'
+  },
+  {
+    slug: 'iepl-line',
+    title: '什么是IEPL内网专线？与公网中继和直连有什么区别',
+    desc: '深入科普IEPL（国际以太网专线）的物理光纤传输原理。解析为什么专线不经过GFW、不经过公网国际海缆出口，以及晚高峰极低延迟的秘密。'
+  },
+  {
+    slug: 'node-types',
+    title: 'VPN节点类型详解：直连/中继/IEPL内网专线全方位解析',
+    desc: '详解直连节点、公网中转中继与IEPL/IPLC内网专线三种网络链路的区别。解答为什么专线节点晚高峰不卡且不经过GFW。'
+  },
+  {
+    slug: 'node-multiplier',
+    title: '什么是机场节点倍率？高倍率与低倍率流量扣除机制解析',
+    desc: '深入科普机场1.0x、0.1x、3.0x等节点倍率计算方式。警惕暗藏高倍率扣费陷阱，教你如何以最低流量看满4K视频。'
+  },
+  {
+    slug: 'split-tunneling',
+    title: '科学上网分流规则(Rule)详解：PAC/绕过大陆/全局模式',
+    desc: '科学上网分流规则(Rule / ACL)深入浅出教程。解析为什么国内网站直连而海外服务走代理，解决微信提示异地登录与网银拦截问题。'
+  },
+  {
+    slug: 'subscription-converter',
+    title: '什么是机场订阅转换？如何安全转换不同客户端规则',
+    desc: '科普什么是订阅转换API，支持将V2ray/SS节点转为Clash/Surge规则。揭秘第三方公共转换后门风险与自建转换建议。'
+  }
+];
+---
+
+<BaseLayout
+  title="科学上网知识百科全书 - 代理协议/专线线路/节点倍率概念科普"
+  description="收录VPN与机场区别、IEPL内网专线架构、节点倍率计算机制、分流规则PAC与订阅转换等核心网络概念的深度科普。"
+  keywords="网络知识百科, 科学上网百科, 机场术语, 翻墙概念, 专线原理"
+  activeNav="glossary"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        科学上网技术知识百科与核心原理
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        用通俗易懂的语言讲透底层网络通信原理，拒绝盲目跟风，彻底告别流量被扣与网络智商税。
+      </p>
+    </header>
+
+    <div class="grid-2">
+      {terms.map(t => (
+        <div class="card">
+          <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:8px;">
+            <a href={`/glossary/${t.slug}/`}>{t.title}</a>
+          </h2>
+          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+            {t.desc}
+          </p>
+          <a href={`/glossary/${t.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+            阅读深度科普 &rarr;
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

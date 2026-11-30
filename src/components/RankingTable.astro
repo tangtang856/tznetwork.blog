@@ -1,0 +1,66 @@
+---
+import type { Airport } from '../utils/airports';
+
+interface Props {
+  airports: Airport[];
+}
+
+const { airports } = Astro.props;
+---
+
+<div class="table-responsive">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th style="width:70px;">综合排名</th>
+        <th>品牌与优惠券</th>
+        <th>起步价格</th>
+        <th>基础月流量</th>
+        <th>骨干网络线路</th>
+        <th>最适合人群</th>
+        <th>核验状态</th>
+        <th style="text-align:right;">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {airports.map((ap, idx) => {
+        const rankColor = idx === 0 ? '#eab308' : (idx === 1 ? '#94a3b8' : (idx === 2 ? '#d97706' : '#64748b'));
+        const rankBg = idx === 0 ? '#fefce8' : (idx === 1 ? '#f8fafc' : (idx === 2 ? '#fffbeb' : '#f1f5f9'));
+        return (
+          <tr>
+            <td>
+              <span style={`display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:${rankBg}; color:${rankColor}; font-weight:800; font-size:0.85rem; border:1px solid ${rankColor};`}>
+                {idx + 1}
+              </span>
+            </td>
+            <td>
+              <strong><a href={`/review/${ap.slug}/`}>{ap.name}</a></strong>
+              {ap.coupon && (
+                <span class="badge badge-coupon" style="margin-left:6px;">
+                  券: {ap.coupon}
+                </span>
+              )}
+            </td>
+            <td>
+              <span style="color:var(--primary); font-weight:700;">¥{ap.startingPrice}</span> {ap.currency}
+            </td>
+            <td><strong>{ap.plans[0].traffic}</strong></td>
+            <td><span style="font-size:0.85rem; color:var(--text-muted);">{ap.plans[0].lines}</span></td>
+            <td><span style="font-size:0.85rem;">{ap.suitableFor[0]}</span></td>
+            <td style="white-space:nowrap;">
+              <span class="badge badge-verified">{ap.lastVerified} 实测</span>
+            </td>
+            <td style="text-align:right; white-space:nowrap;">
+              <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm">
+                直达
+              </a>
+              <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm">
+                评测
+              </a>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

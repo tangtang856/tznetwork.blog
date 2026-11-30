@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { GUIDES } from '../../../utils/airports';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '使用教程', href: '/guides/' },
+  { name: 'Windows 教程' }
+];
+
+const matchedGuides = GUIDES.filter(g => g.system.includes('Windows') || g.slug.includes('windows') || g.system === '全平台' || g.system === '通用平台');
+---
+
+<BaseLayout
+  title="Windows 电脑科学上网与客户端配置教程大全 - TZ网络实验室"
+  description="专为 Windows 10/11 用户整理的科学上网配置教程，涵盖 Clash Verge Rev、v2rayN、Sing-box、NekoBox 及 Tun 虚拟网卡接管技术。"
+  keywords="Windows科学上网, Windows代理教程, Clash Verge教程, v2rayN配置, 梯子配置"
+  activeNav="guides"
+>
+  <div class="container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2.2rem; font-weight:900; color:var(--text-main); line-height:1.2; margin-bottom:12px;">
+        Windows 平台科学上网与客户端配置指南
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7;">
+        专为 Windows 10/11 用户整理的科学上网配置教程，涵盖 Clash Verge Rev、v2rayN、Sing-box、NekoBox 及 Tun 虚拟网卡接管技术。
+      </p>
+    </header>
+
+    <div class="callout callout-info mb-8">
+      <strong>系统适配说明：</strong> 本专栏收录的所有教程均经 TZ 网络实验室在 Windows 10 / 11 64位最新系统环境下实测验证。遇到任何网络阻断或订阅导入报错，请参阅各篇教程底部的排错指南。
+    </div>
+
+    <div class="grid-3">
+      {matchedGuides.map(g => (
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-verified">{g.category}</span>
+              <span class="badge badge-primary">{g.client}</span>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px; line-height:1.4;">
+              <a href={`/guides/${g.slug}/`}>{g.h1}</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              {g.desc}
+            </p>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.75rem; color:var(--text-light);">{g.system}</span>
+            <a href={`/guides/${g.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+              阅读教程 &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+export function getStaticPaths() {
+  const terms = [
+    {
+      slug: 'vpn-vs-airport',
+      title: 'VPN与机场有什么区别？科学上网协议原理深度科普',
+      h1: 'VPN与机场有什么区别？小白必须了解的核心差异',
+      desc: '传统海外商业VPN与现代基于Shadowsocks/Trojan协议的机场代理深度对比。从网络层加密到针对中国网络环境深度调优的本质区别解析。',
+      content: `
+        <h2>一、工作协议层级与加密机制的本质不同</h2>
+        <p>传统商业VPN（如OpenVPN、WireGuard）工作在网络层（L3），对操作系统的全部出网流量进行全局重定向与强加密。而现代“机场”主要基于应用层/传输层（L4/L7）的轻量级代理协议（如Shadowsocks、Trojan、VLESS、Hysteria2），具备分流能力与抗识别伪装。</p>
+        <h2>二、为什么传统VPN容易在中国网络中失效？</h2>
+        <p>传统VPN协议的握手特征明显，极其容易被深度包检测（DPI）识别并实施针对性阻断。现代机场通过将流量伪装成正常 HTTPS/TLS 握手，大幅降低了特征识别几率。</p>
+      `
+    },
+    {
+      slug: 'iepl-line',
+      title: '什么是IEPL内网专线？与公网中继和直连有什么区别',
+      h1: '什么是IEPL国际专线？为什么专线机场更贵更稳定',
+      desc: '深入科普IEPL（国际以太网专线）的物理光纤传输原理。解析为什么专线不经过GFW、不经过公网国际海缆出口，以及晚高峰极低延迟的秘密。',
+      content: `
+        <h2>一、IEPL 专线的物理架构原理</h2>
+        <p>IEPL（International Ethernet Private Line，国际以太网专线）是两端点对点的二层私有通信网络。它直接利用陆地边境穿透光纤（如深圳-香港、上海-日本），流量在大陆入口机房接收后，直接通过专网光缆发送到海外机房，完全不走公网国际海缆出口。</p>
+        <h2>二、为什么 IEPL 专线在晚高峰完全不卡？</h2>
+        <p>公网国际出口在晚高峰拥堵率可达90%以上，运营商会启动QoS丢包策略。而IEPL专线是运营商保障独享带宽的物理专网，晚高峰丢包率通常维持在0%至0.1%之间，延迟极其平稳。</p>
+      `
+    },
+    {
+      slug: 'node-types',
+      title: 'VPN节点类型详解：直连/中继/IEPL内网专线全方位解析',
+      h1: 'VPN与机场节点类型全解析：直连、BGP中继与IEPL内网专线',
+      desc: '详解直连节点、公网中转中继与IEPL/IPLC内网专线三种网络链路的区别。解答为什么专线节点晚高峰不卡且不经过GFW。',
+      content: `
+        <h2>一、直连节点 (Direct Connection)</h2>
+        <p>用户本地设备通过公网直接向海外服务器发起连接。成本最低，但受本地宽带国际出口影响极大，晚高峰极易出现大幅延迟抖动与丢包。</p>
+        <h2>二、BGP中转/公网中继 (BGP Relay)</h2>
+        <p>用户先连接到国内优质机房（如具备三网BGP多线接入的入口服务器），再由国内服务器通过公网中继到海外节点。优化了国内接入延迟，但在晚高峰公网出口依然存在波动。</p>
+        <h2>三、IPLC / IEPL 内网专线</h2>
+        <p>高品质机场的核心竞争力。国内入口与海外落地之间采用物理专网专线互联，具备毫秒级响应、0丢包与抗封锁特性。</p>
+      `
+    },
+    {
+      slug: 'node-multiplier',
+      title: '什么是机场节点倍率？高倍率与低倍率流量扣除机制解析',
+      h1: '什么是机场节点倍率？搞懂流量扣除逻辑不花冤枉钱',
+      desc: '深入科普机场1.0x、0.1x、3.0x等节点倍率计算方式。警惕暗藏高倍率扣费陷阱，教你如何以最低流量看满4K视频。',
+      content: `
+        <h2>一、节点倍率的计算公式</h2>
+        <p>实际消耗套餐流量 = 本地实际产生的数据流量 × 节点标称倍率。例如使用 3.0x 倍率节点下载 1GB 文件，套餐将扣除 3GB 流量；反之使用 0.1x 倍率节点，则仅扣除 100MB 流量。</p>
+        <h2>二、如何合理规划倍率使用？</h2>
+        <p>日常大流量看视频（如 YouTube 4K）建议优选 0.5x - 1.0x 节点；外服高要求游戏或重要办公可选择 2.0x - 3.0x 的高品质专线节点。</p>
+      `
+    },
+    {
+      slug: 'split-tunneling',
+      title: '科学上网分流规则(Rule)详解：PAC/绕过大陆/全局模式',
+      h1: '分流规则详解：为什么国内网站直连而海外服务走代理',
+      desc: '科学上网分流规则(Rule / ACL)深入浅出教程。解析为什么国内网站直连而海外服务走代理，解决微信提示异地登录与网银拦截问题。',
+      content: `
+        <h2>一、全局模式 (Global) vs 规则模式 (Rule)</h2>
+        <p>全局模式下，设备的所有流量（包括访问百度、微信、淘宝）都会流经代理服务器，极易导致国内服务被风控或异地报警。规则模式利用 GeoIP 和域名白名单数据库，自动实现“国内直连、海外代理”。</p>
+        <h2>二、DNS 分流防污染原理</h2>
+        <p>分流规则结合 Fake-IP 或 Redir-Host 技术，使海外域名在远端代理服务器上解析真实 IP，彻底避免了国内递归 DNS 污染。</p>
+      `
+    },
+    {
+      slug: 'subscription-converter',
+      title: '什么是机场订阅转换？如何安全转换不同客户端规则',
+      h1: '什么是机场订阅转换？如何防范订阅链接泄漏风险',
+      desc: '科普什么是订阅转换API，支持将V2ray/SS节点转为Clash/Surge规则。揭秘第三方公共转换后门风险与自建转换建议。',
+      content: `
+        <h2>一、为什么需要订阅转换？</h2>
+        <p>不同的代理客户端（如 Clash、Surge、Quantumult X）所采用的配置语法与节点格式各不相同。订阅转换服务将标准节点链接翻译成目标软件所支持的完整 YAML 或 Conf 格式。</p>
+        <h2>二、第三方公共转换站的安全隐患</h2>
+        <p>许多公共免费转换站存在记录用户订阅链接的风险。我们强烈建议使用机场官方自带的转换功能，或在本地搭建 subconverter 转换工具。</p>
+      `
+    }
+  ];
+
+  return terms.map(term => ({
+    params: { slug: term.slug },
+    props: { term }
+  }));
+}
+
+const { term } = Astro.props;
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '知识百科', href: '/glossary/' },
+  { name: term.h1.split('：')[0] }
+];
+---
+
+<BaseLayout
+  title={term.title}
+  description={term.desc}
+  keywords="网络知识百科, 科学上网原理, VPN与机场区别, IEPL专线, 节点倍率, 梯子科普"
+  activeNav="glossary"
+>
+  <div class="article-container py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="article-header mb-8">
+      <h1 style="font-size:2rem; font-weight:800; color:var(--text-main); line-height:1.3; margin-bottom:12px;">
+        {term.h1}
+      </h1>
+      <div style="font-size:0.88rem; color:var(--text-muted);">
+        知识分类：网络底层原理 · 审校：TZ网络实验室硬件与网络组
+      </div>
+    </header>
+
+    <div class="callout callout-info mb-8">
+      <strong>核心概念导读：</strong> {term.desc}
+    </div>
+
+    <article class="prose" set:html={term.content} />
+
+    <div style="margin-top:36px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <a href="/glossary/" class="btn btn-outline">&larr; 返回知识百科目录</a>
+      <a href="/ranking/overall/" class="btn btn-primary">挑选适配优质节点 &rarr;</a>
+    </div>
+  </div>
+</BaseLayout>
