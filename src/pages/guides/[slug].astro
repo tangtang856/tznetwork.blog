@@ -3,13 +3,24 @@ import GuideLayout from '../../layouts/GuideLayout.astro';
 import { GUIDES } from '../../utils/airports';
 
 export function getStaticPaths() {
-  return GUIDES.map(guide => ({
-    params: { slug: guide.slug },
-    props: { guide }
-  }));
+  return GUIDES.map((guide, idx) => {
+    const prevGuide = GUIDES[(idx - 1 + GUIDES.length) % GUIDES.length];
+    const nextGuide = GUIDES[(idx + 1) % GUIDES.length];
+    const relatedGuides = GUIDES.filter((_, i) => i !== idx).slice((idx * 2) % 25, ((idx * 2) % 25) + 3);
+
+    return {
+      params: { slug: guide.slug },
+      props: { guide, prevGuide, nextGuide, relatedGuides }
+    };
+  });
 }
 
-const { guide } = Astro.props;
+const { guide, prevGuide, nextGuide, relatedGuides } = Astro.props;
 ---
 
-<GuideLayout guide={guide} />
+<GuideLayout
+  guide={guide}
+  prevGuide={prevGuide}
+  nextGuide={nextGuide}
+  relatedGuides={relatedGuides}
+/>

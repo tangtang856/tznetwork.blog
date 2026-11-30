@@ -89,45 +89,44 @@
     "testStatus": "tested"
   },
   {
-    "rank": 2,
-    "id": "muguang",
-    "name": "暮光网络",
-    "slug": "muguang",
-    "description": "暮光网络采用纯专线节点网络架构，20元/月起提供120GB充足配额，全节点支持现代轻量抗封锁协议，晚高峰大带宽传输稳健，综合评分高达9.3分。",
-    "officialUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
-    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
-    "coupon": "",
-    "startingPrice": 20,
+    "rank": 9,
+    "id": "yinxingren",
+    "name": "隐形人",
+    "slug": "yinxingren",
+    "description": "隐形人机场主打高端企业级 IEPL 纯专线服务，以极高的网络隐匿性与晚高峰0丢包低延迟著称，专属节点深度解锁涉外办公、跨境电商与重度AI工具调用。",
+    "officialUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    "coupon": "yxr888",
+    "startingPrice": 24,
     "currency": "¥/月",
-    "monthlyPrice": 20,
+    "monthlyPrice": 24,
     "plans": [
       {
-        "name": "标准套餐",
-        "price": 20,
+        "name": "基础专线",
+        "price": 24,
         "cycle": "月付",
-        "traffic": "120GB/月",
-        "lines": "纯专线节点架构",
-        "deviceLimit": "4设备"
+        "traffic": "144GB/月",
+        "lines": "IEPL纯专线",
+        "deviceLimit": "5设备"
       },
       {
-        "name": "豪华套餐",
-        "price": 38,
+        "name": "高级专线",
+        "price": 45,
         "cycle": "月付",
-        "traffic": "260GB/月",
-        "lines": "纯专线节点架构",
-        "deviceLimit": "6设备"
-      },
-      {
-        "name": "大流量年付",
-        "price": 198,
-        "cycle": "年付",
-        "traffic": "200GB/月",
-        "lines": "纯专线节点架构",
+        "traffic": "300GB/月",
+        "lines": "IEPL纯专线",
         "deviceLimit": "8设备"
+      },
+      {
+        "name": "旗舰商务",
+        "price": 88,
+        "cycle": "月付",
+        "traffic": "600GB/月",
+        "lines": "IEPL纯专线+专属出口",
+        "deviceLimit": "12设备"
       }
     ],
     "protocols": [
-      "VLESS",
       "Shadowsocks",
       "Trojan"
     ],
@@ -138,39 +137,42 @@
       "新加坡",
       "美国",
       "英国",
-      "韩国"
+      "澳大利亚",
+      "德国"
     ],
-    "deviceLimit": "4-8台设备",
+    "deviceLimit": "5-12台设备",
     "aiSupport": [
-      "ChatGPT",
-      "Claude",
-      "Gemini",
-      "Copilot"
+      "ChatGPT Plus",
+      "Claude 3.7",
+      "Sora",
+      "Perplexity",
+      "Grok"
     ],
     "streamingSupport": [
       "Netflix",
       "Disney+",
-      "YouTube 4K",
-      "DMM"
+      "YouTube 4K/8K",
+      "BBC iPlayer",
+      "Hulu"
     ],
     "advantages": [
-      "率先支持VLESS现代高效协议，握手延迟低，抗DPI深度检测能力卓越",
-      "全专线节点架构，单GB单价低至0.167元，质价比极佳",
-      "香港日本节点实测延迟仅15-31ms，YouTube 4K码率轻松超越120000 Kbps",
-      "后台面板功能丰富，支持实时流量明细查询与全平台客户端订阅"
+      "全链路100%采用IEPL陆地内网专线，晚高峰实测丢包率恒定为0.0%",
+      "原生独享IP池储备丰富，海外风控严格的网银与跨境电商平台访问无阻",
+      "提供专属优惠码【yxr888】，立享多重折扣",
+      "综合评分高达9.6分，网络延迟抖动常年低于0.7ms"
     ],
     "disadvantages": [
-      "暂未提供特定公开折扣码，日常以透明平价为主",
-      "入门套餐设备限制为4台，大家庭使用建议选择高阶套餐"
+      "定位中高端专线，起步门槛稍高于普通公网中转机场",
+      "冷门亚非拉国家节点较少，专注于高频热门涉外商贸地区"
     ],
     "suitableFor": [
-      "学生党与预算有限的大流量优质专线追求者",
-      "YouTube 4K 日常播放与日常涉外办公需求",
-      "对VLESS新协议有偏好的网络极客"
+      "跨境电商卖家、外贸涉外办公团队",
+      "ChatGPT、Claude 与 AI 编程重度技术极客",
+      "对网络断连与晚高峰卡顿零容忍的商务人士"
     ],
     "sources": [
-      "jiediantuijian.shop 实测评测数据",
-      "暮光网络官方资料"
+      "jiediantuijian.shop 实测核验数据",
+      "隐形人官方规格表"
     ],
     "lastVerified": "2026-03",
     "testStatus": "tested"
@@ -260,6 +262,169 @@
     "testStatus": "tested"
   },
   {
+    "rank": 10,
+    "id": "feiv",
+    "name": "飞V",
+    "slug": "feiv",
+    "description": "飞V机场以打破行业常规的4.9元超低起步价闻名，提供罕见的“不限时流量套餐”与优化中转线路，单GB均价低至0.049元，适合轻度上网与长期备用防断网。",
+    "officialUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    "coupon": "",
+    "startingPrice": 4.9,
+    "currency": "¥/月",
+    "monthlyPrice": 4.9,
+    "plans": [
+      {
+        "name": "微型体验",
+        "price": 4.9,
+        "cycle": "月付",
+        "traffic": "100GB/月",
+        "lines": "优化骨干线路",
+        "deviceLimit": "3设备"
+      },
+      {
+        "name": "不限时加油包",
+        "price": 29.9,
+        "cycle": "不限时",
+        "traffic": "200GB (永久)",
+        "lines": "优化骨干线路",
+        "deviceLimit": "5设备"
+      },
+      {
+        "name": "大容量年付",
+        "price": 49.9,
+        "cycle": "年付",
+        "traffic": "150GB/月",
+        "lines": "优化骨干线路",
+        "deviceLimit": "5设备"
+      }
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan"
+    ],
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "deviceLimit": "3-5台设备",
+    "aiSupport": [
+      "ChatGPT常用节点",
+      "Copilot"
+    ],
+    "streamingSupport": [
+      "YouTube 1080P/4K",
+      "主流网页流媒体"
+    ],
+    "advantages": [
+      "4.9元超低门槛，一杯奶茶钱即可解决一个月科学上网需求",
+      "支持罕见的不限时流量套餐，不用不扣，永不过期",
+      "线路优化针对亚太节点调校，网页秒开体验优异",
+      "后台管理简洁直观，完美兼容Clash与小火箭一键导入"
+    ],
+    "disadvantages": [
+      "单线高峰期承载能力偏大众化，不建议用于超大型企业办公",
+      "冷门流媒体原生解锁稳定性稍逊千元专线"
+    ],
+    "suitableFor": [
+      "偶尔查阅资料、看海外新闻的极低频用户",
+      "需要长期备用梯子的外贸与科研人员（推荐不限时套餐）",
+      "对价格极度敏感的初级用户"
+    ],
+    "sources": [
+      "jiediantuijian.shop 平台实测数据",
+      "飞V官网套餐公示"
+    ],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
+    "rank": 7,
+    "id": "firefly",
+    "name": "萤火虫（Firefly）",
+    "slug": "firefly",
+    "description": "萤火虫（Firefly）机场是一家主打轻巧精致的高品质优化梯子，起步8元/月提供60GB月度配额，单GB折算约0.133元，连接稳定且提供专属优惠券【firefly】。",
+    "officialUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    "coupon": "firefly",
+    "startingPrice": 8,
+    "currency": "¥/月",
+    "monthlyPrice": 8,
+    "plans": [
+      {
+        "name": "微风入门",
+        "price": 8,
+        "cycle": "月付",
+        "traffic": "60GB/月",
+        "lines": "优质优化线路",
+        "deviceLimit": "2设备"
+      },
+      {
+        "name": "标准畅享",
+        "price": 16,
+        "cycle": "月付",
+        "traffic": "150GB/月",
+        "lines": "优质优化线路",
+        "deviceLimit": "4设备"
+      },
+      {
+        "name": "豪华旗舰",
+        "price": 32,
+        "cycle": "月付",
+        "traffic": "350GB/月",
+        "lines": "专线加速通道",
+        "deviceLimit": "8设备"
+      }
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Vmess"
+    ],
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "英国"
+    ],
+    "deviceLimit": "2-8台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "YouTube 4K",
+      "Disney+"
+    ],
+    "advantages": [
+      "月付8元起步极为温和，适合日常轻度科研查阅文献与社媒浏览",
+      "专属优惠券【firefly】立减，性价比优势显著",
+      "线路干净低延迟，亚太节点平均延迟保持在30ms左右",
+      "全天候连通率达到99.3%，很少出现整批节点离线现象"
+    ],
+    "disadvantages": [
+      "入门档60GB配额对于4K高码率长视频爱好者而言消耗较快",
+      "基础套餐设备并发数较少（2台）"
+    ],
+    "suitableFor": [
+      "轻度上网、查阅资料与日常社媒沟通的上班族",
+      "预算有限且追求清爽无广告体验的学生群体",
+      "双设备（手机+笔记本）协同工作者"
+    ],
+    "sources": [
+      "jiediantuijian.shop 官方评测报告",
+      "Firefly 官方控制台"
+    ],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
     "rank": 4,
     "id": "wuyou",
     "name": "无忧",
@@ -341,93 +506,6 @@
     "sources": [
       "jiediantuijian.shop 实测评测数据",
       "无忧官方控制台"
-    ],
-    "lastVerified": "2026-03",
-    "testStatus": "tested"
-  },
-  {
-    "rank": 5,
-    "id": "lingmao",
-    "name": "灵猫",
-    "slug": "lingmao",
-    "description": "灵猫机场采用高规格 IPLC 内网专线，起步25元/月享150GB充沛流量，综合评分高达9.3分，香港节点实测Ping仅12ms，专为对稳定性有极高要求的白领与影音剧迷打造。",
-    "officialUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
-    "affiliateUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
-    "coupon": "",
-    "startingPrice": 25,
-    "currency": "¥/月",
-    "monthlyPrice": 25,
-    "plans": [
-      {
-        "name": "灵猫小资",
-        "price": 25,
-        "cycle": "月付",
-        "traffic": "150GB/月",
-        "lines": "IPLC纯专线",
-        "deviceLimit": "5设备"
-      },
-      {
-        "name": "灵猫主力",
-        "price": 48,
-        "cycle": "月付",
-        "traffic": "320GB/月",
-        "lines": "IPLC纯专线",
-        "deviceLimit": "8设备"
-      },
-      {
-        "name": "灵猫极速",
-        "price": 95,
-        "cycle": "月付",
-        "traffic": "700GB/月",
-        "lines": "IPLC纯专线",
-        "deviceLimit": "不限设备"
-      }
-    ],
-    "protocols": [
-      "Shadowsocks",
-      "Trojan"
-    ],
-    "regions": [
-      "香港",
-      "台湾",
-      "日本",
-      "新加坡",
-      "美国",
-      "英国",
-      "韩国",
-      "德国"
-    ],
-    "deviceLimit": "5-8台设备或不限",
-    "aiSupport": [
-      "ChatGPT Plus",
-      "Claude 3.7",
-      "Midjourney",
-      "Grok"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+",
-      "YouTube 4K/8K",
-      "Bahamut 动画疯"
-    ],
-    "advantages": [
-      "全链路高品质IPLC内网专线，香港入口延迟低至12ms，吞吐高达879Mbps",
-      "150GB入门配额远高于一般专线机场同价位段，单GB仅0.167元",
-      "4K/8K高码率视频拖拽缓冲时间保持在0.5秒以内",
-      "自研节点监测机制，故障节点5分钟内自动下线切换"
-    ],
-    "disadvantages": [
-      "起步价格为25元，适合对品质有一定要求的消费群体",
-      "无免费试用，需购买单月体验"
-    ],
-    "suitableFor": [
-      "对网络连通率与稳定性要求极高的白领与高净值用户",
-      "4K HDR 流媒体重度追剧发烧友",
-      "外企跨国视频会议（Zoom、Teams、Google Meet）常客"
-    ],
-    "sources": [
-      "jiediantuijian.shop 实测评测数据",
-      "灵猫官方控制台"
     ],
     "lastVerified": "2026-03",
     "testStatus": "tested"
@@ -520,46 +598,47 @@
     "testStatus": "tested"
   },
   {
-    "rank": 7,
-    "id": "firefly",
-    "name": "萤火虫（Firefly）",
-    "slug": "firefly",
-    "description": "萤火虫（Firefly）机场是一家主打轻巧精致的高品质优化梯子，起步8元/月提供60GB月度配额，单GB折算约0.133元，连接稳定且提供专属优惠券【firefly】。",
-    "officialUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    "coupon": "firefly",
-    "startingPrice": 8,
+    "rank": 2,
+    "id": "muguang",
+    "name": "暮光网络",
+    "slug": "muguang",
+    "description": "暮光网络采用纯专线节点网络架构，20元/月起提供120GB充足配额，全节点支持现代轻量抗封锁协议，晚高峰大带宽传输稳健，综合评分高达9.3分。",
+    "officialUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+    "coupon": "",
+    "startingPrice": 20,
     "currency": "¥/月",
-    "monthlyPrice": 8,
+    "monthlyPrice": 20,
     "plans": [
       {
-        "name": "微风入门",
-        "price": 8,
+        "name": "标准套餐",
+        "price": 20,
         "cycle": "月付",
-        "traffic": "60GB/月",
-        "lines": "优质优化线路",
-        "deviceLimit": "2设备"
-      },
-      {
-        "name": "标准畅享",
-        "price": 16,
-        "cycle": "月付",
-        "traffic": "150GB/月",
-        "lines": "优质优化线路",
+        "traffic": "120GB/月",
+        "lines": "纯专线节点架构",
         "deviceLimit": "4设备"
       },
       {
-        "name": "豪华旗舰",
-        "price": 32,
+        "name": "豪华套餐",
+        "price": 38,
         "cycle": "月付",
-        "traffic": "350GB/月",
-        "lines": "专线加速通道",
+        "traffic": "260GB/月",
+        "lines": "纯专线节点架构",
+        "deviceLimit": "6设备"
+      },
+      {
+        "name": "大流量年付",
+        "price": 198,
+        "cycle": "年付",
+        "traffic": "200GB/月",
+        "lines": "纯专线节点架构",
         "deviceLimit": "8设备"
       }
     ],
     "protocols": [
+      "VLESS",
       "Shadowsocks",
-      "Vmess"
+      "Trojan"
     ],
     "regions": [
       "香港",
@@ -567,37 +646,127 @@
       "日本",
       "新加坡",
       "美国",
-      "英国"
+      "英国",
+      "韩国"
     ],
-    "deviceLimit": "2-8台设备",
+    "deviceLimit": "4-8台设备",
     "aiSupport": [
       "ChatGPT",
       "Claude",
-      "Gemini"
+      "Gemini",
+      "Copilot"
     ],
     "streamingSupport": [
       "Netflix",
+      "Disney+",
       "YouTube 4K",
-      "Disney+"
+      "DMM"
     ],
     "advantages": [
-      "月付8元起步极为温和，适合日常轻度科研查阅文献与社媒浏览",
-      "专属优惠券【firefly】立减，性价比优势显著",
-      "线路干净低延迟，亚太节点平均延迟保持在30ms左右",
-      "全天候连通率达到99.3%，很少出现整批节点离线现象"
+      "率先支持VLESS现代高效协议，握手延迟低，抗DPI深度检测能力卓越",
+      "全专线节点架构，单GB单价低至0.167元，质价比极佳",
+      "香港日本节点实测延迟仅15-31ms，YouTube 4K码率轻松超越120000 Kbps",
+      "后台面板功能丰富，支持实时流量明细查询与全平台客户端订阅"
     ],
     "disadvantages": [
-      "入门档60GB配额对于4K高码率长视频爱好者而言消耗较快",
-      "基础套餐设备并发数较少（2台）"
+      "暂未提供特定公开折扣码，日常以透明平价为主",
+      "入门套餐设备限制为4台，大家庭使用建议选择高阶套餐"
     ],
     "suitableFor": [
-      "轻度上网、查阅资料与日常社媒沟通的上班族",
-      "预算有限且追求清爽无广告体验的学生群体",
-      "双设备（手机+笔记本）协同工作者"
+      "学生党与预算有限的大流量优质专线追求者",
+      "YouTube 4K 日常播放与日常涉外办公需求",
+      "对VLESS新协议有偏好的网络极客"
     ],
     "sources": [
-      "jiediantuijian.shop 官方评测报告",
-      "Firefly 官方控制台"
+      "jiediantuijian.shop 实测评测数据",
+      "暮光网络官方资料"
+    ],
+    "lastVerified": "2026-03",
+    "testStatus": "tested"
+  },
+  {
+    "rank": 5,
+    "id": "lingmao",
+    "name": "灵猫",
+    "slug": "lingmao",
+    "description": "灵猫机场采用高规格 IPLC 内网专线，起步25元/月享150GB充沛流量，综合评分高达9.3分，香港节点实测Ping仅12ms，专为对稳定性有极高要求的白领与影音剧迷打造。",
+    "officialUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    "affiliateUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    "coupon": "",
+    "startingPrice": 25,
+    "currency": "¥/月",
+    "monthlyPrice": 25,
+    "plans": [
+      {
+        "name": "灵猫小资",
+        "price": 25,
+        "cycle": "月付",
+        "traffic": "150GB/月",
+        "lines": "IPLC纯专线",
+        "deviceLimit": "5设备"
+      },
+      {
+        "name": "灵猫主力",
+        "price": 48,
+        "cycle": "月付",
+        "traffic": "320GB/月",
+        "lines": "IPLC纯专线",
+        "deviceLimit": "8设备"
+      },
+      {
+        "name": "灵猫极速",
+        "price": 95,
+        "cycle": "月付",
+        "traffic": "700GB/月",
+        "lines": "IPLC纯专线",
+        "deviceLimit": "不限设备"
+      }
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan"
+    ],
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "英国",
+      "韩国",
+      "德国"
+    ],
+    "deviceLimit": "5-8台设备或不限",
+    "aiSupport": [
+      "ChatGPT Plus",
+      "Claude 3.7",
+      "Midjourney",
+      "Grok"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+",
+      "YouTube 4K/8K",
+      "Bahamut 动画疯"
+    ],
+    "advantages": [
+      "全链路高品质IPLC内网专线，香港入口延迟低至12ms，吞吐高达879Mbps",
+      "150GB入门配额远高于一般专线机场同价位段，单GB仅0.167元",
+      "4K/8K高码率视频拖拽缓冲时间保持在0.5秒以内",
+      "自研节点监测机制，故障节点5分钟内自动下线切换"
+    ],
+    "disadvantages": [
+      "起步价格为25元，适合对品质有一定要求的消费群体",
+      "无免费试用，需购买单月体验"
+    ],
+    "suitableFor": [
+      "对网络连通率与稳定性要求极高的白领与高净值用户",
+      "4K HDR 流媒体重度追剧发烧友",
+      "外企跨国视频会议（Zoom、Teams、Google Meet）常客"
+    ],
+    "sources": [
+      "jiediantuijian.shop 实测评测数据",
+      "灵猫官方控制台"
     ],
     "lastVerified": "2026-03",
     "testStatus": "tested"
@@ -689,46 +858,47 @@
     "testStatus": "tested"
   },
   {
-    "rank": 9,
-    "id": "yinxingren",
-    "name": "隐形人",
-    "slug": "yinxingren",
-    "description": "隐形人机场主打高端企业级 IEPL 纯专线服务，以极高的网络隐匿性与晚高峰0丢包低延迟著称，专属节点深度解锁涉外办公、跨境电商与重度AI工具调用。",
-    "officialUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    "coupon": "yxr888",
-    "startingPrice": 24,
+    "rank": 12,
+    "id": "wavenet",
+    "name": "浪网 WaveNet",
+    "slug": "wavenet",
+    "description": "浪网 WaveNet 是一家拥有自研客户端与自研专线优化线路的高端品牌，起步30元/月提供150GB高速配额，综合评分高达9.4分，峰值吞吐达995Mbps，专为追求极致网络体验者打造。",
+    "officialUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    "coupon": "",
+    "startingPrice": 30,
     "currency": "¥/月",
-    "monthlyPrice": 24,
+    "monthlyPrice": 30,
     "plans": [
       {
-        "name": "基础专线",
-        "price": 24,
+        "name": "品质尝鲜",
+        "price": 30,
         "cycle": "月付",
-        "traffic": "144GB/月",
-        "lines": "IEPL纯专线",
-        "deviceLimit": "5设备"
+        "traffic": "150GB/月",
+        "lines": "自研优化线路",
+        "deviceLimit": "6设备"
       },
       {
-        "name": "高级专线",
-        "price": 45,
+        "name": "旗舰主力",
+        "price": 55,
         "cycle": "月付",
-        "traffic": "300GB/月",
-        "lines": "IEPL纯专线",
-        "deviceLimit": "8设备"
+        "traffic": "320GB/月",
+        "lines": "自研优化专线",
+        "deviceLimit": "10设备"
       },
       {
-        "name": "旗舰商务",
-        "price": 88,
+        "name": "尊贵王者",
+        "price": 99,
         "cycle": "月付",
-        "traffic": "600GB/月",
-        "lines": "IEPL纯专线+专属出口",
-        "deviceLimit": "12设备"
+        "traffic": "650GB/月",
+        "lines": "自研优化专线+独享通道",
+        "deviceLimit": "不限设备"
       }
     ],
     "protocols": [
       "Shadowsocks",
-      "Trojan"
+      "Trojan",
+      "自研内核协议"
     ],
     "regions": [
       "香港",
@@ -737,122 +907,40 @@
       "新加坡",
       "美国",
       "英国",
-      "澳大利亚",
-      "德国"
+      "德国",
+      "法国"
     ],
-    "deviceLimit": "5-12台设备",
+    "deviceLimit": "6-10台设备或不限",
     "aiSupport": [
       "ChatGPT Plus",
       "Claude 3.7",
       "Sora",
-      "Perplexity",
-      "Grok"
+      "Midjourney"
     ],
     "streamingSupport": [
-      "Netflix",
+      "Netflix全区",
       "Disney+",
       "YouTube 4K/8K",
-      "BBC iPlayer",
-      "Hulu"
+      "Apple TV+"
     ],
     "advantages": [
-      "全链路100%采用IEPL陆地内网专线，晚高峰实测丢包率恒定为0.0%",
-      "原生独享IP池储备丰富，海外风控严格的网银与跨境电商平台访问无阻",
-      "提供专属优惠码【yxr888】，立享多重折扣",
-      "综合评分高达9.6分，网络延迟抖动常年低于0.7ms"
+      "自研客户端深度调优网络传输协议，香港节点延迟低至12ms，抖动0.7ms",
+      "实测峰值下载吞吐达到995Mbps，几乎跑满千元宽带上限",
+      "专属自研客户端零配置一键登录，兼顾原生Clash与小火箭订阅",
+      "全节点配备独享原生住宅IP，AI工具与海外流媒体解锁率达100%"
     ],
     "disadvantages": [
-      "定位中高端专线，起步门槛稍高于普通公网中转机场",
-      "冷门亚非拉国家节点较少，专注于高频热门涉外商贸地区"
+      "起步月付30元定位中高端，门槛在14款品牌中相对最高",
+      "由于自研技术栈深度较高，第三方特殊规则配置需参考文档"
     ],
     "suitableFor": [
-      "跨境电商卖家、外贸涉外办公团队",
-      "ChatGPT、Claude 与 AI 编程重度技术极客",
-      "对网络断连与晚高峰卡顿零容忍的商务人士"
+      "高码率视频与重度网络使用群体",
+      "追求极致自研专线品质与极速带宽的极客用户",
+      "外贸出海、远程开发及涉外金融交易专业人士"
     ],
     "sources": [
-      "jiediantuijian.shop 实测核验数据",
-      "隐形人官方规格表"
-    ],
-    "lastVerified": "2026-03",
-    "testStatus": "tested"
-  },
-  {
-    "rank": 10,
-    "id": "feiv",
-    "name": "飞V",
-    "slug": "feiv",
-    "description": "飞V机场以打破行业常规的4.9元超低起步价闻名，提供罕见的“不限时流量套餐”与优化中转线路，单GB均价低至0.049元，适合轻度上网与长期备用防断网。",
-    "officialUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
-    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
-    "coupon": "",
-    "startingPrice": 4.9,
-    "currency": "¥/月",
-    "monthlyPrice": 4.9,
-    "plans": [
-      {
-        "name": "微型体验",
-        "price": 4.9,
-        "cycle": "月付",
-        "traffic": "100GB/月",
-        "lines": "优化骨干线路",
-        "deviceLimit": "3设备"
-      },
-      {
-        "name": "不限时加油包",
-        "price": 29.9,
-        "cycle": "不限时",
-        "traffic": "200GB (永久)",
-        "lines": "优化骨干线路",
-        "deviceLimit": "5设备"
-      },
-      {
-        "name": "大容量年付",
-        "price": 49.9,
-        "cycle": "年付",
-        "traffic": "150GB/月",
-        "lines": "优化骨干线路",
-        "deviceLimit": "5设备"
-      }
-    ],
-    "protocols": [
-      "Shadowsocks",
-      "Trojan"
-    ],
-    "regions": [
-      "香港",
-      "台湾",
-      "日本",
-      "新加坡",
-      "美国"
-    ],
-    "deviceLimit": "3-5台设备",
-    "aiSupport": [
-      "ChatGPT常用节点",
-      "Copilot"
-    ],
-    "streamingSupport": [
-      "YouTube 1080P/4K",
-      "主流网页流媒体"
-    ],
-    "advantages": [
-      "4.9元超低门槛，一杯奶茶钱即可解决一个月科学上网需求",
-      "支持罕见的不限时流量套餐，不用不扣，永不过期",
-      "线路优化针对亚太节点调校，网页秒开体验优异",
-      "后台管理简洁直观，完美兼容Clash与小火箭一键导入"
-    ],
-    "disadvantages": [
-      "单线高峰期承载能力偏大众化，不建议用于超大型企业办公",
-      "冷门流媒体原生解锁稳定性稍逊千元专线"
-    ],
-    "suitableFor": [
-      "偶尔查阅资料、看海外新闻的极低频用户",
-      "需要长期备用梯子的外贸与科研人员（推荐不限时套餐）",
-      "对价格极度敏感的初级用户"
-    ],
-    "sources": [
-      "jiediantuijian.shop 平台实测数据",
-      "飞V官网套餐公示"
+      "jiediantuijian.shop 实测评测数据",
+      "浪网官方数据"
     ],
     "lastVerified": "2026-03",
     "testStatus": "tested"
@@ -938,94 +1026,6 @@
     "sources": [
       "jiediantuijian.shop 实测评测数据",
       "梯子云官方规格"
-    ],
-    "lastVerified": "2026-03",
-    "testStatus": "tested"
-  },
-  {
-    "rank": 12,
-    "id": "wavenet",
-    "name": "浪网 WaveNet",
-    "slug": "wavenet",
-    "description": "浪网 WaveNet 是一家拥有自研客户端与自研专线优化线路的高端品牌，起步30元/月提供150GB高速配额，综合评分高达9.4分，峰值吞吐达995Mbps，专为追求极致网络体验者打造。",
-    "officialUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    "coupon": "",
-    "startingPrice": 30,
-    "currency": "¥/月",
-    "monthlyPrice": 30,
-    "plans": [
-      {
-        "name": "品质尝鲜",
-        "price": 30,
-        "cycle": "月付",
-        "traffic": "150GB/月",
-        "lines": "自研优化线路",
-        "deviceLimit": "6设备"
-      },
-      {
-        "name": "旗舰主力",
-        "price": 55,
-        "cycle": "月付",
-        "traffic": "320GB/月",
-        "lines": "自研优化专线",
-        "deviceLimit": "10设备"
-      },
-      {
-        "name": "尊贵王者",
-        "price": 99,
-        "cycle": "月付",
-        "traffic": "650GB/月",
-        "lines": "自研优化专线+独享通道",
-        "deviceLimit": "不限设备"
-      }
-    ],
-    "protocols": [
-      "Shadowsocks",
-      "Trojan",
-      "自研内核协议"
-    ],
-    "regions": [
-      "香港",
-      "台湾",
-      "日本",
-      "新加坡",
-      "美国",
-      "英国",
-      "德国",
-      "法国"
-    ],
-    "deviceLimit": "6-10台设备或不限",
-    "aiSupport": [
-      "ChatGPT Plus",
-      "Claude 3.7",
-      "Sora",
-      "Midjourney"
-    ],
-    "streamingSupport": [
-      "Netflix全区",
-      "Disney+",
-      "YouTube 4K/8K",
-      "Apple TV+"
-    ],
-    "advantages": [
-      "自研客户端深度调优网络传输协议，香港节点延迟低至12ms，抖动0.7ms",
-      "实测峰值下载吞吐达到995Mbps，几乎跑满千元宽带上限",
-      "专属自研客户端零配置一键登录，兼顾原生Clash与小火箭订阅",
-      "全节点配备独享原生住宅IP，AI工具与海外流媒体解锁率达100%"
-    ],
-    "disadvantages": [
-      "起步月付30元定位中高端，门槛在14款品牌中相对最高",
-      "由于自研技术栈深度较高，第三方特殊规则配置需参考文档"
-    ],
-    "suitableFor": [
-      "高码率视频与重度网络使用群体",
-      "追求极致自研专线品质与极速带宽的极客用户",
-      "外贸出海、远程开发及涉外金融交易专业人士"
-    ],
-    "sources": [
-      "jiediantuijian.shop 实测评测数据",
-      "浪网官方数据"
     ],
     "lastVerified": "2026-03",
     "testStatus": "tested"

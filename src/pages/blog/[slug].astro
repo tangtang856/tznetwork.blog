@@ -3,17 +3,29 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { ARTICLES, AIRPORTS } from '../../utils/airports';
 
 export function getStaticPaths() {
-  return ARTICLES.map(article => ({
-    params: { slug: article.slug },
-    props: { article }
-  }));
+  return ARTICLES.map((article, idx) => {
+    const prevArticle = ARTICLES[(idx - 1 + ARTICLES.length) % ARTICLES.length];
+    const nextArticle = ARTICLES[(idx + 1) % ARTICLES.length];
+    const relatedArticles = ARTICLES.filter((_, i) => i !== idx && i !== (idx + 1) % ARTICLES.length && i !== (idx - 1 + ARTICLES.length) % ARTICLES.length)
+      .slice((idx * 3) % 80, ((idx * 3) % 80) + 3);
+
+    return {
+      params: { slug: article.slug },
+      props: { article, prevArticle, nextArticle, relatedArticles }
+    };
+  });
 }
 
-const { article } = Astro.props;
+const { article, prevArticle, nextArticle, relatedArticles } = Astro.props;
 const topAirports = AIRPORTS.slice(0, 2);
 ---
 
-<ArticleLayout article={article}>
+<ArticleLayout
+  article={article}
+  prevArticle={prevArticle}
+  nextArticle={nextArticle}
+  relatedArticles={relatedArticles}
+>
   <h2>一、深度技术背景与核心原理</h2>
   <p>
     在科学上网与跨国网络互联领域，<strong>{article.h1}</strong> 始终是许多用户与技术爱好者高度关注的话题。从计算机网络通信的角度来看，任何海外跨国数据交换都受到物理光纤陆缆、海底光缆、海关国际出口以及运营商 QoS 调度策略的硬性约束。

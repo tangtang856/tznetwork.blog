@@ -8,9 +8,11 @@ import { getAirportMetrics } from '../utils/airports';
 
 interface Props {
   airport: Airport;
+  prevAirport?: Airport;
+  nextAirport?: Airport;
 }
 
-const { airport } = Astro.props;
+const { airport, prevAirport, nextAirport } = Astro.props;
 const metrics = getAirportMetrics(airport);
 
 const breadcrumbs = [
@@ -158,6 +160,74 @@ const keywords = `${airport.name}如何, ${airport.name}怎么样, ${airport.nam
         本评测基于 <strong>{airport.sources.join(' 以及 ')}</strong> 综合编写。测试账号为自费真实订阅，坚持客观透明原则。
       </p>
     </article>
+
+    <!-- 上一家 / 下一家 机场评测 对向导航卡片 -->
+    {prevAirport && nextAirport && (
+      <div class="article-pagination-box">
+        <a href={`/review/${prevAirport.slug}/`} class="pagination-link prev">
+          <span class="pagination-nav-label">&larr; 上一家机场实测</span>
+          <span class="pagination-nav-title">{prevAirport.name} (¥{prevAirport.startingPrice}/月起 · {prevAirport.plans[0].traffic})</span>
+        </a>
+        <a href={`/review/${nextAirport.slug}/`} class="pagination-link next">
+          <span class="pagination-nav-label">下一家机场实测 &rarr;</span>
+          <span class="pagination-nav-title">{nextAirport.name} (¥{nextAirport.startingPrice}/月起 · {nextAirport.plans[0].traffic})</span>
+        </a>
+      </div>
+    )}
+
+    <!-- 全站核心内链矩阵 -->
+    <div class="internal-links-matrix">
+      <div class="matrix-title">
+        <span>🧭</span> 全站核心专题与热门专线直达矩阵
+      </div>
+      <div class="matrix-grid">
+        <div class="matrix-col">
+          <h5>🏆 核心选购与榜单</h5>
+          <ul class="matrix-list">
+            <li><a href="/ranking/overall/">2026综合性能总榜</a></li>
+            <li><a href="/ranking/value/">平民超高性价比排行</a></li>
+            <li><a href="/ranking/stable/">抗封锁高稳定性专线</a></li>
+            <li><a href="/recommend/budget/">低预算便宜机场推荐</a></li>
+            <li><a href="/recommend/streaming/">奈飞/Disney+ 4K专线</a></li>
+            <li><a href="/recommend/ai/">ChatGPT/Claude 原生节点</a></li>
+          </ul>
+        </div>
+        <div class="matrix-col">
+          <h5>🚀 14大实测品牌专栏</h5>
+          <ul class="matrix-list">
+            <li><a href="/review/breezenet/">微风网络 Breezenet 实测</a></li>
+            <li><a href="/review/yinxingren/">隐形人纯专线实测报告</a></li>
+            <li><a href="/review/feimaoyun/">飞猫云 7元150G深度评测</a></li>
+            <li><a href="/review/feiv/">飞V 4.9元超低门槛</a></li>
+            <li><a href="/review/firefly/">萤火虫 Firefly 评测</a></li>
+            <li><a href="/review/wuyou/">无忧纯专线19元评测</a></li>
+            <li><a href="/review/flashleap/">闪跃 FlashLeap 极速评测</a></li>
+          </ul>
+        </div>
+        <div class="matrix-col">
+          <h5>📱 客户端实操配置教程</h5>
+          <ul class="matrix-list">
+            <li><a href="/guides/windows-clash-verge/">Windows Clash Verge配置</a></li>
+            <li><a href="/guides/android-clash-meta/">Android Clash Meta教程</a></li>
+            <li><a href="/guides/ios-shadowrocket-complete/">iOS 小火箭从零入门</a></li>
+            <li><a href="/guides/macos-clash-verge/">macOS Surge 高级规则</a></li>
+            <li><a href="/guides/windows-sing-box/">Sing-box 通用多协议配置</a></li>
+            <li><a href="/guides/router-openwrt-openclash/">软路由 PassWall 搭建</a></li>
+          </ul>
+        </div>
+        <div class="matrix-col">
+          <h5>🛠️ 实用工具与知识库</h5>
+          <ul class="matrix-list">
+            <li><a href="/compare/">在线机场参数横向比对工具</a></li>
+            <li><a href="/glossary/vpn-vs-airport/">VPN与机场的区别与选型</a></li>
+            <li><a href="/glossary/node-types/">直连/中继/IEPL专线科普</a></li>
+            <li><a href="/glossary/node-multiplier/">节点计费倍率陷阱防坑</a></li>
+            <li><a href="/glossary/iepl-line/">IEPL国际专线底层技术解密</a></li>
+            <li><a href="/glossary/subscription-converter/">订阅转换安全与防泄露</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
     <div style="margin-top:40px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
       <a href={airport.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary" style="padding:12px 24px;">

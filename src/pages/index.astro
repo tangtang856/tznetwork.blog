@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AirportCard from '../components/AirportCard.astro';
 import RankingTable from '../components/RankingTable.astro';
 import { AIRPORTS, ARTICLES, GUIDES } from '../utils/airports';
 
@@ -39,7 +38,7 @@ const topGuides = GUIDES.slice(0, 4);
     </div>
   </section>
 
-  <!-- Quick Answers -->
+  <!-- Quick Answers Decision Tree -->
   <section class="py-10" style="border-bottom:1px solid var(--border); background:#ffffff;">
     <div class="container">
       <div style="text-align:center; margin-bottom:28px;">
@@ -51,7 +50,7 @@ const topGuides = GUIDES.slice(0, 4);
           <div style="font-size:1.8rem; margin-bottom:8px;">💰</div>
           <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:6px;">极致预算党 / 学生族</h3>
           <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-            首选<strong>微风网络</strong>（¥8/月200GB起）或<strong>飞猫云</strong>（¥7/月起），单GB仅需0.04元，大流量看视频不心疼。
+            首选<strong>微风网络</strong>（¥8/月200GB起）或<strong>飞猫云</strong>（¥7/月150GB起），单GB仅需0.04元，大流量看视频不心疼。
           </p>
         </div>
         <div class="card">
@@ -62,10 +61,10 @@ const topGuides = GUIDES.slice(0, 4);
           </p>
         </div>
         <div class="card">
-          <div style="font-size:1.8rem; margin-bottom:8px;">🤖</div>
-          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:6px;">ChatGPT & AI 生产力</h3>
+          <div style="font-size:1.8rem; margin-bottom:8px;">🎬</div>
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:6px;">4K流媒体与ChatGPT</h3>
           <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-            必须具备纯净原生住宅 IP，避免 Cloudflare 频繁拦截验证。微风网络、灵猫与暮光网络均配有专线解锁节点。
+            优选具备<strong>原生住宅IP</strong>解封能力的专线机场，免除真人验证拦截，秒开美区/日区 Netflix 与 Claude 3.7。
           </p>
         </div>
         <div class="card">
@@ -79,15 +78,18 @@ const topGuides = GUIDES.slice(0, 4);
     </div>
   </section>
 
-  <!-- Featured Showcase: Top 1 + Top 2/3 + Grid -->
-  <section class="py-12">
+  <!-- Section 4: 2026年度精选优质机场综合排名榜单 (14大优质品牌) -->
+  <section class="py-12" id="rankings">
     <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">2026年度精选优质机场节点推荐 (14大优质品牌)</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">告别千篇一律的机械套板。基于自费真实订阅长效监控，涵盖综合王牌、专线旗舰与平价代表</p>
+          <h2 style="font-size:1.6rem; font-weight:800;">2026年度精选优质机场节点综合排名榜单 (14大优质品牌)</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem;">基于自费真实订阅长效监控，涵盖综合王牌、企业专线与高性价比梯子代表</p>
         </div>
-        <a href="/recommend/budget/" class="btn btn-outline btn-sm">查看全部推荐专题 &rarr;</a>
+        <div style="display:flex; gap:8px;">
+          <a href="/ranking/overall/" class="btn btn-outline btn-sm">查看综合性能大榜 &rarr;</a>
+          <a href="/compare/" class="btn btn-primary btn-sm">横向比对工具 &rarr;</a>
+        </div>
       </div>
 
       <!-- Top 1 Showcase Banner -->
@@ -139,117 +141,42 @@ const topGuides = GUIDES.slice(0, 4);
         </div>
       </div>
 
-      <!-- Top 2 & Top 3 Showcase Dual Cards -->
-      <div class="flagship-grid">
-        <div class="flagship-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-              <div>
-                <span class="tag-pill" style="background:#eff6ff; color:var(--primary); font-weight:700;">⚡ 最佳专线旗舰 · Top 2</span>
-                <h3 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
-                  <a href={`/review/${AIRPORTS[1].slug}/`}>{AIRPORTS[1].name}</a>
-                </h3>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">¥{AIRPORTS[1].startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">{AIRPORTS[1].currency}</span></div>
-                <div style="font-size:0.8rem; color:var(--text-light);">{AIRPORTS[1].plans[0].traffic}</div>
-              </div>
-            </div>
-            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-              {AIRPORTS[1].description}
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
-              <span class="tag-pill">纯专线节点</span>
-              <span class="tag-pill">VLESS协议支持</span>
-              <span class="tag-pill">晚高峰大带宽</span>
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <a href={AIRPORTS[1].affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网 &rarr;</a>
-            <a href={`/review/${AIRPORTS[1].slug}/`} class="btn btn-outline btn-sm">评测报告</a>
-          </div>
-        </div>
-
-        <div class="flagship-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-              <div>
-                <span class="tag-pill" style="background:#ecfdf5; color:#059669; font-weight:700;">💰 最佳平价大流量 · Top 3</span>
-                {AIRPORTS[2].coupon && <span class="tag-pill" style="background:#fee2e2; color:#dc2626; font-weight:700; margin-left:4px;">券: {AIRPORTS[2].coupon}</span>}
-                <h3 style="font-size:1.3rem; font-weight:800; margin-top:6px;">
-                  <a href={`/review/${AIRPORTS[2].slug}/`}>{AIRPORTS[2].name}</a>
-                </h3>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:1.4rem; font-weight:800; color:var(--primary);">¥{AIRPORTS[2].startingPrice} <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">{AIRPORTS[2].currency}</span></div>
-                <div style="font-size:0.8rem; color:var(--text-light);">{AIRPORTS[2].plans[0].traffic}</div>
-              </div>
-            </div>
-            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-              {AIRPORTS[2].description}
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
-              <span class="tag-pill">单GB仅0.047元</span>
-              <span class="tag-pill">IEPL/中转混合</span>
-              <span class="tag-pill">不限设备并发</span>
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <a href={AIRPORTS[2].affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">直达官网 &rarr;</a>
-            <a href={`/review/${AIRPORTS[2].slug}/`} class="btn btn-outline btn-sm">评测报告</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Remaining 11 Brands Matrix -->
-      <h3 style="font-size:1.3rem; font-weight:800; margin-top:24px; margin-bottom:16px;">更多已核验高可用机场节点 (第4至14名)</h3>
-      <div class="modern-brand-grid">
-        {AIRPORTS.slice(3).map(ap => (
-          <div class="modern-brand-card">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
-                <div>
-                  <span class="tag-pill success" style="font-size:0.75rem;">{ap.plans[0].lines}</span>
-                  {ap.coupon && <span class="tag-pill" style="background:#fee2e2; color:#dc2626; font-size:0.75rem; margin-left:4px;">券: {ap.coupon}</span>}
-                  <h3 style="font-size:1.15rem; font-weight:800; margin-top:6px; color:var(--text-main);">
-                    <a href={`/review/${ap.slug}/`}>{ap.name}</a>
-                  </h3>
-                </div>
-                <div style="text-align:right;">
-                  <div style="font-size:1.3rem; font-weight:800; color:var(--primary);">¥{ap.startingPrice} <span style="font-size:0.75rem; font-weight:normal; color:var(--text-muted);">{ap.currency}</span></div>
-                  <div style="font-size:0.75rem; color:var(--text-light);">{ap.plans[0].traffic}</div>
-                </div>
-              </div>
-              <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-                {ap.description}
-              </p>
-              <div style="background:var(--bg-alt); border-radius:var(--radius-sm); padding:8px 10px; margin-bottom:14px; font-size:0.8rem; color:var(--text-muted);">
-                <strong>推荐定位：</strong> {ap.suitableFor[0]}
-              </div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <a href={ap.affiliateUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="flex:1;">官网直达</a>
-              <a href={`/review/${ap.slug}/`} class="btn btn-outline btn-sm">评测报告</a>
-              <a href={`/airport/${ap.slug}/`} class="btn btn-outline btn-sm" style="padding:4px 6px;">档案</a>
-            </div>
-          </div>
-        ))}
+      <!-- 📊 14大实测品牌权威综合排名大表 (匹配用户指定表格框架) -->
+      <div style="margin-top:28px;">
+        <RankingTable airports={topRankedAirports} />
       </div>
     </div>
   </section>
 
-  <!-- Rankings Table -->
-  <section id="rankings" class="py-12" style="background:#ffffff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <!-- Section 5: 多维度细分排行榜导航 -->
+  <section class="py-8" style="background-color: var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
-        <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">2026已核实验证机场综合排行榜</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">严格按照 TZ 网络实验室指定实测排名呈现，保证数据真实透明</p>
-        </div>
-        <a href="/ranking/overall/" class="btn btn-outline btn-sm">查看完整评分规则 &rarr;</a>
+      <div class="section-header text-center">
+        <h2 class="section-title">2026多维度精选排行榜中心</h2>
+        <p class="section-subtitle">根据您的核心关注点（价格、稳定性、流量或综合得分）直达专业榜单</p>
       </div>
-
-      <RankingTable airports={topRankedAirports} />
+      <div class="grid-4">
+        <div class="card" style="background:#ffffff;">
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;"><a href="/ranking/overall/">🏆 2026综合性能大榜</a></h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">四维立体评分，晚高峰丢包与实测连通率综合评价。</p>
+          <a href="/ranking/overall/" class="btn btn-outline btn-sm">查看综合排名 &rarr;</a>
+        </div>
+        <div class="card" style="background:#ffffff;">
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;"><a href="/ranking/value/">💰 平民高性价比榜</a></h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">自动折算单GB使用成本，微风网络、飞猫云等领先。</p>
+          <a href="/ranking/value/" class="btn btn-outline btn-sm">查看性价比榜 &rarr;</a>
+        </div>
+        <div class="card" style="background:#ffffff;">
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;"><a href="/ranking/budget/">💵 低预算便宜机场榜</a></h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">起步月付4.9-10元区间，备用梯子与学生党优选。</p>
+          <a href="/ranking/budget/" class="btn btn-outline btn-sm">查看低预算榜 &rarr;</a>
+        </div>
+        <div class="card" style="background:#ffffff;">
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;"><a href="/ranking/stable/">⚡ 晚高峰抗封锁稳定榜</a></h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">精选纯内网专线节点，不走公网国际海缆出口。</p>
+          <a href="/ranking/stable/" class="btn btn-outline btn-sm">查看稳定性榜 &rarr;</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -267,56 +194,70 @@ const topGuides = GUIDES.slice(0, 4);
           <p style="font-size:0.85rem; color:var(--text-muted);">月付4.9-8元起，微风网络、飞猫云、飞V超平价代表</p>
         </a>
         <a href="/recommend/premium/" class="card" style="display:block;">
-          <div style="font-size:1.8rem; margin-bottom:8px;">⚡</div>
-          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高端IEPL内网专线推荐</h3>
-          <p style="font-size:0.85rem; color:var(--text-muted);">隐形人、闪跃、无忧纯专线架构，晚高峰0丢包首选</p>
+          <div style="font-size:1.8rem; margin-bottom:8px;">👑</div>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高端企业级内网专线</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">纯IEPL/IPLC内网专线，外贸跨境电商涉外团队首选</p>
         </a>
         <a href="/recommend/beginner/" class="card" style="display:block;">
-          <div style="font-size:1.8rem; margin-bottom:8px;">🚀</div>
-          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">新手小白入门首选</h3>
-          <p style="font-size:0.85rem; color:var(--text-muted);">全平台一键配置，小白无痛图文上手即用</p>
+          <div style="font-size:1.8rem; margin-bottom:8px;">🔰</div>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">小白新手无门槛首选</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">支持全平台一键导入，超详尽图文教程与客服响应</p>
         </a>
         <a href="/recommend/stable/" class="card" style="display:block;">
           <div style="font-size:1.8rem; margin-bottom:8px;">🛡️</div>
-          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">高稳定性VPN节点推荐</h3>
-          <p style="font-size:0.85rem; color:var(--text-muted);">99.8%高连通率，防突发断连与网络封锁</p>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">晚高峰稳定优先精选</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">针对20:00-23:00骨干拥堵期深度优化，超低丢包率</p>
         </a>
         <a href="/recommend/ai/" class="card" style="display:block;">
           <div style="font-size:1.8rem; margin-bottom:8px;">🤖</div>
-          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">ChatGPT与AI工具专线</h3>
-          <p style="font-size:0.85rem; color:var(--text-muted);">纯净住宅IP段，彻底解决OpenAI与Claude封号风控</p>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">AI 工具生产力专属节点</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">原生解锁 ChatGPT-4o、Claude 3.7、Midjourney</p>
         </a>
         <a href="/recommend/streaming/" class="card" style="display:block;">
           <div style="font-size:1.8rem; margin-bottom:8px;">🎬</div>
-          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">Netflix/4K流媒体解锁</h3>
-          <p style="font-size:0.85rem; color:var(--text-muted);">支持4K/8K秒开，原生解锁美日韩港台影视库</p>
+          <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">4K/8K 流媒体极速专线</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Netflix美日港区、Disney+、YouTube 4K 秒开</p>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Curated Guides Grid -->
-  <section class="py-12" style="background:#ffffff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <!-- Compare Tool Banner -->
+  <section class="py-8" style="background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color:#ffffff;">
+    <div class="container text-center">
+      <h2 style="font-size:1.8rem; font-weight:800; margin-bottom:12px; color:#ffffff;">不知道两家机场怎么选？使用在线参数横向对比工具</h2>
+      <p style="color:#94a3b8; max-width:700px; margin:0 auto 20px auto; font-size:1rem;">
+        支持自由选择 2-4 家机场，自动对比起步价格、每GB成本、协议支持、节点覆盖、解锁能力及实测延迟。
+      </p>
+      <a href="/compare/" class="btn btn-primary" style="padding:12px 28px; font-size:1rem;">
+        立即进入在线对比工具 &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Client Guides Section -->
+  <section class="py-12" style="background:#ffffff;">
     <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">全平台客户端使用教程 (共30篇系统指南)</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">涵盖 Windows、Android、iOS、macOS、Linux、软路由与电视盒子图文上手指南</p>
+          <h2 style="font-size:1.6rem; font-weight:800;">全平台科学上网客户端使用与配置教程 (30篇系统指南)</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem;">覆盖 Windows、Android、iOS、macOS、Linux、软路由与电视盒子</p>
         </div>
-        <a href="/guides/" class="btn btn-outline btn-sm">浏览全部30篇教程 &rarr;</a>
+        <a href="/guides/" class="btn btn-outline btn-sm">查看全部30篇教程 &rarr;</a>
       </div>
+
       <div class="grid-4">
         {topGuides.map(g => (
           <div class="card">
-            <span class="badge badge-verified" style="margin-bottom:8px;">{g.system}</span>
-            <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">
+            <span class="badge badge-verified" style="margin-bottom:8px; display:inline-block;">{g.category} · {g.client}</span>
+            <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">
               <a href={`/guides/${g.slug}/`}>{g.h1}</a>
             </h3>
-            <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-              {g.desc.slice(0, 50)}...
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
+              {g.desc}
             </p>
-            <a href={`/guides/${g.slug}/`} style="font-size:0.82rem; color:var(--primary); font-weight:600;">
-              阅读完整教程 &rarr;
+            <a href={`/guides/${g.slug}/`} style="font-size:0.82rem; color:var(--primary); font-weight:700;">
+              查看配置步骤 &rarr;
             </a>
           </div>
         ))}
@@ -324,29 +265,31 @@ const topGuides = GUIDES.slice(0, 4);
     </div>
   </section>
 
-  <!-- Latest Articles Feed -->
-  <section class="py-12">
+  <!-- Latest Articles Section -->
+  <section class="py-12" style="background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800;">网络技术与行业深度专栏 (100篇权威文章)</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">从避坑策略到技术原理、AI专线、4K流媒体与外贸安全全景覆盖</p>
+          <h2 style="font-size:1.6rem; font-weight:800;">科学上网与网络技术深度博文专栏 (100篇权威文章)</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem;">汇集前沿代理协议技术解析、机场避坑策略、流媒体与AI专线深度实操</p>
         </div>
-        <a href="/blog/" class="btn btn-outline btn-sm">浏览全部100篇博文 &rarr;</a>
+        <a href="/blog/" class="btn btn-outline btn-sm">查看全部100篇文章 &rarr;</a>
       </div>
+
       <div class="grid-3">
         {latestArticles.map(art => (
           <div class="card">
-            <div style="font-size:0.75rem; color:var(--text-light); margin-bottom:6px;">
-              {art.date} · 专栏: {art.category}
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span class="badge badge-primary">{art.category}</span>
+              <span style="font-size:0.75rem; color:var(--text-light);">{art.date}</span>
             </div>
-            <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:8px; line-height:1.4;">
+            <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">
               <a href={`/blog/${art.slug}/`}>{art.h1}</a>
             </h3>
             <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:12px;">
-              {art.desc.slice(0, 60)}...
+              {art.desc}
             </p>
-            <a href={`/blog/${art.slug}/`} style="font-size:0.85rem; color:var(--primary); font-weight:600;">
+            <a href={`/blog/${art.slug}/`} style="font-size:0.82rem; color:var(--primary); font-weight:700;">
               阅读深度分析 &rarr;
             </a>
           </div>
@@ -356,30 +299,43 @@ const topGuides = GUIDES.slice(0, 4);
   </section>
 
   <!-- FAQ Section -->
-  <section class="py-12" style="background:#ffffff; border-top:1px solid var(--border);">
+  <section class="py-12">
     <div class="container">
-      <div style="text-align:center; margin-bottom:32px;">
-        <h2 style="font-size:1.6rem; font-weight:800;">关于机场推荐与科学上网的常见问题 (FAQ)</h2>
-        <p style="color:var(--text-muted); font-size:0.95rem;">围绕用户最关心的网络速度、稳定性、安全与价格疑虑的专业解答</p>
+      <div class="section-header text-center">
+        <h2 class="section-title">科学上网与机场选购常见问题解答 (FAQ)</h2>
+        <p class="section-subtitle">围绕用户最关心的节点稳定性、退费保障与设备兼容性权威答疑</p>
       </div>
-      <div style="max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:16px;">
-        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:20px;">
-          <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">什么是机场？它和传统的海外商业VPN有什么区别？</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.7; margin:0;">
-            “机场”是中文互联网对基于 Shadowsocks、Trojan、VLESS 等现代代理协议搭建的服务集群的俗称。与传统海外商业VPN相比，机场专门针对中国大陆的网络出口环境进行了深度优化（如部署国内多线BGP入口与IEPL内网专线），具备更低的延迟、更高的晚高峰带宽以及强大的抗封锁能力。
-          </p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">传统商业 VPN 和机场节点有什么区别？为什么国内推荐使用机场？</div>
+          <div class="faq-answer">
+            传统商业 VPN（如 ExpressVPN、NordVPN 等）主要使用 OpenVPN/WireGuard 等公网通用加密协议。由于其协议特征极其显著，在连接中国国际出入口时极易被 GFW 的深度包检测（DPI）直接阻断或针对性限速。而现代“机场”采用专为对抗特征识别设计的轻量级协议（如 Shadowsocks、Trojan、VLESS-Reality 等），配合国内 BGP 入口与 IPLC/IEPL 内网专线传输，能够有效规避特征识别，在晚高峰提供更低延迟与极高稳定性。
+          </div>
         </div>
-        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:20px;">
-          <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">为什么晚高峰看视频会卡顿？是宽带还是机场的问题？</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.7; margin:0;">
-            晚高峰（20:00-23:00）是国际公网出口最拥堵的时段，普通直连和公网中继会遭遇严重的QoS限速与丢包。真正的企业级 IEPL 内网专线走的是陆地内网光缆，完全不经过国际公网海缆出口，因此在晚高峰依然能稳定播放 4K 视频。
-          </p>
+        <div class="faq-item">
+          <div class="faq-question">如何选择最适合自己的机场套餐？新手选购要注意什么？</div>
+          <div class="faq-answer">
+            新手选购请牢记三大原则：① <strong>坚决优先月付</strong>：无论宣传多诱人，切勿初次就购买一年或两年的长期套餐，先月付试用确认本地晚高峰流畅后再续费；② <strong>根据用途选线路</strong>：看视频为主建议选平价大流量（如微风网络、飞猫云）；跨国办公或对外服游戏延迟要求极高建议选纯 IPLC/IEPL 专线（如隐形人、闪跃、无忧）；③ <strong>关注并发设备限制</strong>：多设备家庭用户应确认套餐是否支持多端同时在线。
+          </div>
         </div>
-        <div style="background:var(--bg-alt); border-radius:var(--radius-md); padding:20px;">
-          <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">为什么强烈建议按月订阅，不要买两三年的超长大套餐？</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.7; margin:0;">
-            国际网络政策与防火墙规则随时可能发生变化。部分不良运营团队通过“超低价三年付”聚拢资金后卷款跑路。因此，我们始终建议用户优先选择月付或季付，切勿为了微小的年付折扣承担全部资金沉没风险。
-          </p>
+        <div class="faq-item">
+          <div class="faq-question">什么是 IPLC 和 IEPL 内网专线？为什么价格相对较高？</div>
+          <div class="faq-answer">
+            IPLC（国际私有租用线路）与 IEPL（国际以太网专线）本质上是企业级点对点点对点陆缆或海缆内网通道。用户的数据直接通过国内端点进入内网光纤传输至海外节点，<strong>完全不经过公网国际海缆出口与 GFW 防火墙检测</strong>。因此，专线具有 0 丢包、超低延迟、不受敏感时期干扰的极大优势，其机房租用成本远高于公网中继，因此套餐单价通常较高。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">使用机场访问 ChatGPT 或 Claude 经常提示“Access Denied”是什么原因？</div>
+          <div class="faq-answer">
+            OpenAI 和 Anthropic 对机房数据中心（Datacenter）IP 实行了严格的风控封禁。如果机场使用的节点属于被重点标记的机房段，便会被拦截。解决办法是选择配备“原生住宅IP”的优质机场（如隐形人、闪跃、微风网络等专设的 AI 解锁节点）。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">晚高峰（20:00 - 23:00）看视频卡顿是机场的问题还是我本地宽带的问题？</div>
+          <div class="faq-answer">
+            晚高峰是国际出口流量集中暴发时段，普通公网中继和直连线路往往会遭遇严重的骨干网 QoS 限速与丢包（丢包率可能从0%飙升至30%以上）。而真正的企业级 IEPL 内网专线走的是陆地内网光缆，完全不经过国际公网出口，因此在晚高峰依然能保持稳定的 4K 播放能力。
+          </div>
         </div>
       </div>
     </div>

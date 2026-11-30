@@ -6,9 +6,12 @@ import { AIRPORTS } from '../utils/airports';
 
 interface Props {
   guide: Guide;
+  prevGuide?: Guide;
+  nextGuide?: Guide;
+  relatedGuides?: Guide[];
 }
 
-const { guide } = Astro.props;
+const { guide, prevGuide, nextGuide, relatedGuides } = Astro.props;
 
 const breadcrumbs = [
   { name: '首页', href: '/' },
@@ -115,6 +118,110 @@ const topAirports = AIRPORTS.slice(0, 2);
         </div>
       </div>
     </article>
+
+    <!-- 推荐阅读下一篇实操指南横幅 -->
+    {nextGuide && (
+      <div class="next-article-banner">
+        <div class="next-article-info">
+          <span class="next-tag">👉 推荐阅读下一篇教程</span>
+          <h3 class="next-title">{nextGuide.h1}</h3>
+          <p class="next-desc">{nextGuide.desc}</p>
+        </div>
+        <a href={`/guides/${nextGuide.slug}/`} class="btn btn-primary btn-next">
+          继续阅读下一篇教程 &rarr;
+        </a>
+      </div>
+    )}
+
+    <!-- 上一篇 / 下一篇 教程导航卡片 -->
+    {prevGuide && nextGuide && (
+      <div class="article-pagination-box">
+        <a href={`/guides/${prevGuide.slug}/`} class="pagination-link prev">
+          <span class="pagination-nav-label">&larr; 上一篇教程</span>
+          <span class="pagination-nav-title">{prevGuide.h1}</span>
+        </a>
+        <a href={`/guides/${nextGuide.slug}/`} class="pagination-link next">
+          <span class="pagination-nav-label">下一篇教程 &rarr;</span>
+          <span class="pagination-nav-title">{nextGuide.h1}</span>
+        </a>
+      </div>
+    )}
+
+    <!-- 延伸相关教程推荐 -->
+    {relatedGuides && relatedGuides.length > 0 && (
+      <div class="related-articles-section">
+        <div class="related-header">
+          <h3 class="related-title">📖 相关客户端与进阶教程</h3>
+          <a href="/guides/" style="font-size:0.85rem; color:var(--primary); font-weight:600;">查看全部30篇教程 &rarr;</a>
+        </div>
+        <div class="related-grid">
+          {relatedGuides.map(rel => (
+            <div class="related-card">
+              <div>
+                <span class="related-card-category">{rel.category} · {rel.client}</span>
+                <h4><a href={`/guides/${rel.slug}/`}>{rel.h1}</a></h4>
+                <p>{rel.desc}</p>
+              </div>
+              <a href={`/guides/${rel.slug}/`} style="font-size:0.82rem; color:var(--primary); font-weight:700; margin-top:8px; display:inline-block;">查看实操 &rarr;</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- 全站核心内链矩阵 -->
+    <div class="internal-links-matrix">
+      <div class="matrix-title">
+        <span>🧭</span> 全站核心专题与热门专线直达矩阵
+      </div>
+      <div class="matrix-grid">
+        <div class="matrix-col">
+          <h5>🏆 核心选购与榜单</h5>
+          <ul class="matrix-list">
+            <li><a href="/ranking/overall/">2026综合性能总榜</a></li>
+            <li><a href="/ranking/value/">平民超高性价比排行</a></li>
+            <li><a href="/ranking/stable/">抗封锁高稳定性专线</a></li>
+            <li><a href="/recommend/budget/">低预算便宜机场推荐</a></li>
+            <li><a href="/recommend/streaming/">奈飞/Disney+ 4K专线</a></li>
+            <li><a href="/recommend/ai/">ChatGPT/Claude 原生节点</a></li>
+          </ul>
+        </div>
+        <div class="matrix-col">
+          <h5>🚀 14大实测品牌专栏</h5>
+          <ul class="matrix-list">
+            <li><a href="/review/breezenet/">微风网络 Breezenet 实测</a></li>
+            <li><a href="/review/yinxingren/">隐形人纯专线实测报告</a></li>
+            <li><a href="/review/feimaoyun/">飞猫云 7元150G深度评测</a></li>
+            <li><a href="/review/feiv/">飞V 4.9元超低门槛</a></li>
+            <li><a href="/review/firefly/">萤火虫 Firefly 评测</a></li>
+            <li><a href="/review/wuyou/">无忧纯专线19元评测</a></li>
+            <li><a href="/review/flashleap/">闪跃 FlashLeap 极速评测</a></li>
+          </ul>
+        </div>
+        <div class="matrix-col">
+          <h5>📱 客户端实操配置教程</h5>
+          <ul class="matrix-list">
+            <li><a href="/guides/windows-clash-verge/">Windows Clash Verge配置</a></li>
+            <li><a href="/guides/android-clash-meta/">Android Clash Meta教程</a></li>
+            <li><a href="/guides/ios-shadowrocket-complete/">iOS 小火箭从零入门</a></li>
+            <li><a href="/guides/macos-clash-verge/">macOS Surge 高级规则</a></li>
+            <li><a href="/guides/windows-sing-box/">Sing-box 通用多协议配置</a></li>
+            <li><a href="/guides/router-openwrt-openclash/">软路由 PassWall 搭建</a></li>
+          </ul>
+        </div>
+        <div class="matrix-col">
+          <h5>🛠️ 实用工具与知识库</h5>
+          <ul class="matrix-list">
+            <li><a href="/compare/">在线机场参数横向比对工具</a></li>
+            <li><a href="/glossary/vpn-vs-airport/">VPN与机场的区别与选型</a></li>
+            <li><a href="/glossary/node-types/">直连/中继/IEPL专线科普</a></li>
+            <li><a href="/glossary/node-multiplier/">节点计费倍率陷阱防坑</a></li>
+            <li><a href="/glossary/iepl-line/">IEPL国际专线底层技术解密</a></li>
+            <li><a href="/glossary/subscription-converter/">订阅转换安全与防泄露</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
     <div style="margin-top:36px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
       <a href="/guides/" class="btn btn-outline">&larr; 返回教程大全</a>

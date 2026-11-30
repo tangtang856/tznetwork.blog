@@ -3,13 +3,22 @@ import ReviewLayout from '../../layouts/ReviewLayout.astro';
 import { AIRPORTS } from '../../utils/airports';
 
 export function getStaticPaths() {
-  return AIRPORTS.map(airport => ({
-    params: { slug: airport.slug },
-    props: { airport }
-  }));
+  return AIRPORTS.map((airport, idx) => {
+    const prevAirport = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
+    const nextAirport = AIRPORTS[(idx + 1) % AIRPORTS.length];
+
+    return {
+      params: { slug: airport.slug },
+      props: { airport, prevAirport, nextAirport }
+    };
+  });
 }
 
-const { airport } = Astro.props;
+const { airport, prevAirport, nextAirport } = Astro.props;
 ---
 
-<ReviewLayout airport={airport} />
+<ReviewLayout
+  airport={airport}
+  prevAirport={prevAirport}
+  nextAirport={nextAirport}
+/>
